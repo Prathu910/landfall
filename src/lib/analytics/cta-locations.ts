@@ -1,0 +1,25 @@
+/** The fixed ids of the main links to /check/ and /sample/ across the site. */
+export const CTA_LOCATIONS = [
+  "header",
+  "header_menu",
+  "footer",
+  "home_hero",
+  "home_hero_crop",
+  "home_showcase",
+  "home_final",
+  "sample_cta",
+  "occupation_card",
+  "occupation_verdict",
+  "occupation_evidence",
+  "occupations_index",
+  "state_hero",
+  "state_cta",
+  "recap_cta",
+  "guide_quick_check",
+  "guide_path_picker",
+  "news_article",
+  "check_intro",
+  "handoff_sample",
+  "checkout_sample",
+] as const;
+export type CtaLocation = (typeof CTA_LOCATIONS)[number];

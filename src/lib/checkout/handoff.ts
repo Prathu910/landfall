@@ -97,3 +97,12 @@ export function handoffOffer(
     next: NEXT[offer.kind],
   };
 }
+
+/** Which offer the hand-off shows, for analytics: a kind, never a price. */
+export function handoffOfferKind(
+  state: QuoteState,
+): "founding" | "paid" | "failed" | "pending" {
+  if (state.kind === "loading") return "pending";
+  if (state.kind === "failed") return "failed";
+  return reportOffer(state.quote, "INR").kind;
+}

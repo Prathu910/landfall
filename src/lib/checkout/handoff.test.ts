@@ -6,6 +6,7 @@ import { BANNED_COPY } from "../report/copy";
 import {
   GET_REPORT,
   handoffOffer,
+  handoffOfferKind,
   handoffQuestion,
   maskedNote,
 } from "./handoff";
@@ -118,5 +119,14 @@ describe("handoffOffer", () => {
       expect(line).not.toMatch(BANNED_COPY);
       expect(line).not.toMatch(/people|applicants|%|section|ticket|admit/i);
     }
+  });
+});
+
+describe("handoffOfferKind", () => {
+  it("names the offer the reader saw, with no price or count", () => {
+    expect(handoffOfferKind({ kind: "loading" })).toBe("pending");
+    expect(handoffOfferKind({ kind: "failed" })).toBe("failed");
+    expect(handoffOfferKind({ kind: "quoted", quote: QUOTE })).toBe("founding");
+    expect(handoffOfferKind({ kind: "quoted", quote: PAID })).toBe("paid");
   });
 });
