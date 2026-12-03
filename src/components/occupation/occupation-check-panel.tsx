@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { fullReportHref } from "@/components/home/try-it-href";
 import { OfferLine } from "@/components/offer/offer-line";
 import type { OccupationCore } from "@/lib/data/types";
@@ -53,7 +54,11 @@ export function OccupationCheckPanel({
         <OccupationCheck previews={previews} />
       )}
       {figuresFrom && <p className={styles.note}>Figures from {figuresFrom}</p>}
-      <a href={fullReportHref(code)} className={styles.cta}>
+      <a
+        href={fullReportHref(code)}
+        className={styles.cta}
+        {...ctaAttrs("occupation_card")}
+      >
         Check my points <ArrowUpRight size={19} aria-hidden="true" />
       </a>
       <div className={styles.report}>

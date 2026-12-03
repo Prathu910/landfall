@@ -39,8 +39,10 @@ export function HomeHero({
           </h1>
           <p className={styles.lede}>{COPY.lede.join(" ")}</p>
           <div className={styles.actions}>
-            <HomeButton href="/check/">{COPY.primary}</HomeButton>
-            <HomeButton href="/sample/" variant="secondary">
+            <HomeButton href="/check/" track="home_hero">
+              {COPY.primary}
+            </HomeButton>
+            <HomeButton href="/sample/" variant="secondary" track="home_hero">
               {COPY.secondary}
             </HomeButton>
           </div>

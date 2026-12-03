@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { formatDate } from "@/lib/migration";
 import styles from "./occupation-evidence-footer.module.css";
 
@@ -33,7 +34,10 @@ export function OccupationEvidenceFooter({
             {reportAdds.charAt(0).toLowerCase() + reportAdds.slice(1)}.
           </p>
         </div>
-        <Link href={`/check/?occupation=${code}`}>
+        <Link
+          href={`/check/?occupation=${code}`}
+          {...ctaAttrs("occupation_evidence")}
+        >
           Check my points <span aria-hidden="true">→</span>
         </Link>
       </aside>

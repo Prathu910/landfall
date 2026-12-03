@@ -130,6 +130,7 @@ function StateBand({
     case "report":
       return (
         <RecapCta
+          track="state_cta"
           tone={tone}
           id="report"
           heading={view.report.heading}

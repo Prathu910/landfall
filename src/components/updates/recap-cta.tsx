@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { RecapBand, type BandTone } from "./recap-band";
 import { OfferLine } from "@/components/offer/offer-line";
 import styles from "./recap-cta.module.css";
+import type { CtaLocation } from "@/lib/analytics/cta-locations";
 
 const HEADING_ID = "recap-cta-heading";
 
@@ -20,12 +22,15 @@ export function RecapCta({
   heading = DEFAULTS.heading,
   text = DEFAULTS.text,
   headingId = HEADING_ID,
+  track = "recap_cta",
 }: {
   tone: BandTone;
   id?: string;
   heading?: string;
   text?: string;
   headingId?: string;
+  /** Where its links are counted from (`cta_clicked`). */
+  track?: CtaLocation;
 }) {
   return (
     <RecapBand id={id} tone={tone} labelledBy={headingId}>
@@ -36,10 +41,14 @@ export function RecapCta({
         <p className={styles.text}>{text}</p>
         <OfferLine className={styles.offer} />
         <div className={styles.actions}>
-          <Link href="/check/" className={styles.primary}>
+          <Link href="/check/" className={styles.primary} {...ctaAttrs(track)}>
             Check my points <span aria-hidden="true">↗</span>
           </Link>
-          <Link href="/sample/" className={styles.secondary}>
+          <Link
+            href="/sample/"
+            className={styles.secondary}
+            {...ctaAttrs(track)}
+          >
             See a sample report
           </Link>
         </div>

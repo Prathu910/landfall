@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { Check } from "lucide-react";
 import type { CheckoutBeats } from "@/lib/checkout/beats";
 import { NOT_ADVICE } from "@/lib/orders/seller";
@@ -41,7 +42,10 @@ export function BuildUp({ beats }: { beats: CheckoutBeats }) {
           range from 0 to 19.
         </p>
         <p className={styles.note}>
-          {NOT_ADVICE} <Link href="/sample/">See a full sample report</Link>
+          {NOT_ADVICE}{" "}
+          <Link href="/sample/" {...ctaAttrs("checkout_sample")}>
+            See a full sample report
+          </Link>
         </p>
       </section>
     </div>

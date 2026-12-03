@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import type { CSSProperties } from "react";
 import type { OutlookLabel } from "@/lib/outlook/labels";
 import type { OccupationVerdict as Verdict } from "@/lib/occupation-page/verdict";
@@ -62,7 +63,11 @@ export function OccupationVerdict({
         </div>
       )}
       {figuresFrom && <p className={styles.note}>Figures from {figuresFrom}</p>}
-      <Link className={styles.check} href={verdict.checkHref}>
+      <Link
+        className={styles.check}
+        href={verdict.checkHref}
+        {...ctaAttrs("occupation_verdict")}
+      >
         Check my points <span aria-hidden="true">→</span>
       </Link>
     </section>

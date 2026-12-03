@@ -18,8 +18,10 @@ export function HomeFinal() {
             <p className={styles.text}>{COPY.text}</p>
           </div>
           <div className={styles.actions}>
-            <HomeButton href="/check/">{HOME_COPY.hero.primary}</HomeButton>
-            <HomeButton href="/sample/" variant="secondary">
+            <HomeButton href="/check/" track="home_final">
+              {HOME_COPY.hero.primary}
+            </HomeButton>
+            <HomeButton href="/sample/" variant="secondary" track="home_final">
               {HOME_COPY.hero.secondary}
             </HomeButton>
           </div>

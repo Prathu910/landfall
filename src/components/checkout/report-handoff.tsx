@@ -7,6 +7,7 @@ import { defaultCurrency } from "@/lib/checkout/currency";
 import {
   GET_REPORT,
   handoffOffer,
+  handoffOfferKind,
   handoffQuestion,
   maskedNote,
   type QuoteState,
@@ -19,6 +20,9 @@ import {
 import type { OccupationCore } from "@/lib/data/types";
 import { reportContentsFor } from "@/lib/offer/report-offer";
 import type { FreeResult } from "@/lib/outlook/free-result";
+import { ctaAttrs } from "@/lib/analytics/cta";
+import { track } from "../analytics/track";
+import { useSeenOnce } from "../analytics/use-seen-once";
 import { ReportButton } from "./report-button";
 import styles from "./report-handoff.module.css";
 
@@ -61,7 +65,10 @@ function OfferAndButton(props: {
       )}
       <ReportButton
         label={GET_REPORT}
-        onClick={props.onOpenCheckout}
+        onClick={() => {
+          track("report_cta_clicked", { location: "handoff" });
+          props.onOpenCheckout();
+        }}
         describedBy={offer.kind === "ready" ? nextId : undefined}
       />
       {offer.kind === "ready" && (
@@ -92,6 +99,15 @@ function Contents({ core }: { core: OccupationCore }) {
  */
 export function ReportHandoff(props: Props) {
   const { result, occupationName, core } = props;
+  const full = result.kind === "stamps" && core !== null;
+  const seen = useSeenOnce<HTMLDivElement>(
+    () =>
+      track("report_handoff_viewed", {
+        offer: handoffOfferKind(props.quote),
+        action: props.action,
+      }),
+    full,
+  );
   if (result.kind !== "stamps" || !core)
     return (
       <div className={styles.handoff}>
@@ -108,7 +124,7 @@ export function ReportHandoff(props: Props) {
   const points = result.points.base;
   const masked = maskedNote(occupationName, core);
   return (
-    <div className={styles.handoff}>
+    <div className={styles.handoff} ref={seen}>
       <p className={styles.kicker}>Full report</p>
       <h3 className={styles.heading}>
         {handoffQuestion({ occupationName, points, core })}
@@ -125,7 +141,11 @@ export function ReportHandoff(props: Props) {
         />
       )}
       {props.action === "sample" && (
-        <Link href="/sample/" className={styles.sampleLink}>
+        <Link
+          href="/sample/"
+          className={styles.sampleLink}
+          {...ctaAttrs("handoff_sample")}
+        >
           See the full sample report <ArrowRight size={16} aria-hidden />
         </Link>
       )}

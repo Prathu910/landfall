@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { VisaStamp } from "@/components/report/visa-stamp";
 import theme from "@/components/report/report-theme.module.css";
 import type { HeroCrop } from "@/lib/home/showcase";
@@ -49,7 +50,11 @@ export function HeroReportCrop({
           ))}
         </ul>
       </div>
-      <Link className={styles.more} href="/sample/">
+      <Link
+        className={styles.more}
+        href="/sample/"
+        {...ctaAttrs("home_hero_crop")}
+      >
         Read this sample report <span aria-hidden="true">→</span>
       </Link>
     </figure>

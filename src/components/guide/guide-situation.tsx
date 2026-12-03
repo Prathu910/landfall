@@ -5,6 +5,7 @@ import { STATE_ORDER } from "@/lib/occupation-page/states";
 import { STATE_NAMES } from "@/lib/state-outlook/context";
 import { GuideSegments } from "./guide-segments";
 import { setGuideAnswers, useGuideAnswers } from "./guide-store";
+import { useGuideToolUsed } from "./guide-tool";
 import styles from "./guide-controls.module.css";
 
 const STATE_OPTIONS = STATE_ORDER.map((code) => ({
@@ -15,14 +16,16 @@ const STATE_OPTIONS = STATE_ORDER.map((code) => ({
 /** "Where are you now?": offshore, or in Australia with the state. */
 export function GuideSituation({ withState = true }: { withState?: boolean }) {
   const { situation, state } = useGuideAnswers();
+  const used = useGuideToolUsed();
   return (
     <div className={styles.situation}>
       <GuideSegments
         label="Where are you now?"
         value={situation}
-        onChange={(value) =>
-          setGuideAnswers({ situation: value as "offshore" | "onshore" })
-        }
+        onChange={(value) => {
+          used();
+          setGuideAnswers({ situation: value as "offshore" | "onshore" });
+        }}
         data={[
           { value: "offshore", label: "Outside Australia" },
           { value: "onshore", label: "In Australia" },
@@ -34,9 +37,10 @@ export function GuideSituation({ withState = true }: { withState?: boolean }) {
           placeholder="Choose a state"
           data={STATE_OPTIONS}
           value={state}
-          onChange={(value) =>
-            setGuideAnswers({ state: (value as StateCode | null) ?? null })
-          }
+          onChange={(value) => {
+            used();
+            setGuideAnswers({ state: (value as StateCode | null) ?? null });
+          }}
           comboboxProps={{ withinPortal: false }}
         />
       )}

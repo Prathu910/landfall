@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { ChevronRight } from "lucide-react";
 import { Fragment } from "react";
 import type { StateCode } from "@/lib/data/types";
@@ -51,7 +52,11 @@ export function StateHero({
               <strong className={styles.lead}>{first}</strong> {rest.join(" ")}
             </p>
             <div className={hero.actions}>
-              <Link href="/check/" className={hero.primary}>
+              <Link
+                href="/check/"
+                className={hero.primary}
+                {...ctaAttrs("state_hero")}
+              >
                 Check my points <span aria-hidden="true">↗</span>
               </Link>
               <a href="#months" className={hero.secondary}>

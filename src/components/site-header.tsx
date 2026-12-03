@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -47,6 +48,7 @@ export function SiteHeader() {
           <Link
             href="/check/"
             className={`${styles.cta} ${styles.desktopCta}`}
+            {...ctaAttrs("header")}
             aria-current={
               isNavigationActive(path, "/check/") ? "page" : undefined
             }
@@ -95,6 +97,7 @@ export function SiteHeader() {
           href="/check/"
           onClick={close}
           className={styles.cta}
+          {...ctaAttrs("header_menu")}
           aria-current={
             isNavigationActive(path, "/check/") ? "page" : undefined
           }

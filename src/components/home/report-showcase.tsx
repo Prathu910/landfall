@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { OfferLine } from "@/components/offer/offer-line";
 import { CutoffColumns } from "@/components/report/cutoff-columns";
 import { QueueSquares } from "@/components/report/queue-squares";
@@ -82,8 +83,14 @@ export function ReportShowcase({ showcase }: { showcase: HomeShowcase }) {
           </ul>
           <OfferLine className={styles.offerLine} />
           <div className={styles.actions}>
-            <HomeButton href="/check/">{HOME_COPY.hero.primary}</HomeButton>
-            <Link className={styles.sample} href="/sample/">
+            <HomeButton href="/check/" track="home_showcase">
+              {HOME_COPY.hero.primary}
+            </HomeButton>
+            <Link
+              className={styles.sample}
+              href="/sample/"
+              {...ctaAttrs("home_showcase")}
+            >
               {COPY.sampleLink}
             </Link>
           </div>

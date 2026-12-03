@@ -4,12 +4,14 @@ import type { KeyboardEvent } from "react";
 import { occupationIndex } from "@/components/data/occupation-index";
 import type { ReportPayload } from "@/lib/report-issue/payload";
 import type { OccupationEvidence } from "@/lib/report-evidence";
+import type { ExampleId } from "@/lib/outlook/examples";
+import { track } from "../analytics/track";
 import type { ReportOccupation } from "../data/report-occupation";
 import { ReportView } from "./report-renderer";
 import styles from "./sample-tabs.module.css";
 
 export type SampleExample = {
-  id: string;
+  id: ExampleId;
   tab: string;
   occupation: ReportOccupation;
   /** Built at build time: the client only shows it. */
@@ -30,8 +32,13 @@ export function SampleTabs({ examples, fixedComparisons }: Props) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const current = examples[selected];
 
-  function move(to: number) {
+  function choose(to: number) {
+    if (to !== selected) track("sample_tab_selected", { tab: examples[to].id });
     setSelected(to);
+  }
+
+  function move(to: number) {
+    choose(to);
     tabRefs.current[to]?.focus();
   }
 
@@ -64,7 +71,7 @@ export function SampleTabs({ examples, fixedComparisons }: Props) {
             aria-controls={`sample-panel-${example.id}`}
             tabIndex={index === selected ? 0 : -1}
             className={styles.tab}
-            onClick={() => setSelected(index)}
+            onClick={() => choose(index)}
             onKeyDown={(event) => onKeyDown(event, index)}
           >
             {example.tab}

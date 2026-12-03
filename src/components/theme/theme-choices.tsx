@@ -7,6 +7,7 @@ import {
   THEME_CHOICES,
   type ThemeChoice,
 } from "@/lib/brand/theme";
+import { track } from "../analytics/track";
 import { useThemeChoice } from "./use-theme-choice";
 import styles from "./theme-control.module.css";
 
@@ -50,7 +51,10 @@ export function ThemeChoices({ variant }: { variant: "list" | "segmented" }) {
                 checked={choice === value}
                 // Mantine's focus trap starts on the current choice.
                 data-autofocus={choice === value || undefined}
-                onChange={() => choose(value)}
+                onChange={() => {
+                  choose(value);
+                  track("theme_changed", { theme: value });
+                }}
               />
               {segmented ? (
                 <Icon size={16} aria-hidden />

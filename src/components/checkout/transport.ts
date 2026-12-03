@@ -13,6 +13,7 @@ import type {
 import { BUSY } from "../../lib/checkout/messages";
 import type { OrderOutcome } from "../../lib/checkout/state";
 import { checkoutConfig } from "../submissions/config";
+import { trackOnce } from "../analytics/track";
 
 const TIMEOUT_MS = 20000;
 export const OFFLINE =
@@ -96,9 +97,15 @@ async function call(
 }
 
 export async function getQuote(): Promise<Quote> {
-  const { body } = await call("report-quote", { method: "GET" });
-  if (!isQuote(body)) throw new Error(BUSY);
-  return body;
+  try {
+    const { body } = await call("report-quote", { method: "GET" });
+    if (!isQuote(body)) throw new Error(BUSY);
+    return body;
+  } catch (error) {
+    // A build without the checkout configured has no quote to fail.
+    if (checkoutConfig()) trackOnce("quote_failed");
+    throw error;
+  }
 }
 
 /**

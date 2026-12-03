@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { ArrowUpRight } from "lucide-react";
 import { loadManifest } from "@/lib/data/load-server";
 import { LEGAL_PAGES, LEGAL_SLUGS } from "@/lib/legal/copy";
@@ -46,7 +47,7 @@ export function SiteFooter() {
             <div>
               <h2>Check and compare</h2>
               {TOOLS.map(({ href, label }) => (
-                <Link key={href} href={href}>
+                <Link key={href} href={href} {...ctaAttrs("footer")}>
                   {label}
                 </Link>
               ))}

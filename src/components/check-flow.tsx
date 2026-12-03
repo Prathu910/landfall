@@ -3,7 +3,7 @@
 import { clearSavedProfile } from "@/lib/profile-storage";
 import { useState, useRef } from "react";
 import { START_OVER } from "@/lib/check-actions";
-import { stepError } from "@/lib/check-validation";
+import { stepProblem } from "@/lib/check-validation";
 import { Alert, Button } from "@mantine/core";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
@@ -30,6 +30,7 @@ import { STEPS } from "./check/check-steps";
 import { CheckResult } from "./check/check-result";
 import { CheckPointsPreview } from "./check/check-points-preview";
 import { useCheckStorage } from "./check/use-check-storage";
+import { useCheckTracking } from "./check/use-check-tracking";
 import styles from "./check-flow.module.css";
 
 const OCCUPATIONS_WITH_DATA = snapshotCoverage(occupationIndex).withData;
@@ -45,6 +46,7 @@ export function CheckFlow({ source }: { source: ReportSource }) {
   const [error, setError] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const reduceMotion = useReducedMotion();
+  const tracking = useCheckTracking();
   useCheckStorage({
     profile,
     setProfile,
@@ -69,6 +71,7 @@ export function CheckFlow({ source }: { source: ReportSource }) {
   // and answers about the state you live in, or about the occupation, reset
   // when that changes.
   const updateMany = (patch: Partial<Profile>) => {
+    tracking.started();
     setProfile((p) => resetStateRelativeAnswers(p, { ...p, ...patch }));
     setError("");
   };
@@ -80,6 +83,7 @@ export function CheckFlow({ source }: { source: ReportSource }) {
     setError("");
   };
   const clear = () => {
+    tracking.cleared();
     setError("");
     setSampleRun(false);
     setProfile({ ...emptyProfile });
@@ -89,8 +93,13 @@ export function CheckFlow({ source }: { source: ReportSource }) {
     clearSavedProfile(localStorage);
   };
   const next = () => {
-    const problem = stepError(step, profile, asOf);
-    if (problem) return setError(problem);
+    tracking.started();
+    const problem = stepProblem(step, profile, asOf);
+    if (problem) {
+      tracking.invalid(step, problem.field);
+      return setError(problem.message);
+    }
+    tracking.completed(step);
     if (step === 3) {
       // The result scrolls itself into view (check-result.tsx).
       setShowResult(true);
@@ -122,6 +131,7 @@ export function CheckFlow({ source }: { source: ReportSource }) {
           source.snapshotDate,
         )}
         onEdit={() => {
+          tracking.editAnswers();
           setShowResult(false);
           changeStep(3);
         }}
@@ -167,7 +177,10 @@ export function CheckFlow({ source }: { source: ReportSource }) {
                       occupationName={occupationName}
                       save={save}
                       sampleRun={sampleRun}
-                      onSave={setSave}
+                      onSave={(on) => {
+                        setSave(on);
+                        tracking.saved(on);
+                      }}
                     />
                   </div>
                 </motion.div>
@@ -215,6 +228,8 @@ export function CheckFlow({ source }: { source: ReportSource }) {
             sampleRun={sampleRun}
             onClear={clear}
             onTrySample={() => {
+              tracking.started();
+              tracking.sampleUsed();
               setError("");
               setSave(false);
               setSampleRun(true);

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import styles from "./conversion-block.module.css";
 
 /**
@@ -19,10 +20,18 @@ export function ConversionBlock({ checkHref }: { checkHref: string }) {
         points next to your occupation’s published SkillSelect data.
       </p>
       <div className={styles.actions}>
-        <Link className={styles.primary} href={checkHref}>
+        <Link
+          className={styles.primary}
+          href={checkHref}
+          {...ctaAttrs("guide_quick_check")}
+        >
           Check my points <span aria-hidden="true">→</span>
         </Link>
-        <Link className={styles.secondary} href="/sample/">
+        <Link
+          className={styles.secondary}
+          href="/sample/"
+          {...ctaAttrs("guide_quick_check")}
+        >
           See a sample report
         </Link>
       </div>

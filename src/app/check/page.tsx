@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import type { Metadata } from "next";
 import { ChevronRight, Check } from "lucide-react";
 import { CheckFlow } from "@/components/check-flow";
@@ -58,7 +59,11 @@ export default function CheckPage() {
             <div className={styles.offer}>
               <p>
                 After your result you can get a full report for your occupation
-                (<Link href="/sample/">see a sample</Link>).
+                (
+                <Link href="/sample/" {...ctaAttrs("check_intro")}>
+                  see a sample
+                </Link>
+                ).
               </p>
             </div>
             <p className={styles.guideLink}>

@@ -11,6 +11,7 @@ import { INK_RAMP } from "@/lib/brand/palette";
 import { NIGHT_RAMP } from "@/lib/brand/palette-dark";
 import { LIGHT_DARK_PROBE, THEME_STORAGE_KEY } from "@/lib/brand/theme";
 import { ThemeSync } from "@/components/theme/theme-sync";
+import { Analytics } from "@/components/analytics/analytics";
 
 const theme = createTheme({
   respectReducedMotion: true,
@@ -88,6 +89,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       forceColorScheme={lightOnly ? "light" : undefined}
     >
       <ThemeSync />
+      <Analytics />
       <DatesProvider settings={{ locale: "en", firstDayOfWeek: 1 }}>
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </DatesProvider>

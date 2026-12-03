@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { occupationIndex } from "@/components/data/occupation-index";
 import { OccupationSearch } from "@/components/occupation/occupation-search";
 import { Guilloche } from "@/components/guilloche/guilloche";
@@ -95,7 +96,7 @@ export default function OccupationsPage() {
             the 491 is provisional. Being on a list is one of the rules for a
             visa, and each state sets more of its own.
           </p>
-          <a href="/check/">
+          <a href="/check/" {...ctaAttrs("occupations_index")}>
             Check your own points <span aria-hidden="true">↗</span>
           </a>
         </aside>

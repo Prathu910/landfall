@@ -14,6 +14,7 @@ import { FreeResultCard } from "../checkout/free-result-card";
 import { ReportHandoff } from "../checkout/report-handoff";
 import { getQuote } from "../checkout/transport";
 import { checkoutConfig } from "../submissions/config";
+import { track } from "../analytics/track";
 import styles from "./check-result.module.css";
 
 type Props = {
@@ -50,6 +51,15 @@ function useQuote(offered: boolean): QuoteState {
   return quote;
 }
 
+/** Counts each result shown by its kind and reason, never its contents. */
+function useResultShown(free: FreeResult) {
+  const reason = free.kind === "points-only" ? free.reason : undefined;
+  useEffect(() => {
+    if (free.kind === "loading") return;
+    track("free_result_shown", { kind: free.kind, reason });
+  }, [free.kind, reason]);
+}
+
 /** /check/'s last screen: the free result, then the checkout in place. */
 export function CheckResult(props: Props) {
   const { sample, core } = props;
@@ -69,6 +79,7 @@ export function CheckResult(props: Props) {
   const configured = checkoutConfig() !== null;
   const offered = canBuy(free) && !sample && configured;
   const quote = useQuote(offered);
+  useResultShown(free);
   // Bring the result (or the checkout) to the top of the screen, past the
   // page's intro, and move focus to it as the steps do to each heading.
   useEffect(() => {
