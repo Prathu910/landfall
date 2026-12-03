@@ -66,6 +66,11 @@
   letter-spacing: -0.065em;
   font-variant-numeric: tabular-nums;
 }
+/* Before the first answer the tally shows a quiet dash, never a "0". */
+.aside strong[data-empty] {
+  color: var(--check-muted);
+  font-weight: 300;
+}
 .total span {
   font-size: 0.8125rem;
   line-height: 1.7;

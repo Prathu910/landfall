@@ -31,7 +31,7 @@ export function CheckExplainer({
         <p>
           Your points and a result for each visa are free, with no account or
           email. Nothing you enter leaves your browser unless you ask for the
-          full personal report.
+          full report.
         </p>
         <p>
           <Link href="/guide/points-table/">See the full points table</Link> or{" "}

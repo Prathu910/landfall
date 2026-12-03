@@ -122,7 +122,7 @@ describe("checkoutReducer", () => {
       discount: null,
       total: "₹699",
       seats: null,
-      ticket: { stub: "ADMIT ONE", title: "Pay ₹699 securely →" },
+      button: { label: "Pay ₹699" },
     });
     expect(orderRequest(s, { occupation: "261313" }, "2026-11-25")).toEqual({
       profile: { occupation: "261313" },

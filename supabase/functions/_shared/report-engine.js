@@ -1410,12 +1410,12 @@ function label189(input) {
   }
   const high = Math.max(...l3);
   const low = Math.min(...l3);
-  const cutoffs = list(l3);
+  const cutoffs2 = list(l3);
   if (points > high && (ahead?.max ?? 0) <= 19) {
     const higher = ahead ? ", and fewer than 20 EOIs score higher." : ". No 189 pool is published for it.";
     return finish(
       "very-strong",
-      `${points} is above your occupation's ${cutoffPhrase(l3.length)} (${cutoffs})${higher}`,
+      `${points} is above your occupation's ${cutoffPhrase(l3.length)} (${cutoffs2})${higher}`,
       eligible,
       rest
     );
@@ -1423,7 +1423,7 @@ function label189(input) {
   if (points >= high) {
     return finish(
       "strong",
-      `${points} meets your occupation's ${cutoffPhrase(l3.length)} (${cutoffs}).`,
+      `${points} meets your occupation's ${cutoffPhrase(l3.length)} (${cutoffs2}).`,
       eligible,
       rest
     );
@@ -1433,7 +1433,7 @@ function label189(input) {
   }
   return finish(
     "long-wait",
-    `${points} is below your occupation's ${cutoffPhrase(l3.length)} (${cutoffs}).`,
+    `${points} is below your occupation's ${cutoffPhrase(l3.length)} (${cutoffs2}).`,
     eligible,
     rest
   );
@@ -1854,6 +1854,88 @@ function stampFace(_input, o, visa) {
   return visa === "189" ? face189(o) : stateFace(o, visa);
 }
 
+// src/lib/outlook/free-reason.ts
+function cutoffs(values) {
+  const list2 = joinAnd(values.map(String));
+  return values.length === 1 ? `the last cut-off: ${list2}` : `the last ${values.length} cut-offs: ${list2}`;
+}
+function againstCutoffs(v189, points) {
+  const l3 = v189.lastThree;
+  switch (v189.label) {
+    case "very-strong":
+      return `${points} is above ${cutoffs(l3)}.`;
+    case "strong":
+      return `${points} meets ${cutoffs(l3)}.`;
+    case "competitive": {
+      const met = l3.filter((c) => c <= points).length;
+      return `${points} meets ${met} of ${cutoffs(l3)}.`;
+    }
+    default:
+      return `${points} is below ${cutoffs(l3)}.`;
+  }
+}
+function notInvited(rounds) {
+  const last = rounds.find((r) => r.cutoff !== null);
+  if (!last) return "Not invited in any published 189 round.";
+  return `Not invited in the last 4 rounds. It was last invited on ${formatDate(last.date)}, from ${last.cutoff} points.`;
+}
+function reason189(v189, points, rounds) {
+  if (isOffList(v189)) return "Not on the Home Affairs list for 189.";
+  switch (v189.label) {
+    case "not-eligible":
+      return points.eligible === false ? v189.why : `You need ${MIN_POINTS - points.base} more points to reach the ${MIN_POINTS}-point pass mark.`;
+    case "no-data":
+      return v189.tooFew ? "Home Affairs publishes every 189 count for it as fewer than 20 (0 to 19)." : "No published 189 pool or round lists it.";
+    case "not-invited":
+      return notInvited(rounds);
+    default:
+      return againstCutoffs(v189, points.base);
+  }
+}
+function countWords(count) {
+  if (count.min === 0 && count.max > 0)
+    return `fewer than ${count.max + 1} (0 to ${count.max})`;
+  return formatInterval(count).replace("–", " to ");
+}
+var FLAGS2 = {
+  "rules-being-checked": (name) => `We're still checking ${name}'s rules.`,
+  "needs-answers": (name) => `Some of ${name}'s rules need answers the report asks for.`
+};
+function namedReason(state, points) {
+  const name = theState(state.state);
+  const flag = state.flag ? ` ${FLAGS2[state.flag](name)}` : "";
+  if (!state.latest) {
+    return `${capital(name)}'s published invitation counts in the last 6 months are all above ${points} points.${flag}`;
+  }
+  const { month, count } = state.latest;
+  return `On ${formatDate(monthEnd(month))}, ${countWords(count)} EOIs at or below ${points} points held an invitation from ${name}.${flag}`;
+}
+function listReason(states) {
+  const names = joinAnd(states.map(theState));
+  return `On the list of ${names}, but no invitation counts are published to compare with.`;
+}
+function unnamedReason(input, label) {
+  if (label === "not-open") return "No state's rules fit your answers.";
+  if (label === "not-invited")
+    return "No state open to you invited this occupation in the last 6 months.";
+  return input.core ? "No state has published invitation data for the last 6 months." : "No state invitations are published for this occupation.";
+}
+function stateReason(input, o, visa) {
+  const visaLabel2 = stateVisaOf(o, visa);
+  const label = visaLabel2?.label ?? "no-data";
+  const named = namedState(visaLabel2);
+  const points = visa === "190" ? o.points.subclass190 : o.points.subclass491;
+  if (named) return namedReason(named, points);
+  const listed = listedBy(o, visa, label);
+  if (listed.length > 0) return listReason(listed);
+  return unnamedReason(input, label);
+}
+function freeReason(input, o, visa) {
+  if (visa === "189")
+    return reason189(o.v189, o.points, input.core?.rounds189 ?? []);
+  return stateReason(input, o, visa);
+}
+
 // src/lib/outlook/free-result.ts
 var VISAS = ["189", "190", "491"];
 function stamps(entered) {
@@ -1864,7 +1946,10 @@ function stamps(entered) {
     kind: "stamps",
     // From the answers as entered, like the report.
     points: calculatePoints(entered.profile, entered.asOf),
-    stamps: VISAS.map((visa) => stampFace(input, o, visa)),
+    stamps: VISAS.map((visa) => ({
+      ...stampFace(input, o, visa),
+      reason: freeReason(input, o, visa)
+    })),
     dataMonth: dataMonth(input)
   };
 }
@@ -2935,8 +3020,8 @@ function why(ctx) {
   const w491 = visaWhy(ctx, "491");
   const states = w190 === w491 ? `190 and 491: ${w190}.` : `190: ${w190}. 491: ${w491}.`;
   const confirm = v189.why.endsWith(CONFIRM) ? CONFIRM : "";
-  const reason189 = lowerFirst(withoutConfirm(v189.why));
-  return `No visa is Competitive or better, ${lead} 189: ${reason189} ${states}${confirm}`;
+  const reason1892 = lowerFirst(withoutConfirm(v189.why));
+  return `No visa is Competitive or better, ${lead} 189: ${reason1892} ${states}${confirm}`;
 }
 function buildHeadline(input, o, improve) {
   const ctx = {
@@ -4192,7 +4277,7 @@ function reportView(entered) {
   const name = occupationName(input);
   const base = o.points.base;
   const offList = o.v189.offList;
-  const cutoffs = offList ? null : cutoffColumns(input.core, base, improve);
+  const cutoffs2 = offList ? null : cutoffColumns(input.core, base, improve);
   const closed = o.v189.label === "not-invited";
   const queue = offList ? null : queueView(input.core, input.detail, base, input.profile.eoiDate, closed);
   return {
@@ -4204,8 +4289,8 @@ function reportView(entered) {
     stampBottom: stampBottom(input, o),
     wait: wait.text,
     visas: visaCards(input, o, wait),
-    cutoffs,
-    cutoffsEmpty: cutoffs ? null : offList ? `189 isn't available for ${name}, so there are no 189 cut-offs to show.` : `No 189 round in the published results lists ${name}, so there are no cut-offs to show.`,
+    cutoffs: cutoffs2,
+    cutoffsEmpty: cutoffs2 ? null : offList ? `189 isn't available for ${name}, so there are no 189 cut-offs to show.` : `No 189 round in the published results lists ${name}, so there are no cut-offs to show.`,
     queue,
     queueEmpty: queue ? null : offList ? `189 isn't available for ${name}, so there's no 189 queue to show.` : `SkillSelect hasn't published any 189 EOI counts for ${name}, so there's no queue to show.`,
     route: route2,

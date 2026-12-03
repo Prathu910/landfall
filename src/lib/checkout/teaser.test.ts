@@ -2,16 +2,12 @@ import { describe, expect, it } from "vitest";
 import { scenarioInput } from "../outlook/__fixtures__/scenario-input";
 import { buildFreeResult } from "../outlook/free-result";
 import type { FreeResult } from "../outlook/free-result";
-import { buildOutlookView } from "../outlook/view";
 import { BANNED_COPY } from "../report/copy";
-import { REPORT_SECTIONS } from "../report/sections";
 import {
   canBuy,
   CONTACT_LINE,
   offerAction,
   resultLine,
-  teaserLines,
-  TEASER_TITLE,
   whereLine,
 } from "./teaser";
 
@@ -34,35 +30,6 @@ function stampsOf(result: FreeResult) {
   if (result.kind !== "stamps") throw new Error(result.kind);
   return result;
 }
-
-describe("teaserLines", () => {
-  it("counts the sections the full report renders, for the reader's points", () => {
-    const result = stampsOf(freeResult("strong"));
-    // The full view for the same answers is a report, which ReportView
-    // renders as every section in REPORT_SECTIONS.
-    const { core, detail, ...rest } = scenarioInput("strong");
-    const view = buildOutlookView({
-      ...rest,
-      occupation: { status: "ready", core: core!, detail },
-    });
-    expect(view.kind).toBe("report");
-    expect(REPORT_SECTIONS).toHaveLength(7);
-    expect(teaserLines(result)).toEqual({
-      heading: `7 more sections, written for your ${result.points.base} points`,
-      ticks: [
-        "EOIs ahead of you, and your estimated wait",
-        "All 8 states checked against you",
-        "Your fastest ways to more points",
-      ],
-    });
-  });
-
-  it("never names a page count", () => {
-    const { heading } = teaserLines(stampsOf(freeResult("strong")));
-    expect(heading).not.toMatch(/page/i);
-    expect(TEASER_TITLE).not.toMatch(/page/i);
-  });
-});
 
 describe("canBuy", () => {
   it("no-data occupation gets no checkout", () => {
@@ -114,19 +81,16 @@ describe("resultLine", () => {
         reason: "no-occupation",
         note: null,
       }),
-    ).toBe("Choose an occupation to see your visa stamps and a full report.");
+    ).toBe(
+      "Choose an occupation to see a result for each visa and get a full report.",
+    );
   });
 });
 
 describe("the free result's copy", () => {
   it("uses none of the banned report wording", () => {
-    const result = stampsOf(freeResult("strong"));
-    const { heading, ticks } = teaserLines(result);
-    const points = result.points;
+    const points = stampsOf(freeResult("strong")).points;
     const lines = [
-      TEASER_TITLE,
-      heading,
-      ...ticks,
       resultLine(noStamps(freeResult("nodata"))),
       resultLine({ kind: "loading", points }),
       ...(["no-occupation", "load-failed", "dropped"] as const).map((reason) =>
@@ -149,8 +113,8 @@ describe("whereLine", () => {
 });
 
 describe("offerAction", () => {
-  it("shows the ticket only when the checkout is configured (R12)", () => {
-    expect(offerAction(false, true)).toBe("ticket");
+  it("shows the button only when the checkout is configured (R12)", () => {
+    expect(offerAction(false, true)).toBe("button");
     expect(offerAction(false, false)).toBe("contact");
     expect(offerAction(true, true)).toBe("sample");
     expect(offerAction(true, false)).toBe("sample");

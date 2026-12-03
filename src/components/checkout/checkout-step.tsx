@@ -25,7 +25,7 @@ type Props = {
   onNoData: () => void;
 };
 
-/** /check/'s checkout: the three beats, then the receipt with its ticket. */
+/** /check/'s checkout: what the report shows, beside the order and its form. */
 export function CheckoutStep(props: Props) {
   const { state, send, turnstileKey, refreshQuote } = useCheckout(props);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -50,7 +50,7 @@ export function CheckoutStep(props: Props) {
           onClick={props.onBack}
           disabled={!canLeave}
         >
-          Back to my free result
+          Back to my result
         </Button>
         <h2
           id="checkout-heading"
@@ -58,11 +58,11 @@ export function CheckoutStep(props: Props) {
           tabIndex={-1}
           className={styles.heading}
         >
-          Your full PR report
+          Full report: {props.reader.occupationName}, {props.reader.points}{" "}
+          points
         </h2>
       </div>
       <div className={styles.two}>
-        <BuildUp beats={props.beats} />
         <div className={styles.side}>
           <Receipt
             view={view}
@@ -79,6 +79,9 @@ export function CheckoutStep(props: Props) {
               onRetryQuote={refreshQuote}
             />
           </Receipt>
+        </div>
+        <div className={styles.main}>
+          <BuildUp beats={props.beats} />
         </div>
       </div>
     </section>

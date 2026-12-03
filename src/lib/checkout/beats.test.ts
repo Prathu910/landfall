@@ -3,6 +3,7 @@ import fixture from "../report-issue/__fixtures__/engine-input-261313.json";
 import type { OccupationCore } from "../data/types";
 import { BANNED_COPY } from "../report/copy";
 import { checkoutBeats } from "./beats";
+import { handoffQuestion } from "./handoff";
 
 const SE = (fixture.data as unknown as { core: OccupationCore }).core;
 const READER = {
@@ -13,21 +14,22 @@ const READER = {
 };
 
 describe("checkoutBeats", () => {
-  it("names what the report covers, from the reader's own data", () => {
+  it("asks the reader's own question, as the free result did", () => {
     const beats = checkoutBeats({ ...READER, core: SE });
-    expect(beats.items.map((item) => item.title)).toEqual([
-      "Your place in the 189 queue",
-      "Your estimated wait",
-      "190 and 491 in all 8 states",
-      "Your fastest ways to more points",
-      "PDF in your inbox, and a private link",
-    ]);
-    expect(beats.items[0].text).toBe(
-      `Among ${Number(SE.pool["189"]?.total).toLocaleString("en-AU")} Software Engineer EOIs, how many score above your 75, and how many sit at it.`,
+    expect(beats.question).toBe(
+      handoffQuestion({
+        occupationName: "Software Engineer",
+        points: 75,
+        core: SE,
+      }),
     );
-    expect(beats.items[1].text).toBe(
-      `From the last ${SE.rounds189.length} invitation rounds, labelled as an estimate.`,
+    expect(beats.question).toBe(
+      "How many of the 9,464 Software Engineer EOIs in the 189 pool score above your 75 points?",
     );
+  });
+
+  it("dates the data by the occupation record's month end", () => {
+    expect(checkoutBeats({ ...READER, core: SE }).dataDate).toBe("31 Oct 2026");
   });
 
   it("counts the data that goes into it, never a literal", () => {
@@ -37,9 +39,9 @@ describe("checkoutBeats", () => {
     );
     expect(beats.facts).toEqual([
       { value: months, label: "months of SkillSelect data" },
-      { value: 479, label: "occupations" },
+      { value: 479, label: "occupations with published data" },
       { value: SE.rounds189.length, label: "189 rounds read" },
-      { value: 8, label: "state programs" },
+      { value: 8, label: "states and territories" },
     ]);
   });
 
@@ -50,22 +52,15 @@ describe("checkoutBeats", () => {
       rounds189: [],
     };
     const beats = checkoutBeats({ ...READER, core: masked });
-    expect(beats.items[0].text).toBe(
-      "Among fewer than 20 Software Engineer EOIs, how many score above your 75, and how many sit at it.",
+    expect(beats.question).toBe(
+      "How many Software Engineer EOIs in the 189 pool score above your 75 points?",
     );
-    expect(beats.items[1].text).toBe(
-      "From recent invitation rounds, labelled as an estimate.",
-    );
-    const none = checkoutBeats({ ...READER, core: { ...SE, pool: {} } });
-    expect(none.items[0].text).toBe(
-      "Among Software Engineer EOIs, how many score above your 75, and how many sit at it.",
-    );
+    expect(beats.facts[2]).toEqual({ value: 0, label: "189 rounds read" });
   });
 
   it("keeps to the copy rules", () => {
     const beats = checkoutBeats({ ...READER, core: SE });
-    const text = beats.items.flatMap((item) => [item.title, item.text]);
-    for (const line of [...text, ...beats.facts.map((f) => f.label)])
+    for (const line of [beats.question, ...beats.facts.map((f) => f.label)])
       expect(line).not.toMatch(BANNED_COPY);
   });
 });

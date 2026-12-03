@@ -44,7 +44,7 @@ describe("buildFreeResult", () => {
       if (free.kind !== "stamps") continue;
       expect(view.kind, id).toBe("report");
       if (view.kind !== "report") continue;
-      expect(free.stamps, id).toEqual(view.visas.map(pick7));
+      expect(free.stamps.map(pick7), id).toEqual(view.visas.map(pick7));
       expect(free.points, id).toEqual(view.points);
       expect(free.dataMonth, id).toBe(view.dataMonth);
       compared += 1;
@@ -97,6 +97,15 @@ describe("buildFreeResult", () => {
     expect(free.points).toEqual(buildFreeResult(input).points);
   });
 
+  it("gives every stamp a reason line", () => {
+    for (const id of IDS) {
+      const free = buildFreeResult(viewInput(id));
+      if (free.kind !== "stamps") continue;
+      for (const stamp of free.stamps)
+        expect(stamp.reason, `${id} ${stamp.visa}`).toMatch(/\.$/);
+    }
+  });
+
   it("never carries captions", () => {
     for (const id of IDS) {
       const free = buildFreeResult(viewInput(id));
@@ -110,7 +119,7 @@ describe("buildFreeResult", () => {
   });
 });
 
-describe("stamp-face imports", () => {
+describe("stamp-face and free-reason imports", () => {
   it("reaches none of the report builder's heavy modules", () => {
     const seen = new Set<string>();
     const walk = (file: string) => {
@@ -126,6 +135,7 @@ describe("stamp-face imports", () => {
       }
     };
     walk(resolve(__dirname, "stamp-face.ts"));
+    walk(resolve(__dirname, "free-reason.ts"));
     const names = [...seen].map((f) => basename(f, ".ts"));
     for (const heavy of [
       "wait",
