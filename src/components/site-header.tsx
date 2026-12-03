@@ -86,7 +86,7 @@ export function SiteHeader() {
         lockScroll
         closeOnEscape
       >
-        <p className={styles.drawerLabel}>Explore MigrateLens</p>
+        <p className={styles.drawerLabel}>Menu</p>
         <nav className={styles.mobileNavigation} aria-label="Mobile navigation">
           {navLinks}
         </nav>
@@ -102,7 +102,7 @@ export function SiteHeader() {
           Check my points <ArrowUpRight size={18} aria-hidden />
         </Link>
         <p className={styles.drawerNote}>
-          Your points, with published SkillSelect data to put them in context.
+          A free points check for the 189, 190 and 491, with no email needed.
         </p>
       </Drawer>
     </>
