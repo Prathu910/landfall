@@ -22,7 +22,10 @@ export function SampleCta() {
           189, 190 and 491. From there you can get the full report for your
           occupation and score.
         </p>
-        <OfferLine className={styles.price} />
+        <OfferLine
+          className={styles.price}
+          fallback="You'll see the price after the free check, before you pay."
+        />
         <HomeAction href="/check/">Check my points, free</HomeAction>
         <p className={styles.note}>
           The free check needs no email, and nothing is sent.

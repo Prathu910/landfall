@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { defaultCurrency } from "@/lib/checkout/currency";
 import {
   REFUND_LINE,
@@ -17,7 +17,14 @@ type State = { kind: "loading" } | { kind: "failed" } | ReportOffer;
  * The report's price and the real founding count, from the live quote. The
  * line keeps its height while it loads, so nothing below it moves.
  */
-export function OfferLine({ className }: { className?: string }) {
+export function OfferLine({
+  className,
+  fallback,
+}: {
+  className?: string;
+  /** Shown when the quote can't load; defaults to a link to the sample. */
+  fallback?: ReactNode;
+}) {
   const [state, setState] = useState<State>({ kind: "loading" });
   useEffect(() => {
     let cancelled = false;
@@ -42,8 +49,12 @@ export function OfferLine({ className }: { className?: string }) {
   if (state.kind === "failed")
     return (
       <p className={classes}>
-        See what the full report shows in the{" "}
-        <a href="/sample/">sample report</a>.
+        {fallback ?? (
+          <>
+            See what the full report shows in the{" "}
+            <a href="/sample/">sample report</a>.
+          </>
+        )}
       </p>
     );
   return (
