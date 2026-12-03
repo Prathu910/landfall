@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { ChevronRight, Check } from "lucide-react";
 import { CheckFlow } from "@/components/check-flow";
 import { CheckExplainer } from "@/components/check/check-explainer";
-import { OfferLine } from "@/components/offer/offer-line";
 import { PASS_MARK, POINTS_TABLE } from "@/data/guide/points-table";
 import { pointsInBrief } from "@/lib/guide/points-table";
 import { formatDate } from "@/lib/migration";
@@ -61,7 +60,6 @@ export default function CheckPage() {
                 After your result you can get a full report for your occupation
                 (<Link href="/sample/">see a sample</Link>).
               </p>
-              <OfferLine className={styles.offerLine} />
             </div>
             <p className={styles.guideLink}>
               New to the process?{" "}

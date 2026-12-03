@@ -83,11 +83,6 @@
   text-decoration: underline;
   text-underline-offset: var(--check-unit);
 }
-/* The quote's sentence wraps to two lines in this column at every width. */
-.offerLine {
-  min-height: 3em;
-  margin-top: calc(var(--check-unit) * 1.5);
-}
 .guideLink {
   margin: calc(var(--check-unit) * 4) 0 0;
   font-size: var(--check-text-sm);
