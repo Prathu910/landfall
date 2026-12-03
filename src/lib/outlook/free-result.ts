@@ -3,16 +3,20 @@ import { calculatePoints } from "../migration";
 import { eoiExpiry } from "./eoi-expiry";
 import { evaluateProfile } from "./evaluate-profile";
 import type { OutlookInput } from "./evaluate-profile";
+import { freeReason } from "./free-reason";
 import { dataMonth } from "./phrases";
 import { stampFace } from "./stamp-face";
 import type { FreeStamp } from "./stamp-face";
 import type { OutlookViewInput } from "./view";
 
+/** A stamp and the one line under it that says why it reads as it does. */
+export type FreeResultStamp = FreeStamp & { reason: string | null };
+
 export type FreeResult =
   | {
       kind: "stamps";
       points: PointsResult;
-      stamps: FreeStamp[];
+      stamps: FreeResultStamp[];
       dataMonth: string;
     }
   | { kind: "loading"; points: PointsResult }
@@ -36,14 +40,18 @@ function stamps(entered: OutlookInput): FreeResult {
     kind: "stamps",
     // From the answers as entered, like the report.
     points: calculatePoints(entered.profile, entered.asOf),
-    stamps: VISAS.map((visa) => stampFace(input, o, visa)),
+    stamps: VISAS.map((visa) => ({
+      ...stampFace(input, o, visa),
+      reason: freeReason(input, o, visa),
+    })),
     dataMonth: dataMonth(input),
   };
 }
 
 /**
  * What a reader sees before paying: their points and the three visa stamps,
- * built without wait estimates, route, improve, evidence or facts.
+ * each with one reason line, built without wait estimates, route, improve,
+ * evidence or facts.
  */
 export function buildFreeResult(input: OutlookViewInput): FreeResult {
   const { occupation, ...rest } = input;
