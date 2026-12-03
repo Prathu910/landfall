@@ -6,17 +6,19 @@ The frontend remains a Cloudflare Pages static export. Calculations and feedback
 
 Set these independently for Cloudflare Production and Preview builds. Changing them requires a new build.
 
-| Variable                         | Value                                                                                  |
-| -------------------------------- | -------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`       | Project URL for the appropriate staging or production Supabase project, without a path |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Public managed Turnstile widget key for the corresponding frontend hostname            |
-| `NEXT_PUBLIC_PRIVACY_EMAIL`      | Working monitored mailbox for privacy questions and deletion requests                  |
+| Variable                         | Value                                                                                               |
+| -------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`       | Project URL for the appropriate staging or production Supabase project, without a path              |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Public managed Turnstile widget key for the corresponding frontend hostname                         |
+| `NEXT_PUBLIC_PRIVACY_EMAIL`      | Working monitored mailbox for privacy questions and deletion requests                               |
+| `NEXT_PUBLIC_POSTHOG_KEY`        | Production only. PostHog project key (`phc_…`); unset means analytics off (see "PostHog analytics") |
+| `NEXT_PUBLIC_POSTHOG_HOST`       | Production only. `https://eu.i.posthog.com` (the default)                                           |
 
 Missing or invalid public settings leave the feedback form unavailable; no save is simulated. The public sample and occupation pages keep working.
 
 ### The paid report checkout
 
-`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` now also power the checkout on `/check/` and the `/report/` page: the quote, the founding code, the Razorpay order, the report link and corrections all go to the report Functions at `${NEXT_PUBLIC_SUPABASE_URL}/functions/v1/`, and the checkout's Turnstile uses the action `report`. Without them the free result still works and the checkout says something went wrong. The frontend needs **no Razorpay value**: the public key ID arrives with each `report-order` reply, and Razorpay's `checkout.js` loads only when the reader presses Pay. The free check sends nothing; the profile and email reach the server only after the reader asks for the report and ticks the consent box. The email is held in memory and never saved on the device. The checkout and report pages are rehearsed against a local stub before any deploy, never against live keys (see the founder checklist at the top of `docs/HANDOFF.md`).
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` now also power the checkout on `/check/` and the `/report/` page: the quote, the founding code, the Razorpay order, the report link and corrections all go to the report Functions at `${NEXT_PUBLIC_SUPABASE_URL}/functions/v1/`, and the checkout's Turnstile uses the action `report`. Without them the free result still works and the checkout says something went wrong. The frontend needs **no Razorpay value**: the public key ID arrives with each `report-order` reply, and Razorpay's `checkout.js` loads only when the reader presses Pay. The free check sends no answers (only the anonymous visit and step counts of "PostHog analytics", when its key is set); the profile and email reach the server only after the reader asks for the report and ticks the consent box. The email is held in memory and never saved on the device. The checkout and report pages are rehearsed against a local stub before any deploy, never against live keys (see the founder checklist at the top of `docs/HANDOFF.md`).
 
 No Supabase secret/service-role key, database password or Turnstile secret belongs in a `NEXT_PUBLIC_` value or frontend environment file.
 
@@ -87,6 +89,69 @@ The privacy section discloses Cloudflare Web Analytics, but nothing in the code 
 2. **Turn it off.** Disable Web Analytics in both places above and purge the cache. The privacy sentence about Cloudflare Web Analytics in `src/components/methodology/method-privacy.tsx` then needs removing in a release.
 
 **Check it worked.** `curl -s https://migratelens.com/ | grep -o 'data-cf-beacon=[^>]*'` shows a new token (or nothing, if turned off); in Chrome DevTools the Console has no CORS error and the Network tab's `rum` request succeeds; then `npm run lighthouse -- --base-url https://migratelens.com --only / --runs 1` shows Best Practices 100. Don't paste a manual beacon snippet into the code while automatic setup is on: two beacons would double-count.
+
+## PostHog analytics
+
+Founder decision, 3 Dec 2026 (`docs/STRATEGY.md`): cookieless PostHog in the EU, counting page visits and the steps of the funnel, never a reader's answers. The code is `src/lib/analytics/` (the event catalogue `events.ts`, the sanitiser, the tracker, the checkout transitions) and `src/components/analytics/` (`track()`, the loader, the slim posthog-js client). **Without `NEXT_PUBLIC_POSTHOG_KEY` analytics is off:** the build contains no PostHog code or host, nothing is downloaded and `track()` does nothing. Previews and staging stay off by leaving the key unset there.
+
+**What it does when on.** After the page's `load` event and an idle moment, the page downloads its own posthog-js chunk (the slim build without external scripts, about 55 KB gzipped, never part of first load) and starts it with in-memory persistence (no cookies, no localStorage; a new anonymous id per page load), autocapture, session replay, surveys, heatmaps, exception and web-vitals capture, feature flags and remote config all off, and Do Not Track and Global Privacy Control respected (nothing loads). A `before_send` hook drops every event outside the catalogue and every property outside its allowlist, cuts URLs and referrers to origin and path (plus a valid `?occupation=` code) and drops person properties. `/report/` never loads it and sends nothing. Browsers PostHog takes for bots (including Lighthouse and headless Chrome) are dropped by PostHog itself, with a console warning, not an error.
+
+### Setup (founder)
+
+1. Create a PostHog Cloud project in the **EU** region (`https://eu.posthog.com`).
+2. In **Project settings**: turn on **Discard client IP data**; leave **Autocapture**, **Session replay**, **Surveys**, **Heatmaps** and **Web vitals** off (the code also turns them off); there is no cookie banner because nothing is stored in the browser.
+3. Copy the **Project API key** (`phc_…`, public) and the host.
+4. In Cloudflare: **Workers & Pages → the MigrateLens project → Settings → Variables and secrets**, add to **Production only**:
+   - `NEXT_PUBLIC_POSTHOG_KEY` = the `phc_…` key
+   - `NEXT_PUBLIC_POSTHOG_HOST` = `https://eu.i.posthog.com` (the default if unset)
+5. Redeploy production (a new build: the values are baked in at build time).
+6. Check: open `https://migratelens.com/` with DevTools → Network, wait a few seconds, and see one `e/` POST to `eu.i.posthog.com` carrying `$pageview`; Application → Cookies and Local Storage show nothing from PostHog; a `/report/#…` link makes no PostHog request. In PostHog, **Activity** lists the events.
+
+### The funnel
+
+In PostHog: **Product analytics → New insight → Funnel**, conversion window 1 day, counting unique ids (each page load is a new id, so read this as visits; client-side navigation keeps the same id). Steps:
+
+1. `$pageview` (optionally filtered to path `/`)
+2. `cta_clicked` (target `check`)
+3. `check_started`
+4. `check_step_completed` with `step = 1`, then `2`, `3`, `4`
+5. `free_result_shown`
+6. `report_handoff_viewed`
+7. `report_cta_clicked`
+8. `checkout_submitted`
+9. `report_issued`
+
+Break down by `kind` on `checkout_submitted` and `report_issued` (founding or paid). A second funnel for drop-off inside the form: `check_step_completed` step N → `check_step_invalid` broken down by `field`.
+
+### Events and their properties
+
+The source of truth is `src/lib/analytics/events.ts`; a property is always a boolean, a step number (1–4) or a value from a fixed list.
+
+| Event                                                                                                     | Properties                                                                         | When                                                      |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `$pageview`                                                                                               | URL as origin + path (+ `?occupation=` code)                                       | Every client route change except `/report/`               |
+| `cta_clicked`                                                                                             | `location` (fixed id, see `cta-locations.ts`), `target` `check`/`sample`           | A main link to `/check/` or `/sample/` (`data-track-cta`) |
+| `check_started`                                                                                           | `prefilled_occupation` boolean                                                     | First interaction with the form                           |
+| `check_step_completed`                                                                                    | `step` 1–4                                                                         | Continue passes a step (4 = result requested)             |
+| `check_step_invalid`                                                                                      | `step`, `field` (form field id)                                                    | Validation blocks Continue                                |
+| `check_sample_answers_used`, `check_answers_saved_locally`, `check_answers_cleared`, `check_edit_answers` | none                                                                               | The matching button or opt-in                             |
+| `free_result_shown`                                                                                       | `kind` `stamps`/`points-only`, `reason`                                            | Each result shown                                         |
+| `report_handoff_viewed`                                                                                   | `offer` `founding`/`paid`/`failed`/`pending`, `action` `button`/`sample`/`contact` | The hand-off scrolls into view (once)                     |
+| `report_cta_clicked`                                                                                      | `location` `handoff`                                                               | "Get my full report"                                      |
+| `checkout_opened`                                                                                         | none                                                                               | The checkout opens                                        |
+| `checkout_currency_changed`                                                                               | `currency` `INR`/`USD`                                                             | Currency switch                                           |
+| `checkout_submitted`                                                                                      | `kind` `founding`/`paid`                                                           | The receipt is submitted                                  |
+| `founding_code_sent`, `founding_code_resent`, `founding_code_invalid`, `founding_wait`                    | none                                                                               | Founding code steps                                       |
+| `payment_opened`, `payment_dismissed`, `payment_failed`                                                   | none                                                                               | Razorpay Checkout                                         |
+| `checkout_error`                                                                                          | `stage` (checkout status), `code` (error code; never its message)                  | Any other checkout error                                  |
+| `report_issued`                                                                                           | `kind` `founding`/`paid`                                                           | Just before the redirect to `/report/` (no token)         |
+| `quote_failed`                                                                                            | none                                                                               | The price quote failed, once per page                     |
+| `sample_tab_selected`                                                                                     | `tab` `strong`/`middle`/`notinv`/`none`                                            | A `/sample/` tab                                          |
+| `guide_tool_used`                                                                                         | `tool` `path_picker`/`quick_check`/`cost_estimator`                                | First use per page load                                   |
+| `feedback_submitted`                                                                                      | none                                                                               | Feedback sent                                             |
+| `theme_changed`                                                                                           | `theme` `light`/`dark`/`auto`                                                      | Appearance switch                                         |
+
+Adding an event: add it to `EVENTS` (the tests reject free-string props), call `track()` where the behaviour happens, list it here, and update the privacy policy if it counts something new.
 
 ## Monthly data pipeline (GitHub Actions)
 
