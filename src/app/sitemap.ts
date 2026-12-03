@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { occupationIndex } from "../components/data/occupation-index";
 import { GUIDE_CHECKED_AT } from "../data/guide/sources";
 import { loadManifest, loadOccupationCore } from "../lib/data/load-server";
-import { LEGAL_SLUGS, LEGAL_UPDATED } from "../lib/legal/copy";
+import { LEGAL_PAGES, LEGAL_SLUGS, pageUpdated } from "../lib/legal/copy";
 import type { OccupationCore } from "../lib/data/types";
 import { sitemapEntries } from "../lib/occupation-page/meta";
 import { SITE_URL } from "../lib/site";
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // The legal pages are dated by their last revision, not the data.
     ...LEGAL_SLUGS.map((slug) => ({
       url: `${SITE_URL}/${slug}/`,
-      lastModified: LEGAL_UPDATED,
+      lastModified: pageUpdated(LEGAL_PAGES[slug]),
     })),
   ];
 }

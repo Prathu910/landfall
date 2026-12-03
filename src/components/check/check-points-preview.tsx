@@ -99,9 +99,10 @@ export function CheckPointsPreview({ result }: { result: PointsResult }) {
       <div className={styles.privacy}>
         <ShieldCheck size={18} aria-hidden />
         <p>
-          Your points and result are worked out in this browser, and nothing is
-          sent to us. Only if you ask for the full report do your answers and
-          email go to our server to build it. See our{" "}
+          Your points and result are worked out in this browser, and your
+          answers stay here. We count anonymous page visits and which step of
+          the check is reached, never your answers. Only if you ask for the full
+          report do your answers and email go to our server to build it. See our{" "}
           <Link href="/privacy/">privacy policy</Link>.
         </p>
       </div>

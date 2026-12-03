@@ -30,8 +30,9 @@ export function CheckExplainer({
         </p>
         <p>
           Your points and a result for each visa are free, with no account or
-          email. Nothing you enter leaves your browser unless you ask for the
-          full report.
+          email. Your answers don’t leave this browser unless you ask for the
+          full report. We count anonymous page visits and which step of the
+          check is reached, never your answers.
         </p>
         <p>
           <Link href="/guide/points-table/">See the full points table</Link> or{" "}

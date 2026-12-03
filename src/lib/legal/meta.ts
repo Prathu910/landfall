@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_URL } from "../site";
 import {
   AI_READ_PARAGRAPH,
   LEGAL_PAGES,
-  LEGAL_UPDATED,
+  pageUpdated,
   type LegalPage,
   type LegalSlug,
 } from "./copy";
@@ -28,7 +28,7 @@ export function legalJsonLd(page: LegalPage): object[] {
       name: page.title,
       description: page.description,
       url: `${SITE_URL}/${page.slug}/`,
-      dateModified: LEGAL_UPDATED,
+      dateModified: pageUpdated(page),
     }),
     breadcrumbLd([
       { name: SITE_NAME, item: `${SITE_URL}/` },

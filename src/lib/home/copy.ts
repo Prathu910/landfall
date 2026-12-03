@@ -136,7 +136,7 @@ export function homeQuestions(dataMonth: string): HomeQuestion[] {
       id: "answers",
       question: "Where do my answers go?",
       answer: [
-        "The free check runs in your browser and sends us nothing. When you claim or buy the full report, your answers and email go to our server to build it, and we don’t subscribe you to marketing. Our ",
+        "The free check runs in your browser, and your answers stay there. We count anonymous page visits and which step of the check is reached, never your answers. When you claim or buy the full report, your answers and email go to our server to build it, and we don’t subscribe you to marketing. Our ",
         { href: "/privacy/", text: "privacy policy" },
         " says how long we keep them.",
       ],

@@ -17,7 +17,7 @@ The site was judged "AI-generated, boring, and unclear about what it offers" (fo
 
 Use `src/lib/offer/report-offer.ts` for the list and the offer line. Never invent a second description.
 
-- **Free check:** your points and a result for each of the 189, 190 and 491. No email, nothing sent.
+- **Free check:** your points and a result for each of the 189, 190 and 491. No email; the answers never leave the browser (we count anonymous visits and check steps only, never answers).
 - **Full report** for your occupation and score: how many EOIs score above you, the last six 189 cut-offs, what each state invited at or below your points, the dates that will cost you points and what would change your result, plus an estimated wait (labelled as an estimate). A PDF to keep, 7 days to correct your answers.
 - **Price:** free for the first 100 (show the real number left from the quote), then the quote's price. Full refund within 7 days. Prices and counts only ever come from the quote, never typed into copy.
 

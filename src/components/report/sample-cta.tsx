@@ -26,9 +26,12 @@ export function SampleCta() {
           className={styles.price}
           fallback="You'll see the price after the free check, before you pay."
         />
-        <HomeAction href="/check/">Check my points, free</HomeAction>
+        <HomeAction href="/check/" track="sample_cta">
+          Check my points, free
+        </HomeAction>
         <p className={styles.note}>
-          The free check needs no email, and nothing is sent.
+          The free check needs no email, and it doesn’t send your answers
+          anywhere.
         </p>
       </div>
       <div className={styles.contents}>
