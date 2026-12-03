@@ -134,7 +134,6 @@ function StateBand({
           id="report"
           heading={view.report.heading}
           text={view.report.text}
-          stamp={REPORT_STAMP}
           headingId="report-heading"
         />
       );
@@ -165,12 +164,6 @@ function StateBand({
       );
   }
 }
-
-const REPORT_STAMP = {
-  top: "MIGRATELENS",
-  word: "YOUR STATE OUTLOOK",
-  bottom: "190 · 491",
-};
 
 export default async function StatePage({ params }: Props) {
   const view = await viewFor(params);

@@ -31,7 +31,7 @@ export default function StatesPage() {
           eyebrow="190 and 491 nomination"
           icon={MapPinned}
           title="State and territory nomination programs"
-          intro="Federal points are one part. Each state and territory has its own criteria, priorities and selection process for nomination."
+          intro="Each state and territory chooses who it nominates for the 190 and 491 with its own rules, occupation lists and selection process, apart from your federal points."
           meta={[
             `${cards.length} states and territories`,
             `${PROGRAM_YEAR} program year`,
@@ -56,9 +56,9 @@ export default function StatesPage() {
               <Info size={17} aria-hidden />
               <div>
                 <p>
-                  Sourced program summaries. A state’s system is separate from
-                  federal points. Places, pathways and opening conditions can
-                  change; these summaries do not establish personal eligibility.
+                  Each card sums up a state’s published program, with the date
+                  we checked it. Places, streams and opening dates can change,
+                  and the official page has the current rules.
                 </p>
                 <p>
                   To see whether your occupation is on each state’s list, open

@@ -1,10 +1,6 @@
 /* An always-dark panel: color-scheme light inside, so its text tokens keep
    the light design's on-ink values in both themes (globals.css). */
 .cta {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 14.375rem;
-  gap: calc(var(--brand-unit) * 7.5);
-  align-items: center;
   padding: calc(var(--brand-unit) * 10);
   border-radius: calc(var(--brand-unit) * 5);
   color-scheme: light;
@@ -56,16 +52,18 @@
   outline: 3px solid var(--focus-ring-on-dark);
   outline-offset: 3px;
 }
-/* 230px keeps the ring text at 12px or more (BIG_STAMP.minWidth). */
-.stamp {
-  display: block;
-  width: 14.375rem;
-  height: auto;
-  color: var(--brand-on-dark);
+.offer {
+  max-width: 35rem;
+  margin-top: calc(var(--brand-unit) * 4);
+  color: var(--brand-paper);
+  font-size: 1rem;
+}
+.offer a {
+  color: inherit;
+  text-decoration: underline;
 }
 @media screen and (max-width: 900px) {
   .cta {
-    grid-template-columns: minmax(0, 1fr);
     padding: calc(var(--brand-unit) * 7) calc(var(--brand-unit) * 5.5);
   }
 }

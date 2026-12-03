@@ -184,7 +184,7 @@ export function buildNotListedView(
       poolLabel: "EOIs in pool",
       note: notListedNote(row),
     })),
-    caption: `${which} on the Home Affairs 189 occupation list (checked ${dayText(data.sources.federalListCheckedAt)}). Not listed means the round's table didn't include them; it isn't a zero cut-off.`,
+    caption: `${which} on the Home Affairs 189 occupation list (checked ${dayText(data.sources.federalListCheckedAt)}). Not listed means the round's table didn't include them, so the round invited none of their EOIs.`,
   };
 }
 

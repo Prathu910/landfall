@@ -129,7 +129,7 @@ function glance(facts: StateFacts): StatePageView["glance"] {
   const waiting = STATE_VISAS.map((visa) => ({
     label: `EOIs waiting that name ${searchName}, ${visa}`,
     figure: poolText(facts.visas[visa].pool),
-    note: "EOIs, not individuals; one EOI can name several states",
+    note: "One EOI can name several states",
   }));
   const n = facts.nominations;
   return {
@@ -241,7 +241,7 @@ export function buildStatePageView(input: StateViewInput): StatePageView {
     },
     glance: glance(facts),
     months: {
-      lead: `Each bar is the number of EOIs holding ${a} invitation on the last day of the month. It is a month-end count, not a count of new invitations: an invitation stays in it until it is used or lapses, so months overlap and are never added together.`,
+      lead: `Each bar counts the EOIs holding ${a} invitation on the last day of the month. An invitation stays in the count until it is used or lapses, so one invitation can show in several months and the months are never added together.`,
       cards: STATE_VISAS.map((visa) =>
         monthsCardView(facts.visas[visa], page.searchName),
       ),
@@ -261,8 +261,8 @@ export function buildStatePageView(input: StateViewInput): StatePageView {
       selection: selectionViews(facts),
     },
     report: {
-      heading: `Where would ${page.searchName} put your points?`,
-      text: `The free check gives your points and three visa stamps, 189, 190 and 491, with no email or account. The full personal report then checks your answers against ${page.searchName}'s ${facts.programYear} rules and this invitation data, beside the other seven states and territories. It is a one-off purchase, free for founding readers while places last, with a 7-day no-questions refund.`,
+      heading: `What has ${page.searchName} invited at your points?`,
+      text: `The free check gives your points and a result for each of the 189, 190 and 491, with no email. The full report then shows what ${page.searchName} and the other seven states and territories invited at or below your points, and checks your answers against ${page.searchName}'s ${facts.programYear} rules.`,
     },
     compare: STATE_VISAS.map((visa) =>
       buildStateSection(

@@ -45,7 +45,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const CONTENTS = [
-  { id: "path", label: "Which path fits you" },
+  { id: "path", label: "Which visas fit you" },
   { id: "visas", label: "189 vs 190 vs 491" },
   { id: "steps", label: "Step by step" },
   { id: "points", label: "Points and basics" },
@@ -78,7 +78,7 @@ export default function GuideHubPage() {
           eyebrow="Australian skilled PR, step by step"
           icon={Route}
           title={PAGE.heading}
-          intro="Three visas, one points test. The route from choosing your occupation to a visa decision, with the official rule, who runs each step and what it costs."
+          intro="The 189, 190 and 491 share one points test and one SkillSelect EOI. This guide goes from choosing your occupation to the visa decision, with the official rule, who runs each step and what it costs."
           meta={[
             <>
               Checked{" "}
@@ -100,7 +100,7 @@ export default function GuideHubPage() {
         />
         <GuideContents items={CONTENTS} />
         <section id="path" className={page.section} aria-labelledby="path-h">
-          <h2 id="path-h">Which path fits you?</h2>
+          <h2 id="path-h">Which visas can your occupation use?</h2>
           <p className={page.sectionIntro}>
             Tell us where you are and your occupation. We check it against the
             Home Affairs list for each visa and the state lists we import.

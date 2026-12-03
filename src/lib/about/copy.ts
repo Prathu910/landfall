@@ -17,15 +17,15 @@ export type AboutSection = {
 };
 
 export const ABOUT_INTRO =
-  "MigrateLens is an independent information site for Australian skilled migration. It compares points for the 189, 190 and 491 visas with published SkillSelect data from the Department of Home Affairs, and says plainly what that data shows.";
+  "MigrateLens is an independent site about Australian skilled migration. It puts your points for the 189, 190 and 491 visas next to the SkillSelect data that the Department of Home Affairs publishes each month.";
 
 export const ABOUT_SECTIONS: AboutSection[] = [
   {
     id: "who",
     heading: "Who runs MigrateLens",
     paragraphs: [
-      `MigrateLens is run from ${SELLER.city}, ${SELLER.country}, by a skilled migrant who went through Australian skilled migration and paid an agency for a PR report that said only “you qualify, submit and hope”. MigrateLens is the frank, data-first reading that report didn’t give.`,
-      "The founder doesn’t publish a name for now. Trust comes from what can be checked instead: an open methodology, a dated source for every figure and a public monthly changelog.",
+      `MigrateLens is run from ${SELLER.city}, ${SELLER.country}, by a skilled migrant who went through Australian skilled migration and paid an agency for a PR report that said only “you qualify, submit and hope”. MigrateLens gives the numbers that report left out: how many EOIs score above you, the recent cut-offs and what each state invited.`,
+      "The founder doesn’t publish a name for now. Instead, you can check the work: the method is open, every figure has a dated source and each month’s changes are published.",
     ],
   },
   {
@@ -47,7 +47,7 @@ export const ABOUT_SECTIONS: AboutSection[] = [
     heading: "Data and editorial policy",
     paragraphs: [
       "Figures come only from published sources: the SkillSelect EOI dashboard and invitation rounds from Home Affairs, the Home Affairs visa and points pages, and each state and territory’s own nomination pages.",
-      "SkillSelect masks counts under 20 as “<20”; MigrateLens keeps each one as a range of 0 to 19, which may be zero, and never turns it into a single number. Counts are EOIs (expressions of interest), not individuals: one person can hold several. A round that didn’t list an occupation shows “Not listed”, never a cut-off of zero.",
+      "SkillSelect publishes counts under 20 as “<20”. MigrateLens keeps each one as a range of 0 to 19 and never turns it into a single number. Each count is of EOIs (Expressions of Interest), and one person can hold several. When a round invited no EOIs for an occupation, the site shows “Not listed”.",
       "MigrateLens publishes no percentage chances. Labels, waits and other estimates are computed in code from published history and marked as estimates. If a report’s summary is worded by AI, the AI only words facts the code has already computed; it never decides a label or a number.",
       "Every fee and rule is taken by hand from the official page, with the date it was checked. Where a page couldn’t be read, the site says “Check current fee” and links the page instead of guessing.",
       {
