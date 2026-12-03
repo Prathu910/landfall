@@ -48,9 +48,9 @@ export function CheckReviewStep({
         ))}
       </div>
       <Alert icon={<ShieldCheck size={18} />} color="ink" radius="md">
-        Your answers are self-reported. Your free result shows your points and
-        your outlook for each visa from published data; it does not establish
-        visa eligibility or guarantee an invitation.
+        These are your own answers, and no documents are checked. The result
+        compares your points with published data. It can’t confirm you’re
+        eligible for a visa or promise an invitation.
       </Alert>
       <Checkbox
         label="Save my progress on this device"

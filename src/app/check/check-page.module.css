@@ -28,21 +28,19 @@
   padding-block: calc(var(--check-unit) * 9);
 }
 .context {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--check-unit) * 2);
-  margin-bottom: calc(var(--check-unit) * 3);
+  margin: 0 0 calc(var(--check-unit) * 3);
   color: var(--check-green);
   font-size: var(--check-text-sm);
   font-weight: 550;
 }
 .heading h1 {
-  font: 650 clamp(2.25rem, 4.2vw, 3.25rem) / 1.08 var(--check-font);
-  letter-spacing: -0.045em;
-  max-width: 16ch;
+  font: 650 clamp(2rem, 4vw, 3rem) / 1.1 var(--check-font);
+  letter-spacing: -0.04em;
+  max-width: 18ch;
 }
 .description {
-  max-width: 27rem;
+  max-width: 34rem;
+  margin: calc(var(--check-unit) * 4) 0 0;
   font-size: var(--check-text);
   line-height: 1.7;
   color: var(--check-muted);
@@ -64,6 +62,31 @@
 }
 .facts svg {
   color: var(--check-green);
+}
+.aside {
+  flex: 0 1 25rem;
+}
+.offer {
+  padding: calc(var(--check-unit) * 3) calc(var(--check-unit) * 4);
+  border-left: 3px solid var(--check-green);
+  border-radius: calc(var(--check-unit) * 1.5);
+  background: var(--check-paper);
+  font-size: var(--check-text);
+  line-height: 1.5;
+}
+.offer p {
+  margin: 0;
+}
+.offer a {
+  color: var(--check-green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: var(--check-unit);
+}
+/* The quote's sentence wraps to two lines in this column at every width. */
+.offerLine {
+  min-height: 3em;
+  margin-top: calc(var(--check-unit) * 1.5);
 }
 .guideLink {
   margin: calc(var(--check-unit) * 4) 0 0;

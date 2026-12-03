@@ -1,33 +1,15 @@
 "use client";
 
-import {
-  persistCheckProfile,
-  clearSavedProfile,
-  migrateLegacyProfile,
-  STORAGE_KEY,
-} from "@/lib/profile-storage";
-import { useEffect, useState, useRef } from "react";
-import { START_OVER, TRY_SAMPLE_ANSWERS } from "@/lib/check-actions";
+import { clearSavedProfile } from "@/lib/profile-storage";
+import { useState, useRef } from "react";
+import { START_OVER } from "@/lib/check-actions";
 import { stepError } from "@/lib/check-validation";
-import { Alert, Button, Progress } from "@mantine/core";
+import { Alert, Button } from "@mantine/core";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  RotateCcw,
-  Check,
-  LockKeyhole,
-  ScanLine,
-} from "lucide-react";
-import {
-  emptyProfile,
-  calculatePoints,
-  localToday,
-  type Profile,
-} from "@/lib/migration";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
+import { emptyProfile, calculatePoints, type Profile } from "@/lib/migration";
 import { sampleReportProfile } from "@/lib/sample";
-import { parseProfile } from "@/lib/profile-guard";
-import { resetStateRelativeAnswers, restoreProfile } from "@/lib/state-answers";
+import { resetStateRelativeAnswers } from "@/lib/state-answers";
 import type { ReportSource } from "@/lib/data/report-source";
 import { snapshotCoverage } from "@/lib/data/coverage";
 import { publishedOccupationCode } from "@/lib/data/occupation-url";
@@ -40,24 +22,18 @@ import {
   useOccupationCore,
   useOccupationDetail,
 } from "./data/use-occupation-core";
-import { CheckReviewStep } from "./check-review-step";
-import { CheckProfileStep } from "./check/check-profile-step";
-import { CheckStudyStep } from "./check/check-study-step";
-import { CheckWorkStep } from "./check/check-work-step";
+import { CheckFlowFooter } from "./check/check-flow-footer";
 import { CheckFlowTheme } from "./check/check-flow-theme";
+import { CheckStepFields } from "./check/check-step-fields";
+import { CheckStepNav } from "./check/check-step-nav";
+import { STEPS } from "./check/check-steps";
 import { CheckResult } from "./check/check-result";
 import { CheckPointsPreview } from "./check/check-points-preview";
+import { useCheckStorage } from "./check/use-check-storage";
 import styles from "./check-flow.module.css";
 
 const OCCUPATIONS_WITH_DATA = snapshotCoverage(occupationIndex).withData;
 const STATE_COUNT = new Set(stateRuleData.rules.rules.map((r) => r.state)).size;
-
-const STEPS = [
-  "Your profile",
-  "English & study",
-  "Work & details",
-  "Your overview",
-];
 
 export function CheckFlow({ source }: { source: ReportSource }) {
   const [profile, setProfile] = useState<Profile>({ ...emptyProfile });
@@ -65,49 +41,18 @@ export function CheckFlow({ source }: { source: ReportSource }) {
   const [sampleRun, setSampleRun] = useState(false);
   const [asOf, setAsOf] = useState("2026-11-17");
   const [save, setSave] = useState(false);
-  const [loaded, setLoaded] = useState(false);
   const [showResult, setShowResult] = useState(false);
   const [error, setError] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const reduceMotion = useReducedMotion();
-  // Browser-only state (local date, opt-in saved profile, ?occupation=) is read
-  // after hydration so the statically exported HTML matches the first render.
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- post-hydration sync with browser storage
-    setAsOf(localToday());
-    try {
-      migrateLegacyProfile(localStorage);
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
-        const restored =
-          parsed && typeof parsed === "object"
-            ? parseProfile(restoreProfile(parsed as Record<string, unknown>))
-            : null;
-        if (restored) {
-          setProfile(restored);
-          setSave(true);
-        }
-      }
-    } catch {
-      /* A blocked store never prevents the free check. */
-    }
-    const code = new URLSearchParams(window.location.search).get("occupation");
-    if (code && occupationIndex.some((o) => o.code === code))
-      // A saved profile's work answers were about its own occupation.
-      setProfile((p) =>
-        resetStateRelativeAnswers(p, { ...p, occupation: code }),
-      );
-    setLoaded(true);
-  }, []);
-  useEffect(() => {
-    if (!loaded) return;
-    try {
-      persistCheckProfile(localStorage, profile, save, sampleRun);
-    } catch {
-      /* Optional local saving may be unavailable. */
-    }
-  }, [profile, save, loaded, sampleRun]);
+  useCheckStorage({
+    profile,
+    setProfile,
+    save,
+    setSave,
+    sampleRun,
+    setAsOf,
+  });
   const result = calculatePoints(profile, asOf);
   // Fetched as soon as an occupation is chosen, so the report is usually ready.
   const publishedCode = publishedOccupationCode(
@@ -118,9 +63,8 @@ export function CheckFlow({ source }: { source: ReportSource }) {
     useOccupationCore(publishedCode, occupationIndex),
     useOccupationDetail(publishedCode, occupationIndex),
   );
-  const occupationName =
-    occupationIndex.find((o) => o.code === profile.occupation)?.name ??
-    "Other · points check only";
+  const indexed = occupationIndex.find((o) => o.code === profile.occupation);
+  const occupationName = indexed?.name ?? "Other · points check only";
   // Every answer goes through here, so the opt-in saving effect applies to all
   // and answers about the state you live in, or about the occupation, reset
   // when that changes.
@@ -148,11 +92,8 @@ export function CheckFlow({ source }: { source: ReportSource }) {
     const problem = stepError(step, profile, asOf);
     if (problem) return setError(problem);
     if (step === 3) {
+      // The result scrolls itself into view (check-result.tsx).
       setShowResult(true);
-      window.scrollTo({
-        top: 0,
-        behavior: reduceMotion ? "instant" : "smooth",
-      });
     } else changeStep(step + 1);
   };
   if (showResult)
@@ -174,7 +115,7 @@ export function CheckFlow({ source }: { source: ReportSource }) {
         core={occupation.status === "ready" ? occupation.core : null}
         occupationsWithData={OCCUPATIONS_WITH_DATA}
         stateCount={STATE_COUNT}
-        occupationName={occupationName}
+        occupationName={indexed?.name ?? null}
         whereLine={whereLine(
           occupationName,
           profile.onshore,
@@ -200,43 +141,7 @@ export function CheckFlow({ source }: { source: ReportSource }) {
             }}
           >
             <fieldset className={styles.fieldset}>
-              <div className={styles.stepMeta}>
-                <span className={styles.checkLabel}>
-                  <ScanLine size={17} aria-hidden /> Your free points check
-                </span>
-                <span>Step {step + 1} / 4</span>
-              </div>
-              <Progress
-                value={(step + 1) * 25}
-                size={4}
-                radius="xl"
-                color="ink"
-                aria-label={`Step ${step + 1} of 4`}
-                className={styles.progress}
-              />
-              <div className={styles.steps} aria-label="Check progress">
-                {STEPS.map((title, index) => (
-                  <button
-                    type="button"
-                    aria-current={step === index ? "step" : undefined}
-                    className={
-                      step === index
-                        ? styles.activeStep
-                        : index < step
-                          ? styles.completedStep
-                          : ""
-                    }
-                    key={title}
-                    disabled={index > step}
-                    onClick={() => changeStep(index)}
-                  >
-                    <span>
-                      {index < step ? <Check size={12} /> : index + 1}
-                    </span>
-                    <small>{title}</small>
-                  </button>
-                ))}
-              </div>
+              <CheckStepNav step={step} onStep={changeStep} />
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={step}
@@ -249,66 +154,21 @@ export function CheckFlow({ source }: { source: ReportSource }) {
                   }
                 >
                   <h2 className={styles.title} tabIndex={-1} ref={heading}>
-                    {
-                      [
-                        "Let’s start with you.",
-                        "Your English and study.",
-                        "Your experience counts.",
-                        "Your picture, ready to review.",
-                      ][step]
-                    }
+                    {STEPS[step].title}
                   </h2>
-                  <p className={styles.intro}>
-                    {
-                      [
-                        "Your age, occupation and location help put your points in context.",
-                        "Add your English level and qualifications to build your score.",
-                        "Use experience and credentials you can support with evidence.",
-                        "Check the details below, then see your free result.",
-                      ][step]
-                    }
-                  </p>
+                  <p className={styles.intro}>{STEPS[step].intro}</p>
                   <div className={styles.fields}>
-                    {step === 0 && (
-                      <CheckProfileStep
-                        profile={profile}
-                        update={update}
-                        asOf={asOf}
-                      />
-                    )}
-                    {step === 1 && (
-                      <CheckStudyStep
-                        profile={profile}
-                        update={update}
-                        asOf={asOf}
-                      />
-                    )}
-                    {step === 2 && (
-                      <CheckWorkStep
-                        profile={profile}
-                        update={update}
-                        asOf={asOf}
-                      />
-                    )}
-                    {step === 3 && (
-                      <CheckReviewStep
-                        profile={profile}
-                        result={result}
-                        asOf={asOf}
-                        occupationName={occupationName}
-                        save={save}
-                        allowSave={!sampleRun}
-                        onSave={setSave}
-                      >
-                        {sampleRun && (
-                          <Alert color="ink">
-                            You’re exploring sample answers. Nothing is saved.
-                            Use “Start a new check” below to calculate your own
-                            result.
-                          </Alert>
-                        )}
-                      </CheckReviewStep>
-                    )}
+                    <CheckStepFields
+                      step={step}
+                      profile={profile}
+                      update={update}
+                      asOf={asOf}
+                      result={result}
+                      occupationName={occupationName}
+                      save={save}
+                      sampleRun={sampleRun}
+                      onSave={setSave}
+                    />
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -344,44 +204,24 @@ export function CheckFlow({ source }: { source: ReportSource }) {
                 >
                   {step === 3
                     ? sampleRun
-                      ? "View sample result"
-                      : "View my free result"
+                      ? "See the sample result"
+                      : "See my free result"
                     : "Continue"}
                 </Button>
               </div>
             </fieldset>
           </form>
-          <div className={styles.below}>
-            <span>
-              <LockKeyhole size={13} /> No email needed for your free result. No
-              documents needed.
-            </span>
-            <Button
-              variant="subtle"
-              size="xs"
-              color="ink"
-              onClick={() => {
-                setError("");
-                setSave(false);
-                setSampleRun(true);
-                setProfile({ ...sampleReportProfile });
-                changeStep(0);
-              }}
-            >
-              {TRY_SAMPLE_ANSWERS}
-            </Button>
-          </div>
-          <Button
-            className={styles.clear}
-            variant="subtle"
-            color="gray"
-            size="xs"
-            onClick={clear}
-          >
-            {sampleRun
-              ? "Start a new check"
-              : "Clear my answers from this device"}
-          </Button>
+          <CheckFlowFooter
+            sampleRun={sampleRun}
+            onClear={clear}
+            onTrySample={() => {
+              setError("");
+              setSave(false);
+              setSampleRun(true);
+              setProfile({ ...sampleReportProfile });
+              changeStep(0);
+            }}
+          />
         </div>
         <CheckPointsPreview result={result} />
       </div>
