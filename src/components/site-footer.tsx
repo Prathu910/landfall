@@ -63,7 +63,11 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Find a registered agent <ArrowUpRight size={14} aria-hidden />
+                Find a registered{" "}
+                <span className={styles.nowrap}>
+                  agent
+                  <ArrowUpRight size={14} aria-hidden />
+                </span>
               </a>
             </div>
           </nav>
