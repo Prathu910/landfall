@@ -17,7 +17,7 @@ import {
   type OfferAction,
 } from "@/lib/checkout/teaser";
 import type { OccupationCore } from "@/lib/data/types";
-import { REPORT_CONTENTS } from "@/lib/offer/report-offer";
+import { reportContentsFor } from "@/lib/offer/report-offer";
 import type { FreeResult } from "@/lib/outlook/free-result";
 import { ReportButton } from "./report-button";
 import styles from "./report-handoff.module.css";
@@ -73,10 +73,10 @@ function OfferAndButton(props: {
   );
 }
 
-function Contents() {
+function Contents({ core }: { core: OccupationCore }) {
   return (
     <ul className={styles.contents}>
-      {REPORT_CONTENTS.map((item) => (
+      {reportContentsFor(core).map((item) => (
         <li key={item.id}>
           <Check size={18} aria-hidden />
           {item.text}
@@ -116,7 +116,7 @@ export function ReportHandoff(props: Props) {
       <p className={styles.lead}>
         The full report answers that from published SkillSelect data. It shows:
       </p>
-      <Contents />
+      <Contents core={core} />
       {masked && <p className={styles.masked}>{masked}</p>}
       {props.action === "button" && (
         <OfferAndButton

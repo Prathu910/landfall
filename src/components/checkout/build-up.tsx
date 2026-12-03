@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import type { CheckoutBeats } from "@/lib/checkout/beats";
-import { REPORT_CONTENTS } from "@/lib/offer/report-offer";
 import { NOT_ADVICE } from "@/lib/orders/seller";
 import styles from "./build-up.module.css";
 
@@ -16,7 +15,7 @@ export function BuildUp({ beats }: { beats: CheckoutBeats }) {
         </h3>
         <p className={styles.lead}>It answers that, and also shows:</p>
         <ul className={styles.items}>
-          {REPORT_CONTENTS.map((item) => (
+          {beats.contents.map((item) => (
             <li key={item.id}>
               <Check size={18} aria-hidden />
               {item.text}

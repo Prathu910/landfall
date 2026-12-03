@@ -2,6 +2,7 @@ import { monthEnd } from "../data/report-source";
 import type { OccupationCore } from "../data/types";
 import { formatDate } from "../migration";
 import { handoffQuestion } from "./handoff";
+import { reportContentsFor, type ReportContent } from "../offer/report-offer";
 
 export type BeatFact = { value: number; label: string };
 export type CheckoutBeats = {
@@ -10,6 +11,8 @@ export type CheckoutBeats = {
   /** "31 Oct 2026": the month end of the reader's occupation record. */
   dataDate: string;
   facts: BeatFact[];
+  /** What the report shows for this occupation (`reportContentsFor`). */
+  contents: readonly ReportContent[];
 };
 
 type Input = {
@@ -40,6 +43,7 @@ export function checkoutBeats(input: Input): CheckoutBeats {
   return {
     question: handoffQuestion(input),
     dataDate: formatDate(monthEnd(core.asAt)),
+    contents: reportContentsFor(core),
     facts: [
       { value: historyMonths(core), label: "months of SkillSelect data" },
       {

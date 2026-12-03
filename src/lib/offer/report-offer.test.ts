@@ -4,6 +4,7 @@ import {
   REPORT_CONTENTS,
   REFUND_LINE,
   offerSentence,
+  reportContentsFor,
   reportOffer,
 } from "./report-offer";
 
@@ -89,5 +90,17 @@ describe("report copy", () => {
 
   it("matches the refund policy's 7 days", () => {
     expect(REFUND_LINE).toBe("Full refund within 7 days of issue.");
+  });
+});
+
+describe("reportContentsFor", () => {
+  it("keeps every item when the occupation has 189 rounds", () => {
+    expect(reportContentsFor({ rounds189: [{}] })).toBe(REPORT_CONTENTS);
+  });
+
+  it("drops the 189 cut-offs when the occupation has no 189 round", () => {
+    const ids = reportContentsFor({ rounds189: [] }).map((item) => item.id);
+    expect(ids).not.toContain("cutoffs");
+    expect(ids).toHaveLength(REPORT_CONTENTS.length - 1);
   });
 });

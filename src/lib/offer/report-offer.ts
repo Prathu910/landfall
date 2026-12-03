@@ -28,6 +28,19 @@ export const REPORT_CONTENTS = [
   { id: "pdf", text: "A PDF to keep, and 7 days to correct your answers" },
 ] as const;
 
+export type ReportContent = (typeof REPORT_CONTENTS)[number];
+
+/**
+ * The list for one occupation: the 189 cut-offs item goes when the occupation
+ * has no 189 round in the published data, so the list never promises it.
+ */
+export function reportContentsFor(core: {
+  rounds189: readonly unknown[];
+}): readonly ReportContent[] {
+  if (core.rounds189.length > 0) return REPORT_CONTENTS;
+  return REPORT_CONTENTS.filter((item) => item.id !== "cutoffs");
+}
+
 /** From the refund policy (`src/lib/legal/copy.ts`, "Refunds and liability"). */
 export const REFUND_LINE = "Full refund within 7 days of issue.";
 
