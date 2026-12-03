@@ -36,8 +36,8 @@ export function ReportSources({ source }: { source: ReportSource }) {
         previous
       </a>
       ). Counts are EOIs, and one person can hold several. &quot;Under 20&quot;
-      is published as a range, never as a number. State 491 excludes family
-      sponsorship.{" "}
+      means SkillSelect published fewer than 20, so 0 to 19. State 491 excludes
+      family sponsorship.{" "}
       <Link className="source-link" href="/methodology/">
         Methodology and limitations
       </Link>

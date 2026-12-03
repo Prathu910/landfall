@@ -1,4 +1,5 @@
 import type { VisaCard } from "@/lib/outlook/view";
+import { HEADINGS } from "@/lib/report/headings";
 import section from "./section.module.css";
 import { VisaStamp } from "./visa-stamp";
 import styles from "./visa-row.module.css";
@@ -7,7 +8,7 @@ import styles from "./visa-row.module.css";
 const TILTS = [-4, 5, -2];
 
 /**
- * "Your three visas": one stamp and caption each for 189, 190 and 491.
+ * One stamp and caption each for 189, 190 and 491.
  * The printed copy sets `anchor` false so the page keeps one #visas.
  */
 export function VisaRow({
@@ -22,10 +23,8 @@ export function VisaRow({
       id={anchor ? "visas" : undefined}
       className={`${section.band} ${section.tint}`}
     >
-      <h2 className={section.h2}>Your three visas</h2>
-      <p className={section.sub}>
-        Each stamp is your outlook for that visa today.
-      </p>
+      <h2 className={section.h2}>{HEADINGS.visas}</h2>
+      <p className={section.sub}>{HEADINGS.visasSub}</p>
       <div className={styles.visas}>
         {visas.map((card, i) => (
           <figure key={card.visa} className={styles.visa}>

@@ -2488,8 +2488,8 @@ function combinedWait(o) {
       const items = expiredItems(reasons);
       const act = items.includes("English test") ? "retake your English test" : "renew your skills assessment";
       const both = items.length > 1 ? " and renew your skills assessment" : "";
-      const one = items.length > 1 ? "valid ones are basic requirements" : "a valid one is a basic requirement";
-      return `Not possible until you ${act}${both}: ${one}, not a points question.`;
+      const one = items.length > 1 ? "valid ones are basic requirements that points can't replace" : "a valid one is a basic requirement that points can't replace";
+      return `Not possible until you ${act}${both}, because ${one}.`;
     }
   }
   if (label === "not-open" && !isOffList(o.v189)) {
@@ -2802,7 +2802,7 @@ function h1(ctx) {
   }
   const where = theState(stamped.state);
   if (v189.label === "not-invited" || isOffList(v189)) {
-    return "Your way in is state nomination, not 189.";
+    return "Your way in is state nomination.";
   }
   if (v189.label === "not-eligible") {
     return `${stamped.visa} in ${where} is open to you now. 189 isn't, yet.`;
@@ -2810,7 +2810,7 @@ function h1(ctx) {
   if (isAtLeast(v189.label, "competitive")) {
     return `Your best chance is ${where}, with 189 close behind.`;
   }
-  return `Your best chance is ${where}, not 189.`;
+  return `Your best chance is ${where}, ahead of 189.`;
 }
 function roundsFact(ctx) {
   const { input, o, name } = ctx;
@@ -2924,7 +2924,7 @@ function why(ctx) {
     const state = STATE_NAMES[stamped.state];
     const evidence = visaWhy(ctx, stamped.visa);
     const of189 = isOffList(v189) ? `189: ${why189}` : `189 is ${labelName(v189.label, v189.tooFew)}: ${why189}`;
-    return `Stamp shows your best visa. ${stamped.visa} ${state} is ${labelName(stamp2.label)}: ${evidence}. ${of189}`;
+    return `The stamp shows your best visa. ${stamped.visa} ${state} is ${labelName(stamp2.label)}: ${evidence}. ${of189}`;
   }
   const lead = "so the stamp covers all three.";
   if (stamp2.label === "no-data") {
@@ -3076,7 +3076,9 @@ function candidates(profile, asOf, reasons) {
 
 // src/lib/outlook/losses.ts
 var LOSS_YEARS = 2;
-var BASIC = "is a basic requirement, not a points loss. Without one you can't be invited for any of the three visas until you";
+function basic(item, act) {
+  return `Without a valid ${item} you can't be invited for any of the three visas until you ${act} it.`;
+}
 var NAMED_LOSSES = {
   "EOI validity ends": {
     kind: "eoi-expiry",
@@ -3086,12 +3088,12 @@ var NAMED_LOSSES = {
   "English test validity ends": {
     kind: "eligibility",
     title: "English test expires",
-    detail: `A valid English test ${BASIC} retake it.`
+    detail: basic("English test", "retake")
   },
   "Skills assessment validity ends": {
     kind: "eligibility",
     title: "Skills assessment expires",
-    detail: `A valid skills assessment ${BASIC} renew it.`
+    detail: basic("skills assessment", "renew")
   },
   "Your 45th birthday": {
     kind: "eligibility",
@@ -3300,7 +3302,7 @@ var METHOD_LINES = [
   "Not eligible yet: under 65 points, or a basic requirement isn't met.",
   "190 and 491: each state is labelled from its invitations at or below your points (with nomination) over the last 3 to 6 months, and its rules. The visa takes its best state.",
   "The stamp shows your best visa. If none is Competitive or better, it covers all three.",
-  "Estimated wait: an estimate from published history, never a percentage. For a submitted 189 EOI it divides the EOIs roughly ahead of you by the latest month's invitations at your score; for a state it counts the recent months with invitations at or below your points.",
+  "Estimated wait: an estimate from published history. For a submitted 189 EOI it divides the EOIs roughly ahead of you by the latest month's invitations at your score; for a state it counts the recent months with invitations at or below your points.",
   "Future points assume today's points test; the announced reforms could change them."
 ];
 
@@ -3500,6 +3502,7 @@ function toGroups(slices, unit) {
 function plainRange(i) {
   return spoken(formatSummed(i));
 }
+var CLOSED_TITLE = "How many EOIs wait while 189 isn't inviting?";
 function buildView(kind, title, slices, aria) {
   const unit = pickUnit(slices.map((s) => s.count));
   return { kind, unit, title, groups: toGroups(slices, unit), aria };
@@ -3546,7 +3549,7 @@ function poolView(core, points, stampedClosed) {
   });
   const idle = stampedClosed ? ", in a pool that isn't being invited" : "";
   const aria = first ? `No EOIs ahead or tied. All ${formatSummed(total)} EOIs score lower${idle}.` : `${plainRange(ahead)} ahead, ${plainRange(tied)} tied, ${about(behind, true)} behind${idle}.`;
-  const title = stampedClosed ? "A queue that isn't moving" : "Who's in the queue";
+  const title = stampedClosed ? CLOSED_TITLE : "How many EOIs score above you?";
   return buildView("pool", title, slices, aria);
 }
 function submittedAfter(detail, points, readerMonth, asAt) {
@@ -3589,7 +3592,7 @@ function lodgedView(core, detail, points, readerMonth, stampedClosed) {
     }
   ];
   const aria = `Your place among EOIs: ${plainRange(higher)} with higher scores, ${spoken(about(earlier))} at ${points} submitted earlier, ${monthText(month)} in your month, ${spoken(about(later))} at ${points} submitted later.`;
-  const title = stampedClosed ? "A queue that isn't moving" : `Your place at ${points}`;
+  const title = stampedClosed ? CLOSED_TITLE : "How many EOIs are ahead of yours?";
   return buildView("lodged", title, slices, aria);
 }
 function queueView(core, detail, points, eoiDate, stampedClosed) {
@@ -3745,7 +3748,7 @@ function readTemplate(facts) {
     loss ? lossSentence(loss) : null,
     nextSteps(facts),
     `Estimated wait: ${facts.wait}`,
-    `This read uses published SkillSelect figures up to ${facts.dataMonth}.`
+    `This summary uses published SkillSelect figures up to ${facts.dataMonth}.`
   ].filter((s) => s !== null);
   let text = leadSentences(facts).join(" ");
   for (const sentence of optional) {
@@ -4157,7 +4160,7 @@ var NO_OCCUPATION = "No occupation chosen";
 var COMBINED_RING = "189 • 190 • 491";
 var FOOTER_CAVEAT = "Home Affairs and the states can change round sizes, cut-offs and rules at any time, so your real result may be different.";
 function footerText(month) {
-  return `This is our best reading of the data, not a guarantee. It comes from published SkillSelect figures up to ${month}. ${FOOTER_CAVEAT} MigrateLens isn't a registered migration agent; for advice on your own case, talk to one.`;
+  return `This report reads published data, and it can't guarantee an invitation. It uses SkillSelect figures up to ${month}. ${FOOTER_CAVEAT} Check a state's official page before you rely on its rules. MigrateLens isn't a registered migration agent; for advice on your own case, talk to one.`;
 }
 function stampRing(stamp2) {
   if (stamp2.kind === "combined") return COMBINED_RING;
@@ -4732,7 +4735,7 @@ function buildStatePanel(outcome, rules, points, asOf) {
 var VISAS3 = ["190", "491"];
 function subtitle(core, rules) {
   const year = rules.programYear.replace("-", "–");
-  return `How each state's ${year} nomination rules read against your answers, beside the invitations each state published at or below your points (SkillSelect, as at ${formatMonth(core.asAt)}). The groups describe published evidence, not your chances.`;
+  return `How each state's ${year} nomination rules read against your answers, beside the invitations each state published at or below your points (SkillSelect, as at ${formatMonth(core.asAt)}).`;
 }
 function panelsFor(outlook, rules, points, asOf) {
   return outlook.states.map(

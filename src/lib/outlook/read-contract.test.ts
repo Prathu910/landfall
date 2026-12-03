@@ -192,7 +192,7 @@ describe("READ_BANNED", () => {
   });
 
   it.each([
-    "Your best chance is Tasmania, not 189.",
+    "Your best chance is Tasmania, ahead of 189.",
     "Fewer than 20 EOIs score higher.",
     "Small numbers of invitations.",
     "You may update your EOI in March 2027.",

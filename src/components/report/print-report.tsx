@@ -4,17 +4,15 @@ import { labelName } from "@/lib/outlook/labels";
 import { printBrandLine, printPageStyle } from "@/lib/outlook/print-page";
 import type { OutlookView, ReportOutlookView } from "@/lib/outlook/view";
 import { BigStamp } from "./big-stamp";
-import { CutoffColumns } from "./cutoff-columns";
+import { ChartsSection } from "./charts-section";
 import { ImproveSection } from "./improve-section";
 import { MethodNote } from "./method-note";
 import { OurRead } from "./our-read";
 import { PassportBackground } from "./passport-background";
 import { PointsPage } from "./points-page";
 import { PrintAppendix } from "./print-appendix";
-import { QueueSquares } from "./queue-squares";
 import { ReportFooter } from "./report-footer";
-import { RouteLine } from "./route-line";
-import section from "./section.module.css";
+import { RouteSection } from "./route-section";
 import type { OurReadResult } from "./use-our-read";
 import { VisaRow } from "./visa-row";
 import styles from "./print-report.module.css";
@@ -43,7 +41,7 @@ function BrandLine({
   );
 }
 
-/** Page 1's verdict: text, tiles and Our read on the left, the stamp on the right. */
+/** Page 1's verdict: text, tiles and the summary on the left, the stamp on the right. */
 function PrintHero({
   view,
   read,
@@ -93,49 +91,6 @@ function PrintHero({
   );
 }
 
-/** Page 2 opens with both charts side by side, drawn at their narrow size. */
-function PrintCharts({ view }: { view: ReportOutlookView }) {
-  return (
-    <section className={`${section.band} ${styles.pageBreak}`}>
-      <div className={section.two}>
-        <div>
-          <h2 className={section.h3}>Last 6 cut-offs</h2>
-          <p className={section.sub}>189 rounds for your occupation.</p>
-          {view.cutoffs ? (
-            <CutoffColumns data={view.cutoffs} narrow />
-          ) : (
-            <p className={section.empty}>{view.cutoffsEmpty}</p>
-          )}
-        </div>
-        <div>
-          <h2 className={section.h3}>
-            {view.queue?.title ?? "Who's in the queue"}
-          </h2>
-          <p className={section.sub}>EOIs in the 189 pool, by points.</p>
-          {view.queue ? (
-            <QueueSquares data={view.queue} narrow />
-          ) : (
-            <p className={section.empty}>{view.queueEmpty}</p>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function PrintRoute({ view }: { view: ReportOutlookView }) {
-  return (
-    <section className={`${section.band} ${styles.keep}`}>
-      <h2 className={section.h2}>Your best route</h2>
-      <p className={section.sub}>
-        What we&apos;d do with your profile, in order, and the dates that work
-        against you.
-      </p>
-      <RouteLine route={view.route} width={ROUTE_PRINT_WIDTH} />
-    </section>
-  );
-}
-
 /**
  * Points, the label rules and the guarantee box follow the plan. Each keeps
  * itself whole, so they share a page where they fit without forcing a
@@ -176,8 +131,13 @@ function PrintPages({
     <>
       <PrintHero view={view} read={read} />
       <VisaRow visas={view.visas} anchor={false} />
-      <PrintCharts view={view} />
-      <PrintRoute view={view} />
+      {/* Page 2 opens with both charts side by side, at their narrow size. */}
+      <ChartsSection view={view} print className={styles.pageBreak} />
+      <RouteSection
+        route={view.route}
+        printWidth={ROUTE_PRINT_WIDTH}
+        className={styles.keep}
+      />
       <ImproveSection
         improve={view.improve}
         labels={view.improveLabels}

@@ -126,11 +126,10 @@ export function CompareSection({
   return (
     <section className="report-section" id="compare">
       <span className="section-label">{label}</span>
-      <h2>Compare another occupation at your score</h2>
+      <h2>How does another occupation compare at your score?</h2>
       <p>
-        Compare another occupation in this import at your current federal score.
-        This is descriptive context; your assessment and occupation eligibility
-        are separate requirements.
+        Pick one to see how many of its 189 EOIs score above you, from the same
+        data. A different occupation needs its own skills assessment.
       </p>
       <Select
         label="Compare an occupation"

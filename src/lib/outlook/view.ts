@@ -95,11 +95,13 @@ const COMBINED_RING = "189 • 190 • 491";
 export const FOOTER_CAVEAT =
   "Home Affairs and the states can change round sizes, cut-offs and rules at any time, so your real result may be different.";
 
+/** The report's one disclaimer; the footer sets its first sentence in bold. */
 function footerText(month: string): string {
   return (
-    "This is our best reading of the data, not a guarantee. " +
-    `It comes from published SkillSelect figures up to ${month}. ` +
+    "This report reads published data, and it can't guarantee an invitation. " +
+    `It uses SkillSelect figures up to ${month}. ` +
     `${FOOTER_CAVEAT} ` +
+    "Check a state's official page before you rely on its rules. " +
     "MigrateLens isn't a registered migration agent; for advice on your own case, talk to one."
   );
 }

@@ -58,7 +58,10 @@ function List({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-/** One state's detail panel; closed on screen, expanded by the print rule. */
+/**
+ * One state's detail panel; closed on screen, expanded by the print rule.
+ * Its "check the official page" note is said once, in the report footer.
+ */
 export function StatePanelView({
   panel,
   group,
@@ -97,7 +100,6 @@ export function StatePanelView({
             </a>
           </p>
         ) : null}
-        <p className={styles.footer}>{panel.footer}</p>
       </div>
     </details>
   );

@@ -1,29 +1,45 @@
 import type { ReportOutlookView } from "@/lib/outlook/view";
+import { HEADINGS, queueSub } from "@/lib/report/headings";
 import { CutoffColumns } from "./cutoff-columns";
 import { QueueSquares } from "./queue-squares";
 import section from "./section.module.css";
 
-/** "Last 6 cut-offs" beside "Who's in the queue"; each has a dashed empty state. */
-export function ChartsSection({ view }: { view: ReportOutlookView }) {
+/**
+ * The last six cut-offs beside the queue; each has a dashed empty state. The
+ * printed copy passes `print`: no anchor, the narrow charts and its own
+ * page-break class.
+ */
+export function ChartsSection({
+  view,
+  print = false,
+  className = "",
+}: {
+  view: ReportOutlookView;
+  print?: boolean;
+  className?: string;
+}) {
+  // Undefined draws both sizes for the screen's breakpoints.
+  const narrow = print ? true : undefined;
   return (
-    <section id="charts" className={section.band}>
+    <section
+      id={print ? undefined : "charts"}
+      className={`${section.band} ${className}`}
+    >
       <div className={section.two}>
         <div>
-          <h2 className={section.h3}>Last 6 cut-offs</h2>
-          <p className={section.sub}>189 rounds for your occupation.</p>
+          <h2 className={section.h3}>{HEADINGS.cutoffs}</h2>
+          <p className={section.sub}>{HEADINGS.cutoffsSub}</p>
           {view.cutoffs ? (
-            <CutoffColumns data={view.cutoffs} />
+            <CutoffColumns data={view.cutoffs} narrow={narrow} />
           ) : (
             <p className={section.empty}>{view.cutoffsEmpty}</p>
           )}
         </div>
         <div>
-          <h2 className={section.h3}>
-            {view.queue?.title ?? "Who's in the queue"}
-          </h2>
-          <p className={section.sub}>EOIs in the 189 pool, by points.</p>
+          <h2 className={section.h3}>{view.queue?.title ?? HEADINGS.queue}</h2>
+          <p className={section.sub}>{queueSub(view.dataMonth)}</p>
           {view.queue ? (
-            <QueueSquares data={view.queue} />
+            <QueueSquares data={view.queue} narrow={narrow} />
           ) : (
             <p className={section.empty}>{view.queueEmpty}</p>
           )}

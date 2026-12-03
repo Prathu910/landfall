@@ -161,11 +161,6 @@
   margin: 16px 0 0;
   font-size: 0.9375rem;
 }
-.footer {
-  margin: 12px 0 0;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
 .panel a {
   color: var(--ink);
   text-decoration: underline;
@@ -173,7 +168,6 @@
 
 @media screen and (max-width: 720px) {
   .results,
-  .footer,
   .checked {
     font-size: 1rem;
   }

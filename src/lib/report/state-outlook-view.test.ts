@@ -87,7 +87,7 @@ describe("buildStateOutlookView", () => {
     const view = build(aarav);
     expect(view.defaultVisa).toBe("190");
     expect(view.subtitle).toBe(
-      "How each state's 2026–27 nomination rules read against your answers, beside the invitations each state published at or below your points (SkillSelect, as at Oct 2026). The groups describe published evidence, not your chances.",
+      "How each state's 2026–27 nomination rules read against your answers, beside the invitations each state published at or below your points (SkillSelect, as at Oct 2026).",
     );
   });
 

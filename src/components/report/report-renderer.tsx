@@ -28,10 +28,10 @@ import styles from "./report.module.css";
 
 export type ReportMode = "sample" | "issued";
 
-/** The toolbar's line above the report. */
-export function toolbarNote(mode: ReportMode): string {
+/** The toolbar's line above the report; `dataMonth` is "October 2026". */
+export function toolbarNote(mode: ReportMode, dataMonth: string): string {
   return mode === "sample"
-    ? "Fictional profile. Real published data."
+    ? `Sample report: a fictional profile with real SkillSelect data to ${dataMonth}.`
     : "Your personal report, built from your answers.";
 }
 
@@ -138,7 +138,7 @@ export function ReportView(props: ReportViewProps) {
   return (
     <>
       <ReportToolbar
-        note={props.toolbarNote ?? toolbarNote(mode)}
+        note={props.toolbarNote ?? toolbarNote(mode, view.dataMonth)}
         onEdit={props.onEdit}
       />
       {/* The print layout replaces the screen report on paper. */}

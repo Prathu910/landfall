@@ -41,7 +41,7 @@ const VISAS: StateVisa[] = ["190", "491"];
 
 function subtitle(core: OccupationCore, rules: StateRules): string {
   const year = rules.programYear.replace("-", "–");
-  return `How each state's ${year} nomination rules read against your answers, beside the invitations each state published at or below your points (SkillSelect, as at ${formatMonth(core.asAt)}). The groups describe published evidence, not your chances.`;
+  return `How each state's ${year} nomination rules read against your answers, beside the invitations each state published at or below your points (SkillSelect, as at ${formatMonth(core.asAt)}).`;
 }
 
 function panelsFor(

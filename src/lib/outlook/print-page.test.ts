@@ -4,13 +4,13 @@ import { printBrandLine, printFooterText, printPageStyle } from "./print-page";
 describe("printFooterText", () => {
   it("names the reader and the data month, and says it isn't a guarantee", () => {
     expect(printFooterText("Priya", "October 2026")).toBe(
-      "MigrateLens report for Priya. Our best reading of SkillSelect data to October 2026, not a guarantee.",
+      "MigrateLens report for Priya. Published SkillSelect data to October 2026.",
     );
   });
 
   it("drops the name when the reader gave none", () => {
     expect(printFooterText("  ", "October 2026")).toBe(
-      "MigrateLens report. Our best reading of SkillSelect data to October 2026, not a guarantee.",
+      "MigrateLens report. Published SkillSelect data to October 2026.",
     );
   });
 });
@@ -20,7 +20,7 @@ describe("printPageStyle", () => {
     const css = printPageStyle("Priya", "October 2026");
     expect(css).toMatch(/^@page \{/);
     expect(css).toContain(
-      '@bottom-left { content: "MigrateLens report for Priya. Our best reading of SkillSelect data to October 2026, not a guarantee.";',
+      '@bottom-left { content: "MigrateLens report for Priya. Published SkillSelect data to October 2026.";',
     );
     expect(css).toContain(
       '@bottom-right { content: "Page " counter(page) " of " counter(pages);',

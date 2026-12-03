@@ -349,7 +349,7 @@ describe("buildOutlookView scenarios", () => {
       "Future points assume today's points test; the announced reforms could change them.",
     );
     expect(view.footer).toBe(
-      "This is our best reading of the data, not a guarantee. It comes from published SkillSelect figures up to October 2026. Home Affairs and the states can change round sizes, cut-offs and rules at any time, so your real result may be different. MigrateLens isn't a registered migration agent; for advice on your own case, talk to one.",
+      "This report reads published data, and it can't guarantee an invitation. It uses SkillSelect figures up to October 2026. Home Affairs and the states can change round sizes, cut-offs and rules at any time, so your real result may be different. Check a state's official page before you rely on its rules. MigrateLens isn't a registered migration agent; for advice on your own case, talk to one.",
     );
   });
 
@@ -359,7 +359,7 @@ describe("buildOutlookView scenarios", () => {
       REPORT_BANNED_COPY.test(text),
     );
     expect(banned).toEqual([]);
-    expect(footer.replace("not a guarantee", "")).not.toMatch(
+    expect(footer.replace("can't guarantee", "")).not.toMatch(
       REPORT_BANNED_COPY,
     );
   });
@@ -404,7 +404,7 @@ describe("buildOutlookView states", () => {
       value: "No occupation chosen",
     });
     expect(view.footer).toMatch(
-      /^This is our best reading of the data, not a guarantee\. It comes from published SkillSelect figures up to October 2026\./,
+      /^This report reads published data, and it can't guarantee an invitation\. It uses SkillSelect figures up to October 2026\./,
     );
     // The printed page footers name the same month.
     expect(view.dataMonth).toBe("October 2026");
