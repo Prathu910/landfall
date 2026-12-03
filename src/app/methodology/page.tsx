@@ -52,8 +52,8 @@ export default function MethodologyPage() {
           title="Methodology and limitations"
           intro={
             <>
-              What we use, what we calculate, and where the data stops. Sources
-              checked on{" "}
+              Where our numbers come from and how we work out points and dates.
+              Sources checked on{" "}
               <time dateTime={manifest.checkedAt}>
                 {longDayText(manifest.checkedAt)}
               </time>
@@ -71,72 +71,71 @@ export default function MethodologyPage() {
             <section id="pool" className={styles.section}>
               <h2>How to read the pool</h2>
               <p>
-                The homepage explorer shows submitted 189 EOIs. Reports also
-                include 190 and state-nominated 491 pools by occupation and
-                score, as at 31 October 2026. State pools are national EOI
-                totals, not state selection queues. The higher-score count adds
-                published rows above the selected score. EOIs sharing that score
-                are shown separately.
+                Occupation pages and reports show submitted EOIs by occupation
+                and points for the 189, 190 and state-nominated 491, as at{" "}
+                {longDayText(monthEnd(manifest.asAt))}. The 190 and 491 pools
+                are national totals, and states don’t invite from them in points
+                order. “EOIs above your score” adds the published rows above it,
+                and EOIs at your score are counted separately.
               </p>
               <p>
-                Counts below 20 are published as “&lt;20”. We preserve each as a
-                0–19 interval and add the intervals. A displayed range reflects
-                source masking, not a statistical confidence interval. Chart
-                bars use the upper bound where a value is masked.
+                Home Affairs publishes counts below 20 as “&lt;20”. We keep each
+                one as a range of 0 to 19 and add the ranges, so a total can be
+                a range too. That range comes only from the masking; it isn’t a
+                statistical margin. Chart bars are drawn at the top of the
+                range.
               </p>
               <p>
-                The chart normally displays scores from 65 to 110. Its range
-                expands to include a selected score outside those bounds. Each
-                bar represents one score; scores outside the displayed chart
-                remain included in the numerical comparisons. Report totals use
-                directly published occupation aggregates. Homepage totals sum
-                score intervals; they can be wider because suppressed bands
-                remain uncertain. Both include all published scores, including
-                those below 65. People can submit multiple EOIs, so EOI counts
-                are not unique people.
+                Charts usually show scores from 65 to 110 and stretch to take in
+                a score you pick outside that. Scores off the chart still count
+                in every total, including scores below 65. Report totals use the
+                occupation totals Home Affairs publishes; a total made by adding
+                score rows can be a wider range. One person can submit several
+                EOIs, so a count of EOIs can include the same person more than
+                once.
               </p>
               <p>
-                Submission month is not sufficient to establish date-of-effect
-                tie-break order. We do not describe these comparisons as an
-                exact personal queue rank. Twelve monthly 189 occupation totals
-                are imported from November 2025 to October 2026. Their net
-                change cannot separate invitations, new entries, withdrawals,
-                expiries or score changes. Six invitation rounds are matched by
-                occupation; missing published rows remain “Not listed”, and are
-                not treated as zero invitations.
+                We can’t give your exact place in the queue. EOIs with equal
+                points are ordered by date of effect, and the data only shows
+                the month each EOI was submitted. We import twelve monthly 189
+                occupation totals, from November 2025 to October 2026. A change
+                between two months can’t be split into invitations, new EOIs,
+                withdrawals, expiries or score changes. Six invitation rounds
+                are matched by occupation; when a round has no row for an
+                occupation, we show “Not listed” and never count it as zero
+                invitations.
               </p>
             </section>
             <section id="points" className={styles.section}>
               <h2>How we calculate points and dates</h2>
               <p>
-                The calculator applies current federal category values to your
-                self-reported answers. Employment points are capped at 20.
-                Qualifications count once at the highest applicable level.
-                Nomination or sponsorship points are conditional.
+                The calculator applies the current Home Affairs points table to
+                your answers. Work experience points are capped at 20, and only
+                your highest qualification counts. Nomination or sponsorship
+                points count only once a state or relative actually nominates or
+                sponsors you.
               </p>
               <p>
-                English is entered as a self-reported level. This release does
-                not audit individual test-component scores, delivery modes or
-                registration conditions. Qualifying work and study are confirmed
-                by your answers; the tool does not assess documents.
+                You choose your English level. We don’t check test component
+                scores, how the test was taken or its registration conditions.
+                Your answers confirm your work and study, and we never see your
+                documents.
               </p>
               <p>
-                The timeline shows relevant birthdays and the evidence dates you
-                provide. Skills-assessment validity uses the earlier of a stated
-                letter expiry and the three-year cap. The EOI window uses
-                submission date plus two years. Calendar anniversaries for 29
-                February use 28 February in non-leap years; this convention
-                needs individual verification for a threshold-sensitive case.
+                The timeline shows the birthdays that change your age points and
+                the evidence dates you give. A skills assessment counts until
+                the earlier of the expiry on the letter and three years. An EOI
+                lasts two years from submission. A 29 February anniversary falls
+                on 28 February in other years; if a deadline hangs on that day,
+                confirm it for your own case.
               </p>
               <p>
-                Dates beyond three years are omitted. Future employment gains,
-                partner-age changes and unconfirmed policy dates are not
-                projected in this release. Scenario comparisons recalculate
-                hypothetical qualifying credentials or the next employment band,
-                while preserving the employment cap. These are not
-                recommendations or predictions of future eligibility. No
-                completion dates or costs are assumed. There is no guaranteed
-                invitation window.
+                Dates more than three years ahead are left out. We don’t project
+                future work points, a partner’s age or policy dates that aren’t
+                confirmed. The “what if” comparisons add one qualifying
+                credential or the next work band, keeping the 20-point cap, and
+                show only the new total. They assume no completion dates or
+                costs, and no invitation date is ever certain.
               </p>
             </section>
             <section id="limitations" className={styles.section}>
@@ -144,7 +143,7 @@ export default function MethodologyPage() {
               {METHOD_LIMITS.map((line) => (
                 <p key={line}>{line}</p>
               ))}
-              <p>How the report labels your outlook:</p>
+              <p>How the report picks each label:</p>
               <ul>
                 {METHOD_LINES.map((line) => (
                   <li key={line}>
@@ -153,15 +152,14 @@ export default function MethodologyPage() {
                 ))}
               </ul>
               <p>
-                State summaries describe published systems. They are not a
-                complete personal state-eligibility engine. WA and NT current
-                cohort requirements need further verification. Community samples
-                and individual invitation probabilities are not used in this
-                release.
+                The state summaries describe each program as it is published.
+                They don’t test every state rule against your case, and the
+                current WA and NT cohort rules still need checking. We use no
+                crowd-sourced data and give no personal chance of an invitation.
               </p>
               <p>
-                Subclass 491 is provisional; a subsequent permanent-residence
-                pathway has its own conditions. For personalised advice, use the{" "}
+                The 491 is provisional, and the permanent 191 that can follow it
+                has its own conditions. For advice on your own case, use the{" "}
                 <a
                   href="https://www.mara.gov.au/"
                   target="_blank"

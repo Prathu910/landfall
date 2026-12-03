@@ -73,7 +73,7 @@ export function StateCard({
         </summary>
         <div className={styles.moreBody}>
           <p>{card.summary}</p>
-          <Subheading>What changes the picture</Subheading>
+          <Subheading>What else counts</Subheading>
           <p>{card.considerations}</p>
         </div>
       </details>

@@ -59,8 +59,8 @@ export default function CutoffsPage() {
           </h2>
           <p className={page.answerText}>{answer}</p>
           <p className={page.caveat}>
-            Past cut-offs are history, not a promise. Each occupation’s page has
-            its EOI pool by points; the{" "}
+            These are past rounds, and the next cut-off can be higher or lower.
+            Each occupation’s page has its EOI pool by points; the{" "}
             <Link href="/guide/189/">189 guide</Link> explains how rounds work
             {latest && (
               <>
@@ -80,10 +80,10 @@ export default function CutoffsPage() {
           <h2 id="cut-offs-h">What was the 189 cut-off for each occupation?</h2>
           <p className={page.sectionIntro}>
             Newest round first. A cut-off is the lowest score invited in that
-            round; “Not listed” means the round didn’t include the occupation,
-            not a cut-off of zero. The tie-break date is the one published with
-            the newest listed cut-off: at that score, EOIs are ordered by their
-            date of effect.
+            round, and “Not listed” means the round invited no EOIs for that
+            occupation. The tie-break date is the one published with the newest
+            listed cut-off: at that score, EOIs are ordered by their date of
+            effect.
           </p>
           <CutoffTable table={table} />
         </section>

@@ -28,7 +28,7 @@ describe("the About page copy", () => {
     const all = aboutText().join(" ");
     expect(all).toContain("hello@migratelens.com");
     expect(all).toContain("not a registered migration agent");
-    expect(all).toContain("not individuals");
+    expect(all).toContain("one person can hold several");
     expect(all).toContain("0 to 19");
   });
 });

@@ -57,7 +57,7 @@ describe("occupationVerdict", () => {
     const verdict = occupationVerdict(regular);
     if (verdict.kind !== "scores") throw new Error(verdict.kind);
     expect(verdict.note).toBe(
-      "Assumes you meet the points-test basics (age, English and skills assessment). Based on the last 3 listed 189 rounds (cut-offs 80, 75 and 70). Not a guarantee.",
+      "From the last 3 listed 189 rounds (cut-offs 80, 75 and 70), if you meet the basics: age, English and a skills assessment. Future rounds can differ.",
     );
     expect(verdict.checkHref).toBe("/check/?occupation=254499");
   });
@@ -112,7 +112,7 @@ describe("occupationVerdict", () => {
       kind: "closed",
       label: "no-data",
       name: "Not enough data",
-      text: "No published 189 pool or invitation round lists this occupation, so there is no 189 outlook to show at any score.",
+      text: "No published 189 pool or invitation round lists this occupation, so there is nothing to compare a score with.",
     });
     const masked = occupationVerdict({
       ...regular,
@@ -123,7 +123,7 @@ describe("occupationVerdict", () => {
       kind: "closed",
       label: "no-data",
       name: "Too few to count",
-      text: "Every published 189 count for this occupation is under 20 (so may be zero): too few to read at any score.",
+      text: "Every published 189 count for this occupation is under 20 (0 to 19), too few to compare a score with.",
     });
   });
 

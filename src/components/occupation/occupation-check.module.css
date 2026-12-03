@@ -5,22 +5,14 @@
   border-radius: calc(var(--brand-unit) * 3);
 }
 .card h2 {
-  font: 650 1.75rem/1.1 var(--brand-font);
-  letter-spacing: -0.04em;
-  margin: 0 0 calc(var(--brand-unit) * 5);
+  font: 650 1.5rem/1.15 var(--brand-font);
+  letter-spacing: -0.03em;
+  margin: 0 0 calc(var(--brand-unit) * 3);
 }
-.occupation {
+.lead {
   font-size: 1rem;
-  font-weight: 550;
-  margin-bottom: calc(var(--brand-unit) * 6);
-  line-height: 1.4;
-}
-.occupation span {
-  display: block;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  margin-top: var(--brand-unit);
+  line-height: 1.5;
+  margin: 0 0 calc(var(--brand-unit) * 5);
 }
 .input {
   color: var(--ink);
@@ -31,20 +23,17 @@
   font: inherit;
 }
 .label {
-  font-size: 1rem;
-  color: var(--ink);
-}
-.description {
   font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--muted);
+  font-weight: 550;
+  color: var(--ink);
+  margin-bottom: var(--brand-unit);
 }
 .option {
   font-family: var(--brand-font);
   font-size: 1rem;
 }
 .results {
-  margin-block: calc(var(--brand-unit) * 5);
+  margin-block: calc(var(--brand-unit) * 2) calc(var(--brand-unit) * 5);
 }
 .results dl {
   margin: 0;
@@ -72,7 +61,7 @@
   color: var(--muted);
   font-size: 0.8125rem;
   line-height: 1.55;
-  margin-top: calc(var(--brand-unit) * 4);
+  margin-top: calc(var(--brand-unit) * 3);
 }
 .cta {
   display: flex;
@@ -86,10 +75,34 @@
   border-radius: var(--brand-pill);
   min-height: calc(var(--brand-unit) * 13);
   padding: calc(var(--brand-unit) * 3) calc(var(--brand-unit) * 4);
-  margin-bottom: calc(var(--brand-unit) * 3);
+  margin-top: calc(var(--brand-unit) * 4);
 }
 .cta:hover {
   background: var(--brand-green);
+}
+/* What the paid report adds: a plain list under a rule, then the live offer. */
+.report {
+  margin-top: calc(var(--brand-unit) * 6);
+  padding-top: calc(var(--brand-unit) * 5);
+  border-top: var(--brand-rule-width) solid var(--rule);
+}
+.report h3 {
+  font: 650 1rem/1.3 var(--brand-font);
+  margin: 0 0 calc(var(--brand-unit) * 2);
+}
+.report ul {
+  margin: 0;
+  padding-left: calc(var(--brand-unit) * 5);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.report li + li {
+  margin-top: calc(var(--brand-unit) * 2);
+}
+.report .offer {
+  margin-top: calc(var(--brand-unit) * 4);
+  font-size: 0.9375rem;
+  color: var(--ink);
 }
 @media (max-width: 760px) {
   .card {
@@ -97,7 +110,8 @@
   }
   .results dt,
   .note,
-  .description {
+  .report ul,
+  .offer {
     font-size: 1rem;
   }
 }

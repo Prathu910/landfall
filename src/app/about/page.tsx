@@ -22,7 +22,7 @@ export default function AboutPage() {
           crumb="About"
           eyebrow="About MigrateLens"
           icon={Info}
-          title="Independent, dated and checkable"
+          title="Made by a skilled migrant who went through it"
           intro={ABOUT_INTRO}
           meta={[
             <>

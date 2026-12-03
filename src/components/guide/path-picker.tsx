@@ -11,7 +11,7 @@ import { StateFitTable } from "./state-fit-table";
 import { useStateRuleData } from "./use-state-rule-data";
 import styles from "./path-picker.module.css";
 
-/** "Which path fits you?": visas and state lists for one occupation and situation. */
+/** "Which visas can your occupation use?": visas and state lists for one occupation and situation. */
 export function PathPicker() {
   useOccupationFromUrl();
   const { occupation, situation, state } = useGuideAnswers();

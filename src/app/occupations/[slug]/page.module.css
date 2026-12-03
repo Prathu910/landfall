@@ -69,6 +69,12 @@
   position: sticky;
   top: calc(var(--site-header-height) + var(--brand-unit) * 6);
 }
+/* The check card is taller than a short window: let it scroll with the page. */
+@media (max-height: 960px) {
+  .side {
+    position: static;
+  }
+}
 .block {
   padding-bottom: calc(var(--brand-unit) * 11);
   margin-bottom: calc(var(--brand-unit) * 10);

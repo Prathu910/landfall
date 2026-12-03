@@ -183,7 +183,7 @@ export default async function VisaGuidePage({ params }: Props) {
                 <Link href="/states/">the states page</Link>.
               </>
             ) : (
-              "The 189 is the independent route; the 190 and 491 add nomination points."
+              "The 189 needs no nomination. The 190 and 491 need a state nomination (or, for the 491, a relative), and it adds points."
             )}
           </p>
           {nominated && (
