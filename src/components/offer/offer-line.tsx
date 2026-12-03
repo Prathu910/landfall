@@ -13,6 +13,16 @@ import styles from "./offer-line.module.css";
 
 type State = { kind: "loading" } | { kind: "failed" } | ReportOffer;
 
+/** One quote request per page view, shared by every OfferLine on the page. */
+let sharedQuote: ReturnType<typeof getQuote> | null = null;
+function quoteOnce(): ReturnType<typeof getQuote> {
+  sharedQuote ??= getQuote().catch((error: unknown) => {
+    sharedQuote = null;
+    throw error;
+  });
+  return sharedQuote;
+}
+
 /**
  * The report's price and the real founding count, from the live quote. The
  * line keeps its height while it loads, so nothing below it moves.
@@ -28,7 +38,7 @@ export function OfferLine({
   const [state, setState] = useState<State>({ kind: "loading" });
   useEffect(() => {
     let cancelled = false;
-    getQuote()
+    quoteOnce()
       .then((quote) => {
         if (cancelled) return;
         const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
