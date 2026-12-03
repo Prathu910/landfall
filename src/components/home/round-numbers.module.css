@@ -1,0 +1,101 @@
+/* A ledger: heavy rules above and below, the round's numbers set large. */
+.band {
+  padding-block: calc(var(--brand-unit) * 20);
+  border-block: 3px solid var(--homepage-ink);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  margin: calc(var(--brand-unit) * 10) 0 0;
+}
+
+/* Value first on screen, label below; the markup keeps term then value. */
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: calc(var(--brand-unit) * 2);
+  padding: calc(var(--brand-unit) * 2) calc(var(--brand-unit) * 6)
+    calc(var(--brand-unit) * 2) 0;
+}
+
+.stat + .stat {
+  padding-left: calc(var(--brand-unit) * 6);
+  border-left: 1px solid var(--homepage-rule);
+}
+
+.value {
+  margin: 0;
+  font-size: clamp(2.75rem, 4.4vw, 4.25rem);
+  font-stretch: 112%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.label {
+  max-width: 14rem;
+  color: var(--homepage-ink);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.source {
+  margin: calc(var(--brand-unit) * 10) 0 0;
+  color: var(--homepage-muted);
+  font-size: 0.875rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--brand-unit) * 2) calc(var(--brand-unit) * 7);
+  margin: calc(var(--brand-unit) * 3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  min-height: var(--brand-target);
+  align-items: center;
+  color: var(--homepage-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.links a:focus-visible {
+  outline: 3px solid var(--homepage-focus);
+  outline-offset: 3px;
+}
+
+/* Phones: two numbers a row, ruled between rows instead of columns. */
+@media (max-width: 720px) {
+  .band {
+    padding-block: calc(var(--brand-unit) * 14);
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--brand-unit) * 6) calc(var(--brand-unit) * 4);
+  }
+
+  .stat,
+  .stat + .stat {
+    padding: calc(var(--brand-unit) * 4) 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--homepage-rule);
+  }
+
+  .value {
+    font-size: 2.75rem;
+  }
+
+  .links {
+    flex-direction: column;
+    gap: 0;
+  }
+}

@@ -1,0 +1,27 @@
+.crop {
+  min-width: 0;
+}
+
+/* A piece of the report's paper, on the report's own tokens. */
+.sheet {
+  margin-top: calc(var(--brand-unit) * 4);
+  padding: calc(var(--brand-unit) * 5);
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--brand-unit) * 3);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-report);
+}
+
+.sentence {
+  max-width: 36rem;
+  margin: calc(var(--brand-unit) * 3) 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .sheet {
+    padding: calc(var(--brand-unit) * 4) calc(var(--brand-unit) * 3.5);
+  }
+}
