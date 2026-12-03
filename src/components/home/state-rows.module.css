@@ -1,0 +1,48 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.caption {
+  padding-bottom: calc(var(--brand-unit) * 2);
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: calc(var(--brand-unit) * 2.5) calc(var(--brand-unit) * 2)
+    calc(var(--brand-unit) * 2.5) 0;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  border-top: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.table tbody th {
+  width: 34%;
+  font-weight: 600;
+}
+
+.table td b {
+  font-weight: 700;
+}
+
+.table td span {
+  color: var(--muted);
+}
+
+.more {
+  margin: calc(var(--brand-unit) * 2) 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}

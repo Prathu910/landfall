@@ -1,0 +1,60 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--brand-unit) * 13);
+  padding: calc(var(--brand-unit) * 3) calc(var(--brand-unit) * 6);
+  border: 2px solid var(--brand-ink-fill);
+  border-radius: var(--brand-pill);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--homepage-focus);
+  outline-offset: 3px;
+}
+
+.primary {
+  background: var(--brand-ink-fill);
+  color: var(--brand-on-fill);
+}
+
+.primary:hover {
+  background: var(--brand-ink-fill-hover);
+  border-color: var(--brand-ink-fill-hover);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--homepage-ink);
+}
+
+.secondary:hover {
+  background: var(--homepage-paper);
+}
+
+@media (max-width: 600px) {
+  .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+  .button:active {
+    transform: none;
+  }
+}

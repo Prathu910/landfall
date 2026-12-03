@@ -1,0 +1,139 @@
+.band {
+  background: var(--homepage-paper);
+}
+
+/* Phones: heading, crops, then the contents and offer. Wide screens: the
+   heading and the contents on the left, the crops beside them, and the
+   contents stay in view while the crops scroll past. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-rows: auto 1fr;
+  column-gap: calc(var(--brand-unit) * 16);
+}
+
+.head {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.crops {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  gap: calc(var(--brand-unit) * 14);
+}
+
+.offer {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  position: sticky;
+  top: calc(var(--site-header-height) + var(--brand-unit) * 6);
+  margin-top: calc(var(--brand-unit) * 10);
+  padding: calc(var(--brand-unit) * 7);
+  border-radius: calc(var(--brand-unit) * 4);
+  background: var(--homepage-desk);
+}
+
+.intro {
+  margin: calc(var(--brand-unit) * 5) 0 0;
+  color: var(--homepage-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.label {
+  display: block;
+  margin-bottom: calc(var(--brand-unit) * 1);
+  color: var(--homepage-ink);
+  font-weight: 650;
+}
+
+.contents {
+  display: grid;
+  gap: calc(var(--brand-unit) * 3);
+  margin: calc(var(--brand-unit) * 4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A tick before each line, drawn in CSS. */
+.contents li {
+  position: relative;
+  padding-left: calc(var(--brand-unit) * 7);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.contents li::before {
+  position: absolute;
+  top: 0.3em;
+  left: calc(var(--brand-unit) * 0.5);
+  width: calc(var(--brand-unit) * 2.5);
+  height: calc(var(--brand-unit) * 4);
+  border-right: 2.5px solid var(--brand-green);
+  border-bottom: 2.5px solid var(--brand-green);
+  transform: rotate(45deg);
+  content: "";
+}
+
+.offerLine {
+  margin-top: calc(var(--brand-unit) * 6);
+  padding-top: calc(var(--brand-unit) * 5);
+  border-top: 1px solid var(--homepage-rule);
+  font-size: 1.0625rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--brand-unit) * 3) calc(var(--brand-unit) * 6);
+  margin-top: calc(var(--brand-unit) * 5);
+}
+
+.sample {
+  display: inline-flex;
+  min-height: var(--brand-target);
+  align-items: center;
+  color: var(--homepage-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.sample:focus-visible {
+  outline: 3px solid var(--homepage-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .head,
+  .crops,
+  .offer {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .crops {
+    margin-top: calc(var(--brand-unit) * 10);
+    gap: calc(var(--brand-unit) * 12);
+  }
+
+  .offer {
+    position: static;
+    margin-top: calc(var(--brand-unit) * 12);
+  }
+}
+
+@media (max-width: 600px) {
+  .offer {
+    padding: calc(var(--brand-unit) * 5);
+  }
+}

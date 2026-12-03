@@ -1,0 +1,151 @@
+.crop {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+}
+
+.label {
+  display: inline-block;
+  margin-bottom: calc(var(--brand-unit) * 3);
+  padding: calc(var(--brand-unit) * 1.5) calc(var(--brand-unit) * 3);
+  border: 1px solid var(--homepage-rule);
+  border-radius: var(--brand-pill);
+  background: var(--homepage-paper);
+  color: var(--homepage-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* A sheet of the report: its own tokens (report-theme), a soft shadow, and
+   a fade at the foot because the report carries on below. */
+.sheet {
+  padding: calc(var(--brand-unit) * 7) calc(var(--brand-unit) * 7)
+    calc(var(--brand-unit) * 10);
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--brand-unit) * 3.5);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-report);
+  box-shadow:
+    0 1px 0 var(--elevate-edge) inset,
+    0 calc(var(--brand-unit) * 8) calc(var(--brand-unit) * 16)
+      calc(var(--brand-unit) * -8)
+      color-mix(in srgb, var(--shadow-ink) 40%, transparent);
+  mask-image: linear-gradient(to bottom, var(--ink) 88%, transparent);
+}
+
+.who {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.who b {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.headline {
+  margin: calc(var(--brand-unit) * 3) 0 0;
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  font-stretch: 112%;
+  font-weight: var(--headline-wght);
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+}
+
+.fact {
+  margin: calc(var(--brand-unit) * 2.5) 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.visas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--brand-unit) * 4);
+  margin: calc(var(--brand-unit) * 6) 0 0;
+  padding: calc(var(--brand-unit) * 5) 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+.visa {
+  min-width: 0;
+}
+
+.stamp {
+  max-width: 10rem;
+  margin: 0 auto;
+}
+
+.caption {
+  margin: calc(var(--brand-unit) * 2) 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.caption b {
+  display: block;
+  font-weight: 650;
+}
+
+.caption span {
+  display: block;
+  color: var(--muted);
+}
+
+.more {
+  display: inline-block;
+  padding-block: calc(var(--brand-unit) * 3);
+  color: var(--homepage-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.more:focus-visible {
+  outline: 3px solid var(--homepage-focus);
+  outline-offset: 3px;
+}
+
+/* Phones and narrow tablets: one row per visa, the stamp beside its caption,
+   as the report lays them out. */
+@media (max-width: 720px) {
+  .sheet {
+    padding: calc(var(--brand-unit) * 5) calc(var(--brand-unit) * 4.5)
+      calc(var(--brand-unit) * 8);
+  }
+
+  .visas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-top: calc(var(--brand-unit) * 2);
+  }
+
+  .visa {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: calc(var(--brand-unit) * 3);
+    align-items: center;
+    padding-block: calc(var(--brand-unit) * 2);
+  }
+
+  .visa + .visa {
+    border-top: 1px solid var(--rule);
+  }
+
+  .stamp {
+    margin: 0;
+  }
+
+  .caption {
+    margin: 0;
+    font-size: 0.9375rem;
+    text-align: left;
+  }
+}

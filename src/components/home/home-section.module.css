@@ -1,0 +1,44 @@
+/* Shared by the homepage sections: the page width, the section heading and
+   the small line above it. Each section sets its own background. */
+.wrap {
+  max-width: var(--brand-shell-width);
+  margin-inline: auto;
+  padding-inline: var(--brand-gutter);
+}
+
+.band {
+  padding-block: calc(var(--brand-unit) * 20);
+}
+
+.eyebrow {
+  margin: 0 0 calc(var(--brand-unit) * 3);
+  color: var(--brand-green);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.h2 {
+  margin: 0;
+  font-size: clamp(1.875rem, 3.6vw, 2.75rem);
+  font-stretch: 112%;
+  font-weight: var(--headline-wght);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-stretch: 108%;
+  font-weight: var(--headline-wght);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+@media (max-width: 720px) {
+  .band {
+    padding-block: calc(var(--brand-unit) * 14);
+  }
+}

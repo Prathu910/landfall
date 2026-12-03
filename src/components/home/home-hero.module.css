@@ -1,0 +1,85 @@
+.hero {
+  padding-block: calc(var(--brand-unit) * 14) calc(var(--brand-unit) * 20);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: calc(var(--brand-unit) * 14);
+  align-items: center;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.h1 {
+  margin: 0;
+  font-size: clamp(2.375rem, 4.6vw, 3.875rem);
+  font-stretch: 108%;
+  font-weight: var(--headline-wght);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 34rem;
+  margin: calc(var(--brand-unit) * 6) 0 0;
+  color: var(--homepage-lede);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--brand-unit) * 3);
+  margin-top: calc(var(--brand-unit) * 8);
+}
+
+/* The live offer, beside the first button: a green rule marks it out. */
+.offer {
+  max-width: 34rem;
+  margin-top: calc(var(--brand-unit) * 5);
+  padding-left: calc(var(--brand-unit) * 3.5);
+  border-left: 3px solid var(--brand-green);
+  color: var(--homepage-ink);
+  font-size: 1.0625rem;
+}
+
+.founder {
+  max-width: 34rem;
+  margin: calc(var(--brand-unit) * 6) 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.proof {
+  max-width: 34rem;
+  margin: calc(var(--brand-unit) * 2) 0 0;
+  color: var(--homepage-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--brand-unit) * 12);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-block: calc(var(--brand-unit) * 8) calc(var(--brand-unit) * 14);
+  }
+
+  .lede {
+    font-size: 1.125rem;
+  }
+
+  .actions {
+    margin-top: calc(var(--brand-unit) * 6);
+  }
+}
