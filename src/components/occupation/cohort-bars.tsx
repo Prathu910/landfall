@@ -22,7 +22,7 @@ export function CohortBars({
         ))}
         <li className={styles.legendItem}>
           <span className={`${styles.swatch} ${styles.maskedSwatch}`} />
-          Under 20 (masked)
+          Under 20 (0 to 19)
         </li>
       </ul>
       <ul className={styles.rows}>

@@ -50,6 +50,7 @@ import {
   occupationPath,
   occupationSlug,
 } from "@/lib/occupation-page/slug";
+import { occupationReportItems } from "@/lib/occupation-page/report-items";
 import { invitedHeading, stateRows } from "@/lib/occupation-page/states";
 import {
   has189Rounds,
@@ -112,6 +113,8 @@ export default async function OccupationPage({ params }: Props) {
   const checkedAt = entry?.lastCheckedAt ?? manifest.checkedAt;
   const figuresFrom = note ? formatMonth(core.asAt) : undefined;
   const rows = stateRows(code, core, stateRuleData);
+  const onList189 = listed189(code, stateRuleData.federal);
+  const reportAdds = occupationReportItems(core, onList189).items[0].text;
   const sentences = occupationSummary(
     core,
     detail,
@@ -182,7 +185,7 @@ export default async function OccupationPage({ params }: Props) {
           <aside className={styles.side}>
             <OccupationCheckPanel
               core={core}
-              listed189={listed189(code, stateRuleData.federal)}
+              listed189={onList189}
               figuresFrom={figuresFrom}
             />
           </aside>
@@ -190,11 +193,13 @@ export default async function OccupationPage({ params }: Props) {
             <section aria-labelledby="pool-heading" className={styles.block}>
               <h2 id="pool-heading">How many {name} EOIs are in the pool?</h2>
               <p className={styles.sectionIntro}>
-                Submitted <Link href="/guide/glossary/#eoi">EOIs</Link> by
-                points score, as at {formatMonth(core.asAt)}. Each visa has its
-                own pool; EOIs can appear in more than one. A{" "}
-                <Link href="/guide/glossary/#masked-count">“&lt;20”</Link> count
-                is 0 to 19, which may be zero.
+                Submitted <Link href="/guide/glossary/#eoi">EOIs</Link>{" "}
+                (Expressions of Interest in SkillSelect) by points score, as at{" "}
+                {formatMonth(core.asAt)}. Each visa has its own pool, and one
+                EOI can sit in more than one. Home Affairs publishes small
+                counts as{" "}
+                <Link href="/guide/glossary/#masked-count">“&lt;20”</Link>,
+                which means anywhere from 0 to 19.
               </p>
               <PoolTabs pools={pools} totals={totals} />
             </section>
@@ -207,10 +212,9 @@ export default async function OccupationPage({ params }: Props) {
                   What were the recent 189 cut-offs for {name}?
                 </h2>
                 <p className={styles.sectionIntro}>
-                  Each round’s{" "}
-                  <Link href="/guide/glossary/#cut-off">cut-off</Link>: the
-                  lowest points invited for this occupation. “Not listed” is an
-                  absent occupation row, not a zero-point cut-off. See{" "}
+                  The <Link href="/guide/glossary/#cut-off">cut-off</Link> is
+                  the lowest score invited for {name} in that round. “Not
+                  listed” means the round invited no {name} EOIs. Compare{" "}
                   <Link href="/occupations/189-cut-offs/">
                     every occupation’s cut-offs in one table
                   </Link>
@@ -238,7 +242,7 @@ export default async function OccupationPage({ params }: Props) {
                   <div className={styles.disclosureBody}>
                     <CohortBars
                       rows={cohorts}
-                      note="A snapshot of EOI statuses, not the number of invitations issued during each month. Closed does not establish whether an EOI expired, was withdrawn or had another outcome. Masked segments use the published upper bound for their visual width."
+                      note="Each bar shows where that month’s EOIs stand today; it doesn’t count the invitations issued in that month. “Closed” can mean expired, withdrawn or another ending. An under-20 segment is drawn at 19."
                     />
                   </div>
                 </details>
@@ -250,10 +254,9 @@ export default async function OccupationPage({ params }: Props) {
                 Which states nominate {name} for 190 and 491?
               </h2>
               <p className={styles.sectionIntro}>
-                A list entry is one part of the rules, not a finding that you
-                are eligible. State nomination has separate residence, work and
-                other requirements. National 189 rounds do not describe 190 or
-                491 invitations.
+                Being on a state’s list is one of its rules. Each state also
+                sets residence, work and other requirements, on the official
+                page linked in the table.
               </p>
               <details className={styles.disclosure} open>
                 <summary>Compare all eight states & territories</summary>
@@ -277,6 +280,8 @@ export default async function OccupationPage({ params }: Props) {
         </div>
         <OccupationEvidenceFooter
           code={code}
+          name={name}
+          reportAdds={reportAdds}
           sourceText={sourceLine(core)}
           checkedAt={checkedAt}
           sources={manifest.sources}
