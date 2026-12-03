@@ -35,7 +35,7 @@ export function CodeEntry(props: Props) {
   return (
     <div className={styles.codeRow}>
       <label className={styles.label} htmlFor={id}>
-        We&apos;ve sent a code to {hint}
+        Type the 6-digit code we emailed to {hint}
       </label>
       <input
         ref={field}

@@ -9,7 +9,7 @@ import type { CheckoutEvent, CheckoutState } from "@/lib/checkout/reducer";
 import { emailHint } from "@/lib/orders/contract";
 import { Turnstile } from "../submissions/turnstile";
 import { CodeEntry } from "./code-entry";
-import { Ticket } from "./ticket";
+import { ReportButton } from "./report-button";
 import styles from "./receipt.module.css";
 
 type Props = {
@@ -28,7 +28,7 @@ function Outcome({ state, send }: Pick<Props, "state" | "send">) {
   if (state.status === "issued")
     return (
       <p className={styles.outcome} role="status">
-        Your report is issued. Opening it now…
+        Your report is ready. Opening it now…
       </p>
     );
   if (state.status === "issued-by-email")
@@ -36,10 +36,10 @@ function Outcome({ state, send }: Pick<Props, "state" | "send">) {
       <div className={styles.outcome} role="status">
         <MailCheck size={22} aria-hidden />
         <p>
-          <b>Your report is issued</b>
+          <b>Your report is ready</b>
         </p>
         <p>
-          Its private link will reach {emailHint(state.email)} within a few
+          A private link to it will reach {emailHint(state.email)} within a few
           minutes.
         </p>
       </div>
@@ -60,14 +60,16 @@ function Outcome({ state, send }: Pick<Props, "state" | "send">) {
   );
 }
 
-/** The receipt's form: email (or code), consent, verification and ticket. */
+/** The receipt's form: email (or code), consent, verification and the button. */
 export function ReceiptForm(props: Props) {
   const { state, view, send } = props;
   const emailId = useId();
+  const emailNoteId = useId();
+  const buttonNoteId = useId();
   const form = useRef<HTMLFormElement>(null);
   const was = useRef(state.status);
-  // A busy ticket is disabled, which drops focus: put it back when the
-  // request ends, on the code field or the ticket, for keyboard readers.
+  // A busy button is disabled, which drops focus: put it back when the
+  // request ends, on the code field or the button, for keyboard readers.
   useEffect(() => {
     const before = was.current;
     was.current = state.status;
@@ -110,10 +112,16 @@ export function ReceiptForm(props: Props) {
         />
       ) : (
         <div>
+          {view.kind === "quoted" && (
+            <p id={emailNoteId} className={styles.emailNote}>
+              {view.emailNote}
+            </p>
+          )}
           <label className={styles.label} htmlFor={emailId}>
-            Where should we send your report?
+            Your email
           </label>
           <input
+            aria-describedby={view.kind === "quoted" ? emailNoteId : undefined}
             id={emailId}
             className={styles.input}
             type="email"
@@ -151,16 +159,19 @@ export function ReceiptForm(props: Props) {
         />
       )}
       {view.kind === "quoted" ? (
-        <Ticket
-          variant="ink"
-          type="submit"
-          stub={view.ticket.stub}
-          title={view.ticket.title}
-          sub={view.ticket.sub}
-          busy={busy}
-        />
+        <>
+          <ReportButton
+            type="submit"
+            label={view.button.label}
+            busy={busy}
+            describedBy={buttonNoteId}
+          />
+          <p id={buttonNoteId} className={styles.buttonNote}>
+            {view.button.note}
+          </p>
+        </>
       ) : (
-        <span className={styles.ticketSkeleton} aria-hidden="true" />
+        <span className={styles.buttonSkeleton} aria-hidden="true" />
       )}
       {message && (
         <p className={styles.message} role="alert">
@@ -173,7 +184,7 @@ export function ReceiptForm(props: Props) {
           className={styles.retry}
           onClick={() => {
             send({ type: "buy-another" });
-            // The button goes with the message: keep focus on the ticket.
+            // The retry goes with the message: keep focus on the submit button.
             form.current
               ?.querySelector<HTMLElement>("button[type=submit]")
               ?.focus();

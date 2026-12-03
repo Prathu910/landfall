@@ -1,5 +1,6 @@
-/* The checkout step (paid-report-3.html: .two): the beats beside the
-   receipt from 860px up, the receipt after the beats below that. */
+/* The checkout step: the order beside what the report shows from 860px up.
+   Below that the order comes first: the free result has just listed the
+   report's contents, so the email field is what the reader needs next. */
 .step {
   display: grid;
   gap: 1rem;
@@ -28,14 +29,23 @@
   gap: 1.75rem;
   align-items: start;
 }
-.side {
+.side,
+.main {
   min-width: 0;
 }
+/* The order is first in the page on every width (reading and tab order);
+   from 860px it sits on the right. */
 @media (min-width: 860px) {
   .two {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
+  .main {
+    grid-row: 1;
+    grid-column: 1;
+  }
   .side {
+    grid-row: 1;
+    grid-column: 2;
     position: sticky;
     top: calc(var(--site-header-height) + 1rem);
   }
