@@ -95,9 +95,7 @@ export function IssuedMoment(props: Props) {
         tabIndex={-1}
         className={styles.title}
       >
-        {name
-          ? `Your PR report is ready, ${name}.`
-          : "Your PR report is ready."}
+        {name ? `Your report is ready, ${name}.` : "Your report is ready."}
       </h2>
       <ul className={styles.meta}>
         <li>

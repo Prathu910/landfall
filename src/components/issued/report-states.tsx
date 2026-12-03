@@ -28,7 +28,7 @@ export function ReportState({
   return (
     <div className={styles.state}>
       {/* The report's headline is the page's h1; without a report, this is. */}
-      <h1 className={styles.stateTitle}>Your PR report</h1>
+      <h1 className={styles.stateTitle}>Your report</h1>
       <p role="alert">{LINES[status]}</p>
       <p>
         Questions? Write to{" "}
