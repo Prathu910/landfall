@@ -1,5 +1,15 @@
 # Resume here
 
+## Plain-and-real rebuild (3 December 2026)
+
+Branch `redesign/plain-and-real`, cut from `main` (e78ceed); not pushed. The founder delegated the whole rebuild to Claude ("You are the pilot… keep in mind the SEO works and site is already indexed… keep the identity private"); rulings are in the 3 Dec decision-log entry in `docs/STRATEGY.md`, the research in `~/aveo-projects/migratelens-research/reports/MigrateLens copy and conversion.md`.
+
+- **Voice.** New project skill `.agents/skills/migratelens-voice/SKILL.md` (linked from `.claude/skills/`); `src/app/voice-words.test.ts` keeps AI words and the retired old-site lines out of the source.
+- **One offer.** `src/lib/offer/report-offer.ts` (contents list, `reportContentsFor`, `reportOffer`, `offerSentence`, `REFUND_LINE`) and `src/components/offer/offer-line.tsx` (one shared quote request per page, reserved height, caller fallback). Shown on the homepage, `/sample/`, occupation and state pages and recaps; the free result uses the quote it already fetches; `/check/` itself shows no offer, so `report-quote` calls from `/check/` still count free results shown.
+- **Pages.** New homepage (see CLAUDE.md "Homepage"); `/check/` H1 "Check your points for the 189, 190 and 491", "–" before an answer; free result with one reason per visa and a plain hand-off (the boarding-pass ticket and "7 more sections" are gone); checkout copy (code step announced before the email field); report headings as the reader's questions (`src/lib/report/headings.ts`, see `docs/REPORT-COVERAGE.md`), one disclaimer, "Our read" shown as "In short"; `/sample/` intro and closing offer; occupation check card with the report items (`src/lib/occupation-page/report-items.ts`); compact footer; copy sweep of about, states, state pages, guides, methodology and updates.
+- **SEO.** Titles, descriptions, canonicals, JSON-LD, sitemap, robots and llms.txt are identical to `main` on all 515 pages (compared build to build); two h1s changed on purpose (`/about/`, `/occupations/`).
+- **Open.** `src/data/states.ts` still has a few old phrases; FAQ answers that feed FAQPage JSON-LD were left as they were; unused `--homepage-*` tokens remain in `globals.css`/`palette.ts`.
+
 ## News index and onshore fee article (28 November 2026)
 
 Branch `feat/news-visa-fees` targets `staging` and is built in the isolated `news-visa-fees` worktree. Release follows `staging` → `main`. The original `roadmap/report-redesign` checkout and its uncommitted state-page work are preserved.
