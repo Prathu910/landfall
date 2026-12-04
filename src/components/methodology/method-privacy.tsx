@@ -10,7 +10,12 @@ export function MethodPrivacy() {
       <h2>Your information and privacy</h2>
       <p>
         Your full profile and points calculation stay in your browser. The free
-        result is calculated on your device and sends us nothing.
+        result is calculated on your device, and your answers are not sent to
+        us.
+      </p>
+      <p>
+        We count anonymous page visits and which step of the check is reached,
+        with no cookies. Those counts never include your answers.
       </p>
       <p>
         What we collect when you claim or buy a report or send feedback, who

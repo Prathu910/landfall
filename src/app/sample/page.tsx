@@ -66,16 +66,17 @@ export default function SamplePage() {
         <header className={styles.heading}>
           <div>
             <p className={styles.context}>
-              <FileText size={16} aria-hidden /> Example reports
+              <FileText size={16} aria-hidden /> Sample reports
             </p>
             {/* Looks like the page title; the report's headline stays the one h1. */}
-            <p className={styles.title}>Four people, four kinds of result.</p>
+            <p className={styles.title}>What the full report shows</p>
           </div>
           <p className={styles.description}>
-            Four fictional people, one for each kind of result. The points
-            calculations and official occupation snapshot are real. Your own
-            report uses your answers. Example reports use SkillSelect data as at{" "}
-            <time dateTime={monthEnd(meta.asAt)}>{dataAsAt}</time>.
+            These are full reports for four fictional profiles, built from real
+            SkillSelect data as at{" "}
+            <time dateTime={monthEnd(meta.asAt)}>{dataAsAt}</time>. Each tab is
+            a different kind of result. Your own report uses your answers and
+            the newest data.
             <span className={styles.guideLink}>
               {" "}
               New to skilled PR?{" "}

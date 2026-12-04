@@ -9,7 +9,9 @@ import {
   type QuickAnswers,
 } from "@/lib/guide/quick-check";
 import { localToday } from "@/lib/migration";
+import { trackOnce } from "../analytics/track";
 import { useGuideAnswers, useOccupationFromUrl } from "./guide-store";
+import { GuideTool } from "./guide-tool";
 import { QuickCheckForm } from "./quick-check-form";
 import { QuickCheckResult } from "./quick-check-result";
 import styles from "./quick-check.module.css";
@@ -42,25 +44,30 @@ export function QuickCheck({
   const result = quickCheck(merged, asOf, federalList);
   return (
     <FormTheme>
-      <div className={styles.quick}>
-        <QuickCheckForm
-          answers={merged}
-          onChange={(patch) => setAnswers((a) => ({ ...a, ...patch }))}
-        />
-        {/* Phones: the running total stays in view, on one line, while
+      <GuideTool tool="quick_check">
+        <div className={styles.quick}>
+          <QuickCheckForm
+            answers={merged}
+            onChange={(patch) => {
+              trackOnce("guide_tool_used", { tool: "quick_check" });
+              setAnswers((a) => ({ ...a, ...patch }));
+            }}
+          />
+          {/* Phones: the running total stays in view, on one line, while
             answering; the full result (announced politely) follows the form. */}
-        <p className={styles.tally} aria-hidden="true">
-          {result.answered
-            ? `189: ${result.points["189"]} · 190: ${result.points["190"]} · 491: ${result.points["491"]}`
-            : "Answer to see your points"}
-        </p>
-        <QuickCheckResult
-          result={result}
-          occupation={occupation}
-          focusVisa={focusVisa}
-          evidenceAnchor={evidenceAnchor}
-        />
-      </div>
+          <p className={styles.tally} aria-hidden="true">
+            {result.answered
+              ? `189: ${result.points["189"]} · 190: ${result.points["190"]} · 491: ${result.points["491"]}`
+              : "Answer to see your points"}
+          </p>
+          <QuickCheckResult
+            result={result}
+            occupation={occupation}
+            focusVisa={focusVisa}
+            evidenceAnchor={evidenceAnchor}
+          />
+        </div>
+      </GuideTool>
     </FormTheme>
   );
 }

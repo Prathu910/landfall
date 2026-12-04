@@ -1,3 +1,4 @@
+import { HEADINGS } from "@/lib/report/headings";
 import section from "./section.module.css";
 import styles from "./method-note.module.css";
 
@@ -9,7 +10,7 @@ function split(line: string): [string, string] {
 }
 
 /**
- * "How we label your outlook": the label rules in plain sentences. The
+ * How we choose each label, in plain sentences. The
  * printed copy sets `anchor` false so the page keeps one #method.
  */
 export function MethodNote({
@@ -24,7 +25,7 @@ export function MethodNote({
       id={anchor ? "method" : undefined}
       className={`${section.band} ${styles.method}`}
     >
-      <h2 className={section.h2}>How we label your outlook</h2>
+      <h2 className={section.h2}>{HEADINGS.method}</h2>
       <ul className={styles.list}>
         {lines.map((line) => {
           const [term, rule] = split(line);

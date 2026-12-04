@@ -190,7 +190,7 @@ export function readTemplate(facts: ReportFacts): string {
     loss ? lossSentence(loss) : null,
     nextSteps(facts),
     `Estimated wait: ${facts.wait}`,
-    `This read uses published SkillSelect figures up to ${facts.dataMonth}.`,
+    `This summary uses published SkillSelect figures up to ${facts.dataMonth}.`,
   ].filter((s): s is string => s !== null);
   let text = leadSentences(facts).join(" ");
   for (const sentence of optional) {

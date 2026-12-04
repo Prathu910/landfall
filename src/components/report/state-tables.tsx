@@ -17,7 +17,7 @@ export function StateTables({ tables }: { tables: StateTable[] }) {
                 <tr>
                   <th scope="col">State</th>
                   <th scope="col">Latest invited at or below your points</th>
-                  <th scope="col">Outlook</th>
+                  <th scope="col">Result</th>
                 </tr>
               </thead>
               <tbody>

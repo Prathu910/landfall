@@ -1,6 +1,7 @@
+import { HEADINGS } from "@/lib/report/headings";
 import styles from "./our-read.module.css";
 
-/** "Our read": the AI text when it passed the check, else the template paragraph. */
+/** The short summary ("Our read" in code): the AI text when it passed the check, else the template paragraph. */
 export function OurRead({
   text,
   source = "template",
@@ -12,8 +13,8 @@ export function OurRead({
 }) {
   return (
     <div className={styles.read} aria-busy={pending}>
-      <b className={styles.title}>Our read</b>
-      <p className={styles.text}>{pending ? "Writing our read…" : text}</p>
+      <b className={styles.title}>{HEADINGS.read}</b>
+      <p className={styles.text}>{pending ? "Writing the summary…" : text}</p>
       <small className={styles.note}>
         {source === "ai"
           ? "Written by AI from the numbers in this report."

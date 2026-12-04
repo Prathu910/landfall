@@ -1,6 +1,6 @@
 /* The order summary (paid-report-3.html: .receipt, .cur, .line, .tear,
    .total, .seats, .meter, .agree, .trust), on the check's tokens. The head
-   is an always-dark panel, like the ink ticket. */
+   is an always-dark panel. */
 .receipt {
   overflow: hidden;
   border: 1px solid var(--check-line);
@@ -139,7 +139,7 @@
   padding: 0.5rem 0 1rem;
 }
 .skeleton i,
-.ticketSkeleton {
+.buttonSkeleton {
   display: block;
   height: 1rem;
   border-radius: 0.375rem;
@@ -152,8 +152,8 @@
   height: 2.25rem;
   width: 45%;
 }
-.ticketSkeleton {
-  height: 5.25rem;
+.buttonSkeleton {
+  height: 3rem;
   border-radius: 0.75rem;
 }
 .form,
@@ -164,7 +164,7 @@
 .label {
   display: block;
   margin: 0.375rem 0;
-  font-size: 0.84375rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 .input {
@@ -213,7 +213,7 @@
   gap: 0.5rem;
   align-items: flex-start;
   color: var(--check-muted);
-  font-size: 0.78125rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 .agree input {
@@ -269,7 +269,7 @@
   margin: 0.875rem 0 0;
   padding: 0;
   color: var(--check-muted);
-  font-size: 0.78125rem;
+  font-size: 0.875rem;
   list-style: none;
 }
 .trust li {
@@ -289,4 +289,25 @@
 }
 .fine + .fine {
   margin-top: 0.125rem;
+}
+/* Said before the email field: what the address is for and what comes next. */
+.emailNote {
+  margin: 0.25rem 0 0;
+  padding: 0.75rem 0.875rem;
+  border-left: 3px solid var(--check-green);
+  border-radius: 0.375rem;
+  background: var(--check-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.buttonNote {
+  margin: -0.25rem 0 0;
+  color: var(--check-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .emailNote {
+    font-size: 1rem;
+  }
 }

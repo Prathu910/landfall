@@ -10,13 +10,13 @@ const SAFE = /[\p{L}\p{N} .,'’()/-]/u;
 // Chrome resolves :root custom properties inside @page margin boxes.
 const MARGIN_FONT = "font: 12px var(--font-report); color: var(--muted);";
 
-/** "MigrateLens report for Priya. Our best reading … to October 2026, not a guarantee." */
+/** "MigrateLens report for Priya. Published SkillSelect data to October 2026." */
 export function printFooterText(name: string, month: string): string {
   const trimmed = name.trim();
   const lead = trimmed
     ? `MigrateLens report for ${trimmed}.`
     : "MigrateLens report.";
-  return `${lead} Our best reading of SkillSelect data to ${month}, not a guarantee.`;
+  return `${lead} Published SkillSelect data to ${month}.`;
 }
 
 /** The top line of page 1: whose report, when it was worked out, and the data date. */

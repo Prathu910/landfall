@@ -2,6 +2,7 @@
 import { Select } from "@mantine/core";
 import { occupationIndex } from "@/components/data/occupation-index";
 import { setGuideAnswers, useGuideAnswers } from "./guide-store";
+import { useGuideToolUsed } from "./guide-tool";
 
 const OPTIONS = occupationIndex.map((item) => ({
   value: item.code,
@@ -17,6 +18,7 @@ export function GuideOccupationSelect({
   description?: string;
 }) {
   const { occupation } = useGuideAnswers();
+  const used = useGuideToolUsed();
   return (
     <Select
       label={label}
@@ -26,7 +28,10 @@ export function GuideOccupationSelect({
       clearable
       data={OPTIONS}
       value={occupation || null}
-      onChange={(value) => setGuideAnswers({ occupation: value ?? "" })}
+      onChange={(value) => {
+        used();
+        setGuideAnswers({ occupation: value ?? "" });
+      }}
       nothingFoundMessage="No occupation matches. Try a name or ANZSCO code."
       maxDropdownHeight={280}
       // Not kept mounted, so the 493 options are not server-rendered while hidden.

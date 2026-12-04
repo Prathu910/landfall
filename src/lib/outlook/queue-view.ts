@@ -96,6 +96,9 @@ function plainRange(i: Interval): string {
   return spoken(formatSummed(i));
 }
 
+// The chart's heading, as the reader's question; a closed 189 says so.
+const CLOSED_TITLE = "How many EOIs wait while 189 isn't inviting?";
+
 function buildView(
   kind: QueueView["kind"],
   title: string,
@@ -155,9 +158,7 @@ function poolView(
   const aria = first
     ? `No EOIs ahead or tied. All ${formatSummed(total)} EOIs score lower${idle}.`
     : `${plainRange(ahead)} ahead, ${plainRange(tied)} tied, ${about(behind, true)} behind${idle}.`;
-  const title = stampedClosed
-    ? "A queue that isn't moving"
-    : "Who's in the queue";
+  const title = stampedClosed ? CLOSED_TITLE : "How many EOIs score above you?";
   return buildView("pool", title, slices, aria);
 }
 
@@ -224,8 +225,8 @@ function lodgedView(
     `${spoken(about(earlier))} at ${points} submitted earlier, ${monthText(month)} in your month, ` +
     `${spoken(about(later))} at ${points} submitted later.`;
   const title = stampedClosed
-    ? "A queue that isn't moving"
-    : `Your place at ${points}`;
+    ? CLOSED_TITLE
+    : "How many EOIs are ahead of yours?";
   return buildView("lodged", title, slices, aria);
 }
 

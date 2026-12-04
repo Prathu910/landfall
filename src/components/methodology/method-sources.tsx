@@ -14,9 +14,9 @@ export function MethodSources({
     <section id="sources" className={styles.section}>
       <h2>Our sources</h2>
       <p>
-        We use public government information and keep the data date visible.{" "}
-        {coverage} it is a checked-in snapshot, not a live connection to
-        SkillSelect.
+        Every figure comes from public government pages, and each page of ours
+        shows the date of its data. {coverage} we import it when Home Affairs
+        publishes new data, about once a month.
       </p>
       <table className={styles.sources}>
         <thead>

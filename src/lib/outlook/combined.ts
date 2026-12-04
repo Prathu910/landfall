@@ -134,9 +134,9 @@ export function combinedWait(o: ProfileOutlook): string | null {
       const both = items.length > 1 ? " and renew your skills assessment" : "";
       const one =
         items.length > 1
-          ? "valid ones are basic requirements"
-          : "a valid one is a basic requirement";
-      return `Not possible until you ${act}${both}: ${one}, not a points question.`;
+          ? "valid ones are basic requirements that points can't replace"
+          : "a valid one is a basic requirement that points can't replace";
+      return `Not possible until you ${act}${both}, because ${one}.`;
     }
   }
   // Not invited keeps the spec 6.5 text ("No 189 invitations to measure.").

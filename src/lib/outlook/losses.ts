@@ -17,8 +17,9 @@ export type Loss = {
 const LOSS_YEARS = 2;
 
 // The timeline has no event ids, so its fixed titles identify these events.
-const BASIC =
-  "is a basic requirement, not a points loss. Without one you can't be invited for any of the three visas until you";
+function basic(item: string, act: string): string {
+  return `Without a valid ${item} you can't be invited for any of the three visas until you ${act} it.`;
+}
 const NAMED_LOSSES: Record<string, Omit<Loss, "date" | "from" | "to">> = {
   "EOI validity ends": {
     kind: "eoi-expiry",
@@ -29,12 +30,12 @@ const NAMED_LOSSES: Record<string, Omit<Loss, "date" | "from" | "to">> = {
   "English test validity ends": {
     kind: "eligibility",
     title: "English test expires",
-    detail: `A valid English test ${BASIC} retake it.`,
+    detail: basic("English test", "retake"),
   },
   "Skills assessment validity ends": {
     kind: "eligibility",
     title: "Skills assessment expires",
-    detail: `A valid skills assessment ${BASIC} renew it.`,
+    detail: basic("skills assessment", "renew"),
   },
   "Your 45th birthday": {
     kind: "eligibility",

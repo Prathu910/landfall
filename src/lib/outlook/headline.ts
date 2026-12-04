@@ -84,8 +84,9 @@ function h1(ctx: HeadlineCtx): string {
     return "You're on the edge for 189.";
   }
   const where = theState(stamped.state);
+  // The fact line under it says why 189 is closed.
   if (v189.label === "not-invited" || isOffList(v189)) {
-    return "Your way in is state nomination, not 189.";
+    return "Your way in is state nomination.";
   }
   if (v189.label === "not-eligible") {
     return `${stamped.visa} in ${where} is open to you now. 189 isn't, yet.`;
@@ -93,7 +94,7 @@ function h1(ctx: HeadlineCtx): string {
   if (isAtLeast(v189.label, "competitive")) {
     return `Your best chance is ${where}, with 189 close behind.`;
   }
-  return `Your best chance is ${where}, not 189.`;
+  return `Your best chance is ${where}, ahead of 189.`;
 }
 
 function roundsFact(ctx: HeadlineCtx): string {
@@ -245,7 +246,7 @@ function why(ctx: HeadlineCtx): string {
     const of189 = isOffList(v189)
       ? `189: ${why189}`
       : `189 is ${labelName(v189.label, v189.tooFew)}: ${why189}`;
-    return `Stamp shows your best visa. ${stamped.visa} ${state} is ${labelName(stamp.label)}: ${evidence}. ${of189}`;
+    return `The stamp shows your best visa. ${stamped.visa} ${state} is ${labelName(stamp.label)}: ${evidence}. ${of189}`;
   }
   const lead = "so the stamp covers all three.";
   if (stamp.label === "no-data") {

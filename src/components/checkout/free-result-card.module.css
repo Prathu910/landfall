@@ -1,0 +1,107 @@
+/* The free result: the reader's points and one row per visa on the left,
+   the hand-off to the full report on the right; stacked below 900px. */
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--check-line);
+  border-radius: 1.125rem;
+  background: var(--check-paper);
+  color: var(--check-ink);
+  font-family: var(--check-font);
+  box-shadow: 0 22px 50px -30px
+    color-mix(in srgb, var(--shadow-ink) 80%, transparent);
+}
+.main {
+  min-width: 0;
+  padding: 1.75rem 1.75rem 1.5rem;
+}
+.side {
+  min-width: 0;
+  border-left: 1px solid var(--check-line);
+  background: var(--check-soft);
+}
+.kicker {
+  margin: 0 0 0.375rem;
+  color: var(--check-green);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.title {
+  margin: 0;
+  font-family: var(--check-font);
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.title:focus {
+  outline: none;
+}
+.points {
+  margin: 0.5rem 0 0;
+  color: var(--check-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.visas {
+  display: grid;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.visa {
+  display: grid;
+  grid-template-columns: 8.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.125rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--check-line);
+}
+.visa:last-child {
+  border-bottom: 1px solid var(--check-line);
+}
+.stamp {
+  min-width: 0;
+}
+.visaName {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.reason {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.notes {
+  margin: 0.875rem 0 0;
+  color: var(--check-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.where {
+  margin: 0.5rem 0 0;
+  color: var(--check-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+@media (max-width: 899px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    border-top: 1px solid var(--check-line);
+    border-left: 0;
+  }
+}
+@media (max-width: 479px) {
+  .main {
+    padding: 1.25rem 1rem;
+  }
+  .visa {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.875rem;
+  }
+}

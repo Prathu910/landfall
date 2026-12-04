@@ -21,16 +21,16 @@ export type CompareView = {
 
 const CAUTIONS: CompareView["cautions"] = [
   {
-    title: "Invitations are a snapshot, not a monthly total.",
-    text: "They count EOIs holding an invitation on the day; EOIs that already lodged drop out, so these are minimums. We never add months together.",
+    title: "Invitations are counted on the day.",
+    text: "Each figure counts EOIs holding an invitation on that day. EOIs that already lodged drop out, so these are minimums, and months are never added together.",
   },
   {
     title: "Visas are separate.",
     text: "One EOI can choose 189, 190 and 491, so the rows can't be added up.",
   },
   {
-    title: "A pool change isn't new interest.",
-    text: "EOIs arrive, are invited, close and expire; the data doesn't separate these.",
+    title: "The data doesn't say why a pool changed.",
+    text: "EOIs arrive, are invited, close and expire, all in the same count.",
   },
   {
     title: "Ranges",

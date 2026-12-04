@@ -113,7 +113,7 @@ Founder requirement (24 Nov 2026, `docs/STRATEGY.md`): Lighthouse **100 in Perfo
 - **No layout reads during load that interleave with writes.** Read every size first, then write (`use-fit-stamp-text.ts`), and don't measure in a mount effect what CSS can lay out. Mantine dropdowns mount only when open (the `Combobox` default in `providers.tsx`); don't set `keepMounted` on a select. Mantine's `SegmentedControl` still measures its indicator on mount, so keep them few per page.
 - **Fonts.** Web fonts swap in over metric-matched local fallbacks (`"Archivo Fallback"`, `"Inter Fallback"` in `globals.css`); a new web font needs its own fallback face, or the swap shifts text (CLS).
 - **Links in running text are underlined** (globals.css), so colour is never the only sign of a link. A visible label inside a control is part of its accessible name (`aria-label="Western Australia (WA)"`).
-- **No third-party scripts in the code.** Cloudflare injects its Web Analytics beacon at the edge; its console errors are a dashboard setting (`docs/OPERATIONS.md`, "Cloudflare Web Analytics").
+- **No third-party scripts in the code.** Cloudflare injects its Web Analytics beacon at the edge; its console errors are a dashboard setting (`docs/OPERATIONS.md`, "Cloudflare Web Analytics"). PostHog is bundled and served from our own origin as a lazy chunk, loaded after `load` and idle, and only when its key is set (CLAUDE.md, "Analytics").
 - **Caching.** `public/_headers` gives hashed `/_next/static/` files a year (immutable) and the stable-named artwork a day; pages and `/data/` keep the Pages default so a deploy shows at once.
 
 ## Testing

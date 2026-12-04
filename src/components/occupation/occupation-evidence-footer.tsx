@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { formatDate } from "@/lib/migration";
 import styles from "./occupation-evidence-footer.module.css";
 
 export function OccupationEvidenceFooter({
   code,
+  name,
+  reportAdds,
   sourceText,
   checkedAt,
   sources,
@@ -11,6 +14,9 @@ export function OccupationEvidenceFooter({
   federalCheckedAt,
 }: {
   code: string;
+  name: string;
+  /** The first thing the full report adds for this occupation. */
+  reportAdds: string;
   sourceText: string;
   checkedAt: string;
   snapshotId: string;
@@ -21,18 +27,22 @@ export function OccupationEvidenceFooter({
     <>
       <aside className={styles.bottomCta}>
         <div>
-          <h2>What does this mean for you?</h2>
+          <h2>See your own result for {name}</h2>
           <p>
-            Calculate your points, see the EOIs at your score and explore the
-            published evidence for your profile.
+            The free check gives your points and a result for each of the 189,
+            190 and 491, with no email. The full report adds{" "}
+            {reportAdds.charAt(0).toLowerCase() + reportAdds.slice(1)}.
           </p>
         </div>
-        <Link href={`/check/?occupation=${code}`}>
-          Check my points, free <span aria-hidden="true">→</span>
+        <Link
+          href={`/check/?occupation=${code}`}
+          {...ctaAttrs("occupation_evidence")}
+        >
+          Check my points <span aria-hidden="true">→</span>
         </Link>
       </aside>
       <footer className={styles.sources}>
-        <h2>Sources & limitations</h2>
+        <h2>Sources</h2>
         <p>
           {sourceText}. Last updated{" "}
           <time dateTime={checkedAt}>{formatDate(checkedAt)}</time>.
@@ -47,25 +57,19 @@ export function OccupationEvidenceFooter({
           <Link href="/methodology/">How we read the data</Link>
         </p>
         <p>
-          Masked counts stay under 20 (0–19); an unpublished count is not zero.
           {federalCheckedAt && (
             <>
-              {" "}
-              Federal-list source checked{" "}
+              Home Affairs occupation list checked{" "}
               <time dateTime={federalCheckedAt}>
                 {formatDate(federalCheckedAt)}
               </time>
-              .
+              .{" "}
             </>
-          )}{" "}
-          State-list links in the table lead to official program sources; their
-          rules can change.
+          )}
+          The state links in the table go to each program’s official page, and
+          its rules can change.
         </p>
         <p>Snapshot ID: {snapshotId}</p>
-        <p>
-          General information, not migration advice. MigrateLens is not a
-          registered migration agent.
-        </p>
       </footer>
     </>
   );

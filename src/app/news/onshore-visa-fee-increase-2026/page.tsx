@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { ChevronRight } from "lucide-react";
 import { FeeChangeArtwork } from "@/components/news/fee-change-artwork";
 import { FeeComparison } from "@/components/news/fee-comparison";
@@ -125,7 +126,9 @@ export default function OnshoreVisaFeeArticle() {
               </p>
               <div className={styles.relatedLinks}>
                 <Link href="/guide/">Read the skilled visa guide</Link>
-                <Link href="/check/">Check my points</Link>
+                <Link href="/check/" {...ctaAttrs("news_article")}>
+                  Check my points
+                </Link>
                 <Link href="/news/">All visa news</Link>
               </div>
             </aside>

@@ -159,7 +159,7 @@ describe("an expired English test", () => {
       "Your English test has expired, and 189, 190 and 491 all need a valid one.",
     );
     expect(view.wait).toBe(
-      "Not possible until you retake your English test: a valid one is a basic requirement, not a points question.",
+      "Not possible until you retake your English test, because a valid one is a basic requirement that points can't replace.",
     );
   });
 

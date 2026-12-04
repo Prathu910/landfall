@@ -19,8 +19,8 @@ const run = (id: ScenarioId) => headlineOf(scenarioInput(id));
 const H1: Record<ScenarioId, string> = {
   strong: "You're at the front of the queue.",
   middle: "You're on the edge for 189.",
-  long: "Your best chance is Tasmania, not 189.",
-  notinv: "Your way in is state nomination, not 189.",
+  long: "Your best chance is Tasmania, ahead of 189.",
+  notinv: "Your way in is state nomination.",
   below: "190 in Tasmania is open to you now. 189 isn't, yet.",
   nodata:
     "189 isn't available for your occupation, while 190 and 491 have no published data.",
@@ -83,7 +83,7 @@ describe("buildHeadline", () => {
       "190 or 491 in Tasmania (we're still checking Tasmania's rules).",
     );
     expect(h.why).toMatch(
-      /^Stamp shows your best visa\. 190 Tasmania is Competitive/,
+      /^The stamp shows your best visa\. 190 Tasmania is Competitive/,
     );
     expect(h.why).toContain("189 is Long wait");
   });

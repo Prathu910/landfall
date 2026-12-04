@@ -82,7 +82,7 @@ function noteOf(lastThree: number[]): string {
     lastThree.length === 1
       ? "the last listed 189 round (cut-off"
       : `the last ${lastThree.length} listed 189 rounds (cut-offs`;
-  return `Assumes you meet the points-test basics (age, English and skills assessment). Based on ${rounds} ${joinCutoffs(lastThree)}). Not a guarantee.`;
+  return `From ${rounds} ${joinCutoffs(lastThree)}), if you meet the basics: age, English and a skills assessment. Future rounds can differ.`;
 }
 
 function closedText(label: OutlookLabel, tooFew: boolean): string {
@@ -90,8 +90,8 @@ function closedText(label: OutlookLabel, tooFew: boolean): string {
     return "189 hasn't listed this occupation in the last 4 rounds, so a higher score doesn't change this.";
   }
   return tooFew
-    ? "Every published 189 count for this occupation is under 20 (so may be zero): too few to read at any score."
-    : "No published 189 pool or invitation round lists this occupation, so there is no 189 outlook to show at any score.";
+    ? "Every published 189 count for this occupation is under 20 (0 to 19), too few to compare a score with."
+    : "No published 189 pool or invitation round lists this occupation, so there is nothing to compare a score with.";
 }
 
 function unavailableText(entry: FederalEntry | undefined) {

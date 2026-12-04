@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { occupationIndex } from "@/components/data/occupation-index";
 import { OccupationSearch } from "@/components/occupation/occupation-search";
 import { Guilloche } from "@/components/guilloche/guilloche";
@@ -64,11 +65,11 @@ export default function OccupationsPage() {
             art="report-passport-corner"
             className={styles.directoryArt}
           />
-          <h1>Start with your occupation.</h1>
+          <h1>EOI pools and 189 cut-offs by occupation</h1>
           <p className={styles.intro}>
-            {answer} Each page shows the published EOI pools by points, recent
-            189 cut-offs and state nomination evidence; every occupation’s
-            recent cut-offs are also in{" "}
+            {answer} Each page shows the EOI pool by points, the recent 189
+            cut-offs and which states list the occupation. All the recent
+            cut-offs are also in{" "}
             <Link href="/occupations/189-cut-offs/">one table</Link>.
           </p>
           <div className={styles.directoryMeta}>
@@ -88,13 +89,14 @@ export default function OccupationsPage() {
         <OccupationSearch items={ITEMS} />
         <LargestPools pools={pools} month={formatMonth(manifest.asAt)} />
         <aside className={styles.directoryNote}>
-          <h2>A starting point for your PR research.</h2>
+          <h2>What do the counts mean?</h2>
           <p>
-            189 and 190 are permanent visas; 491 is provisional. An occupation
-            appearing here or on a state list does not establish eligibility.
-            Counts are expressions of interest (EOIs), not unique people.
+            Each count is of EOIs (Expressions of Interest in SkillSelect), and
+            one person can hold several. The 189 and 190 are permanent visas and
+            the 491 is provisional. Being on a list is one of the rules for a
+            visa, and each state sets more of its own.
           </p>
-          <a href="/check/">
+          <a href="/check/" {...ctaAttrs("occupations_index")}>
             Check your own points <span aria-hidden="true">↗</span>
           </a>
         </aside>

@@ -2,6 +2,8 @@
   display: grid;
   gap: calc(var(--check-unit) * 3);
   color: var(--check-ink);
+  /* It scrolls itself into view below the sticky site header. */
+  scroll-margin-top: calc(var(--site-header-height) + 1rem);
 }
 .edit {
   justify-self: start;

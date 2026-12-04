@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import shell from "@/components/info-page/info-page.module.css";
 import { PageHead } from "@/components/info-page/page-head";
 import {
-  LEGAL_UPDATED,
+  pageUpdated,
   legalNotices,
   NOT_ADVICE,
   SELLER_LINE,
@@ -28,9 +28,11 @@ export function LegalPage({ page, icon }: { page: Page; icon: LucideIcon }) {
           meta={[
             <>
               Last updated{" "}
-              <time dateTime={LEGAL_UPDATED}>{formatDate(LEGAL_UPDATED)}</time>
+              <time dateTime={pageUpdated(page)}>
+                {formatDate(pageUpdated(page))}
+              </time>
             </>,
-            ...legalNotices().slice(1),
+            ...legalNotices(undefined, page).slice(1),
           ]}
         />
         <div className={styles.body}>

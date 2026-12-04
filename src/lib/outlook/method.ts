@@ -11,7 +11,7 @@ export const METHOD_LINES: readonly string[] = [
   "Not eligible yet: under 65 points, or a basic requirement isn't met.",
   "190 and 491: each state is labelled from its invitations at or below your points (with nomination) over the last 3 to 6 months, and its rules. The visa takes its best state.",
   "The stamp shows your best visa. If none is Competitive or better, it covers all three.",
-  "Estimated wait: an estimate from published history, never a percentage. For a submitted 189 EOI it divides the EOIs roughly ahead of you by the latest month's invitations at your score; for a state it counts the recent months with invitations at or below your points.",
+  "Estimated wait: an estimate from published history. For a submitted 189 EOI it divides the EOIs roughly ahead of you by the latest month's invitations at your score; for a state it counts the recent months with invitations at or below your points.",
   "Future points assume today's points test; the announced reforms could change them.",
 ];
 

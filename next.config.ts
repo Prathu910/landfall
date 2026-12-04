@@ -18,6 +18,12 @@ const nextConfig: NextConfig = {
   // every route. Keeping webpack's own per-route chunks measured smaller on
   // every route and needed fewer requests (docs/HANDOFF.md, 23 Nov 2026).
   experimental: { cssChunking: false },
+  // Always defined (empty when unset), so a build without a PostHog key
+  // folds the analytics loader away: no posthog-js chunk, no host string.
+  env: {
+    NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY ?? "",
+    NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "",
+  },
   webpack(config, { isServer, webpack }) {
     if (!isServer) {
       config.plugins.push(

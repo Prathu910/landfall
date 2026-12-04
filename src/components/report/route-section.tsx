@@ -1,24 +1,44 @@
 import type { Route } from "@/lib/outlook/route";
+import { HEADINGS } from "@/lib/report/headings";
 import { RouteLine } from "./route-line";
 import { RouteList } from "./route-list";
 import section from "./section.module.css";
 import styles from "./route-section.module.css";
 
-/** "Your best route": the steps in order, with dated risks between them. */
-export function RouteSection({ route }: { route: Route }) {
+/**
+ * The steps in order, with dated risks between them. On paper (`printWidth`)
+ * only the horizontal line is drawn, at a width that fits A4, and the page
+ * keeps one #route.
+ */
+export function RouteSection({
+  route,
+  printWidth,
+  className = "",
+}: {
+  route: Route;
+  printWidth?: number;
+  className?: string;
+}) {
+  const print = printWidth !== undefined;
   return (
-    <section id="route" className={section.band}>
-      <h2 className={section.h2}>Your best route</h2>
-      <p className={section.sub}>
-        What we&apos;d do with your profile, in order, and the dates that work
-        against you.
-      </p>
-      <div className={styles.line}>
-        <RouteLine route={route} />
-      </div>
-      <div className={styles.list}>
-        <RouteList route={route} />
-      </div>
+    <section
+      id={print ? undefined : "route"}
+      className={`${section.band} ${className}`}
+    >
+      <h2 className={section.h2}>{HEADINGS.route}</h2>
+      <p className={section.sub}>{HEADINGS.routeSub}</p>
+      {print ? (
+        <RouteLine route={route} width={printWidth} />
+      ) : (
+        <>
+          <div className={styles.line}>
+            <RouteLine route={route} />
+          </div>
+          <div className={styles.list}>
+            <RouteList route={route} />
+          </div>
+        </>
+      )}
     </section>
   );
 }

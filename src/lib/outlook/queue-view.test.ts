@@ -50,7 +50,7 @@ describe("queueView", () => {
     const view = queue("middle");
     expect(view?.kind).toBe("pool");
     expect(view?.unit).toBe(40);
-    expect(view?.title).toBe("Who's in the queue");
+    expect(view?.title).toBe("How many EOIs score above you?");
     expect(view?.groups.map((g) => g.squares)).toEqual([3, 46, 58]);
     expect(view?.groups.map((g) => g.label)).toEqual([
       "Ahead: 107–126",
@@ -80,14 +80,14 @@ describe("queueView", () => {
 
   it("calls Rahul's queue one that isn't moving", () => {
     const view = queue("notinv");
-    expect(view?.title).toBe("A queue that isn't moving");
+    expect(view?.title).toBe("How many EOIs wait while 189 isn't inviting?");
     expect(view?.aria).toContain("isn't being invited");
   });
 
   it("splits Kavya's lodged place into four groups", () => {
     const view = queue("lodged");
     expect(view?.kind).toBe("lodged");
-    expect(view?.title).toMatch(/^Your place at \d+$/);
+    expect(view?.title).toBe("How many EOIs are ahead of yours?");
     expect(view?.groups.map((g) => g.key)).toEqual([
       "higher",
       "earlier",

@@ -5,6 +5,7 @@ import type { OccupationIndexEntry } from "@/lib/data/types";
 import type { PointsResult, Profile } from "@/lib/migration";
 import type { Evidence } from "@/lib/outlook/evidence";
 import type { OccupationEvidence } from "@/lib/report-evidence";
+import { HEADINGS } from "@/lib/report/headings";
 import type { StateOutlookView } from "@/lib/report/state-outlook-view";
 import type { ReportOccupation } from "../data/report-occupation";
 import { CohortEvidence } from "./cohort-evidence";
@@ -38,8 +39,8 @@ type Props = {
 function Rounds189({ evidence }: { evidence: Evidence }) {
   return (
     <div>
-      <h3 className={section.h3}>Every 189 round since 2022</h3>
-      <p className={section.sub}>Cut-offs for your occupation, newest first.</p>
+      <h3 className={section.h3}>{HEADINGS.rounds}</h3>
+      <p className={section.sub}>{HEADINGS.roundsSub}</p>
       {evidence.rounds ? (
         <RoundsTable you={evidence.rounds.you} rows={evidence.rounds.rows} />
       ) : (
@@ -52,7 +53,7 @@ function Rounds189({ evidence }: { evidence: Evidence }) {
 function Pool189({ evidence }: { evidence: Evidence }) {
   return (
     <div>
-      <h3 className={section.h3}>The 189 pool by points</h3>
+      <h3 className={section.h3}>{HEADINGS.pool}</h3>
       {evidence.pool ? (
         <>
           <p className={section.sub}>{evidence.pool.note}</p>
@@ -65,7 +66,7 @@ function Pool189({ evidence }: { evidence: Evidence }) {
   );
 }
 
-/** "See the evidence", folded on screen: everything behind the labels above. */
+/** The evidence, folded on screen: everything behind the labels above. */
 export function EvidenceSection(props: Props) {
   const { evidence, stateOutlook, occupation, profile, points } = props;
   const { liveExtras } = props;
@@ -83,10 +84,8 @@ export function EvidenceSection(props: Props) {
     <section id="evidence" ref={band} className={section.band}>
       <details ref={fold} className={styles.details}>
         <summary className={styles.summary}>
-          See the evidence
-          <span className={styles.hint}>
-            every round, the pools, EOIs like yours, every state
-          </span>
+          {HEADINGS.evidence}
+          <span className={styles.hint}>{HEADINGS.evidenceHint}</span>
         </summary>
         <div className={styles.grid}>
           <div className={section.two}>
@@ -122,20 +121,19 @@ export function EvidenceSection(props: Props) {
               fixedComparisons={props.fixedComparisons}
               score={points.base}
               snapshotDate={props.source.snapshotDate}
-              label="OCCUPATION CONTEXT"
+              label="ANOTHER OCCUPATION"
             />
           )}
           {trend.length > 0 && (
             <div className={styles.trend}>
               <h3 className={section.h3}>
-                Twelve months of published 189 totals
+                How has the 189 pool changed over 12 months?
               </h3>
               <TrendChart rows={trend} />
               <p className={styles.trendNote}>
-                These are published monthly totals. The published data appears
-                to include EOIs submitted from about late 2024 onward, so
-                earlier months may undercount the pool; treat month-to-month
-                rises with caution.
+                Monthly totals as published. The data seems to start with EOIs
+                submitted around late 2024, so earlier months may count too few,
+                and a rise from one month to the next may be partly that.
               </p>
             </div>
           )}

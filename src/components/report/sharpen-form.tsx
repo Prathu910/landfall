@@ -202,7 +202,7 @@ export function SharpenForm({
   if (questions.length === 0) return null;
   return (
     <details id="sharpen" className={styles.form} open>
-      <summary className={styles.summary}>Sharpen my state outlook</summary>
+      <summary className={styles.summary}>Sharpen your state results</summary>
       <p className={styles.intro}>
         Optional. Your answers change which states we can check for you.
       </p>

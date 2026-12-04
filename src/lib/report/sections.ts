@@ -6,7 +6,7 @@ export type ReportSection = readonly [id: string, chip: string];
  * result counts them for its teaser (plan 3 ruling R1).
  */
 export const REPORT_SECTIONS: readonly ReportSection[] = [
-  ["outlook", "Outlook"],
+  ["outlook", "Result"],
   ["visas", "Visas"],
   ["charts", "Cut-offs"],
   ["route", "Route"],

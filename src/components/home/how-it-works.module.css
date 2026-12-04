@@ -1,0 +1,94 @@
+.band {
+  background: var(--homepage-paper);
+}
+
+/* Three steps joined by one line, the numbers sitting on it. */
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--brand-unit) * 10);
+  margin: calc(var(--brand-unit) * 12) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.steps::before {
+  position: absolute;
+  top: calc(var(--brand-unit) * 6);
+  right: 0;
+  left: 0;
+  border-top: 2px solid var(--homepage-rule);
+  content: "";
+}
+
+.step {
+  position: relative;
+  min-width: 0;
+}
+
+.number {
+  display: inline-grid;
+  width: calc(var(--brand-unit) * 12);
+  height: calc(var(--brand-unit) * 12);
+  margin-bottom: calc(var(--brand-unit) * 5);
+  place-items: center;
+  border: 2px solid var(--homepage-ink);
+  border-radius: 50%;
+  background: var(--homepage-paper);
+  font-size: 1.375rem;
+  font-stretch: 115%;
+  font-weight: 800;
+}
+
+.text {
+  margin: calc(var(--brand-unit) * 2.5) 0 0;
+  color: var(--homepage-lede);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.guide {
+  margin: calc(var(--brand-unit) * 12) 0 0;
+  font-size: 1.0625rem;
+}
+
+.guide a {
+  color: var(--homepage-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.guide a:focus-visible {
+  outline: 3px solid var(--homepage-focus);
+  outline-offset: 3px;
+}
+
+/* Phones: the line runs down the left, through the numbers. */
+@media (max-width: 800px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--brand-unit) * 8);
+  }
+
+  .steps::before {
+    top: 0;
+    bottom: 0;
+    left: calc(var(--brand-unit) * 6 - 1px);
+    border-top: 0;
+    border-left: 2px solid var(--homepage-rule);
+  }
+
+  .step {
+    padding-left: calc(var(--brand-unit) * 17);
+  }
+
+  .number {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+  }
+}

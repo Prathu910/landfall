@@ -111,7 +111,7 @@ export function IssuedReport() {
     : payload;
   const note = window7.finalLine
     ? window7.finalLine
-    : `Your personal report, built from your answers. Report ${meta.reportNo}, version ${meta.version}.`;
+    : `Built from your answers. Report ${meta.reportNo}, version ${meta.version}.`;
   return (
     <>
       {hint !== undefined && (

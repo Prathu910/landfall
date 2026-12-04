@@ -24,6 +24,7 @@ import {
 import { configuredSubmissions } from "../submissions/config";
 import { useSubmission } from "../submissions/use-submission";
 import { Turnstile } from "../submissions/turnstile";
+import { track } from "../analytics/track";
 import styles from "./feedback.module.css";
 const labels = [
   "Suggestion",
@@ -88,6 +89,7 @@ export function FeedbackForm() {
     const { id: _id, ...payload } = checked.value;
     void _id;
     if (await request.submit(payload, token, config)) {
+      track("feedback_submitted");
       setSent(true);
       setMessage("");
       setEmail("");

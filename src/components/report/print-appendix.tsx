@@ -1,5 +1,6 @@
 import type { ReportSource } from "@/lib/data/report-source";
 import type { Evidence, StateTable } from "@/lib/outlook/evidence";
+import { HEADINGS } from "@/lib/report/headings";
 import { LabelChip } from "./label-chip";
 import { PoolBars } from "./pool-bars";
 import { ReportSources } from "./report-sources";
@@ -18,7 +19,7 @@ function PrintStateTable({ table }: { table: StateTable }) {
           <tr>
             <th scope="col">State</th>
             <th scope="col">Latest invited at or below your points</th>
-            <th scope="col">Outlook</th>
+            <th scope="col">Result</th>
           </tr>
         </thead>
         <tbody>
@@ -57,13 +58,11 @@ export function PrintAppendix({
   return (
     <section className={styles.appendix}>
       <p className={styles.tag}>Appendix</p>
-      <h2 className={section.h2}>The evidence behind your report</h2>
-      <p className={section.sub}>
-        Everything the labels and estimates above are built from.
-      </p>
+      <h2 className={section.h2}>{HEADINGS.evidence}</h2>
+      <p className={section.sub}>{HEADINGS.appendixSub}</p>
       <div className={section.two}>
         <div>
-          <h3 className={section.h3}>Every 189 round since 2022</h3>
+          <h3 className={section.h3}>{HEADINGS.rounds}</h3>
           {evidence.rounds ? (
             <RoundsTable
               you={evidence.rounds.you}
@@ -74,7 +73,7 @@ export function PrintAppendix({
           )}
         </div>
         <div>
-          <h3 className={section.h3}>The 189 pool by points</h3>
+          <h3 className={section.h3}>{HEADINGS.pool}</h3>
           {evidence.pool ? (
             <>
               <p className={section.sub}>{evidence.pool.note}</p>

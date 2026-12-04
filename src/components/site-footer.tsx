@@ -1,10 +1,28 @@
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { ArrowUpRight } from "lucide-react";
 import { loadManifest } from "@/lib/data/load-server";
 import { LEGAL_PAGES, LEGAL_SLUGS } from "@/lib/legal/copy";
 import { formatMonth } from "@/lib/report/copy";
 import { Brand } from "./brand/brand";
 import styles from "./site-footer.module.css";
+
+const TOOLS = [
+  { href: "/check/", label: "Check my points" },
+  { href: "/sample/", label: "Sample report" },
+  { href: "/occupations/", label: "Occupations" },
+  { href: "/occupations/189-cut-offs/", label: "189 cut-offs" },
+  { href: "/states/", label: "States" },
+] as const;
+
+const READING = [
+  { href: "/guide/", label: "PR guide: 189, 190, 491" },
+  { href: "/updates/", label: "Monthly updates" },
+  { href: "/news/", label: "Visa news" },
+  { href: "/about/", label: "About MigrateLens" },
+  { href: "/methodology/", label: "Method and sources" },
+  { href: "/feedback/", label: "Feedback" },
+] as const;
 
 export function SiteFooter() {
   const { asAt } = loadManifest();
@@ -15,53 +33,54 @@ export function SiteFooter() {
           <div className={styles.identity}>
             <Brand reversed />
             <p>
-              Australian skilled migration,
-              <br />
-              seen through the data.
+              Points checks and SkillSelect invitation data for the 189, 190 and
+              491 visas.
             </p>
-            <div className={styles.snapshot}>
-              <span>Published SkillSelect snapshot</span>
+            <p className={styles.snapshot}>
+              Published SkillSelect snapshot{" "}
               <strong>
                 <time dateTime={asAt}>{formatMonth(asAt)}</time>
               </strong>
-            </div>
+            </p>
           </div>
           <nav className={styles.links} aria-label="Footer navigation">
             <div>
-              <h2>Explore</h2>
-              <Link href="/check/">Check my points</Link>
-              <Link href="/guide/">PR guide: 189, 190, 491</Link>
-              <Link href="/sample/">Sample report</Link>
-              <Link href="/occupations/">Occupations</Link>
-              <Link href="/occupations/189-cut-offs/">189 cut-offs</Link>
-              <Link href="/states/">States</Link>
-              <Link href="/updates/">Monthly updates</Link>
-              <Link href="/news/">Visa news</Link>
+              <h2>Check and compare</h2>
+              {TOOLS.map(({ href, label }) => (
+                <Link key={href} href={href} {...ctaAttrs("footer")}>
+                  {label}
+                </Link>
+              ))}
             </div>
             <div>
-              <h2>About the data</h2>
-              <Link href="/about/">About MigrateLens</Link>
-              <Link href="/methodology/">Method and sources</Link>
-              <Link href="/feedback/">Feedback</Link>
+              <h2>Read</h2>
+              {READING.map(({ href, label }) => (
+                <Link key={href} href={href}>
+                  {label}
+                </Link>
+              ))}
               <a
                 href="https://www.mara.gov.au/"
                 target="_blank"
                 rel="noreferrer"
               >
-                Find a registered agent <ArrowUpRight size={14} aria-hidden />
+                Find a registered{" "}
+                <span className={styles.nowrap}>
+                  agent
+                  <ArrowUpRight size={14} aria-hidden />
+                </span>
               </a>
-            </div>
-            <div>
-              <h2>Policies</h2>
-              {LEGAL_SLUGS.map((slug) => (
-                <Link key={slug} href={`/${slug}/`}>
-                  {LEGAL_PAGES[slug].crumb}
-                </Link>
-              ))}
             </div>
           </nav>
         </div>
         <div className={styles.bottom}>
+          <nav className={styles.legal} aria-label="Policies">
+            {LEGAL_SLUGS.map((slug) => (
+              <Link key={slug} href={`/${slug}/`}>
+                {LEGAL_PAGES[slug].crumb}
+              </Link>
+            ))}
+          </nav>
           <p>
             MigrateLens gives general information from published data. We are
             not registered migration agents and don&apos;t give migration

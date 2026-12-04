@@ -24,17 +24,17 @@ describe("receiptView", () => {
     expect(view.kind).toBe("pending");
   });
 
-  it("founding: the claim ticket, the discount and the seats", () => {
+  it("founding: the free line, the real count and the email code, said first", () => {
     const view = receiptView(initialCheckout(FOUNDING, "INR"), READER);
     if (view.kind !== "quoted") throw new Error("expected a quote");
     expect(view.item).toEqual({
-      title: "Personal PR report",
+      title: "Full report",
       detail: "Software Engineer · 75 points · offshore",
       price: "₹699",
     });
     expect(view.discount).toEqual({
-      title: "Founding 100",
-      detail: "You're one of the first 100",
+      title: "Free for the first 100",
+      detail: "No card or payment needed",
       amount: "−₹699",
     });
     expect(view.total).toBe("₹0");
@@ -44,20 +44,32 @@ describe("receiptView", () => {
       limit: 100,
       taken: 0.37,
     });
-    expect(view.ticket).toEqual({
-      stub: "FOUNDING",
-      title: "Claim my free report →",
-      sub: "63 of 100 founding places left · issued in seconds",
+    expect(view.button).toEqual({
+      label: "Get my free report",
+      note: "63 of 100 free places left",
     });
+    expect(view.emailNote).toBe(
+      "We'll email a 6-digit code to this address to check it's yours. Type it in here and your report opens. No account or password.",
+    );
     expect(view.trust).toEqual([
-      "7-day no-questions refund",
-      "Ready on screen in seconds, PDF by email",
+      "Full refund within 7 days of issue.",
+      "Opens on screen in seconds, PDF by email",
       "Questions? hello@migratelens.com",
     ]);
     expect(view.usdSwitch).toBe(true);
   });
 
-  it("paid: the pay ticket, the price as total and the Razorpay line", () => {
+  it("founding, once the code is sent: the button confirms it", () => {
+    const state = {
+      ...initialCheckout(FOUNDING, "INR"),
+      status: "code" as const,
+    };
+    const view = receiptView(state, READER);
+    if (view.kind !== "quoted") throw new Error("expected a quote");
+    expect(view.button.label).toBe("Confirm code and open my report");
+  });
+
+  it("paid: the price as total, how payment works and the Razorpay line", () => {
     const view = receiptView(initialCheckout(PAID, "USD"), {
       ...READER,
       onshore: true,
@@ -69,11 +81,13 @@ describe("receiptView", () => {
     // USD is off in this quote, so the switch hides and INR is charged.
     expect(view.usdSwitch).toBe(false);
     expect(view.total).toBe("₹699");
-    expect(view.ticket).toEqual({
-      stub: "ADMIT ONE",
-      title: "Pay ₹699 securely →",
-      sub: "UPI, cards, netbanking · issued in seconds",
+    expect(view.button).toEqual({
+      label: "Pay ₹699",
+      note: "UPI, cards or netbanking, through Razorpay",
     });
+    expect(view.emailNote).toBe(
+      "After you pay, your report opens here. The PDF and a private link to it go to this address.",
+    );
     expect(view.trust[0]).toBe("Secure payment by Razorpay");
   });
 
@@ -84,12 +98,15 @@ describe("receiptView", () => {
       const text = [
         view.item.title,
         view.item.detail,
+        view.discount?.title ?? "",
         view.discount?.detail ?? "",
-        view.ticket.title,
-        view.ticket.sub,
+        view.button.label,
+        view.button.note,
+        view.emailNote,
         ...view.trust,
       ].join(" ");
       expect(text).not.toMatch(BANNED_COPY);
+      expect(text).not.toMatch(/ticket|admit|founding/i);
     }
   });
 });

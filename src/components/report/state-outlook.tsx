@@ -73,7 +73,9 @@ export function StateOutlook({
   return (
     <section id="state-outlook" className={styles.section}>
       <Reveal>
-        <h2 className={styles.h2}>State outlook</h2>
+        <h2 className={styles.h2}>
+          Which states&apos; rules fit your answers?
+        </h2>
         <p className={styles.subtitle}>{subtitle}</p>
         <div className={styles.control}>
           <SegmentedControl

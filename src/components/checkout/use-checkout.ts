@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { defaultCurrency } from "@/lib/checkout/currency";
+import { checkoutEvents } from "@/lib/analytics/checkout-events";
 import { issuedFlagKey } from "@/lib/checkout/issued-flag";
 import { BUSY, SCRIPT_FAILED } from "@/lib/checkout/messages";
 import {
@@ -13,6 +14,7 @@ import {
 } from "@/lib/checkout/reducer";
 import type { Profile } from "@/lib/migration";
 import { emailHint, type Quote } from "@/lib/orders/contract";
+import { track, trackEvent } from "../analytics/track";
 import { loadRazorpay, openRazorpay } from "./razorpay";
 import { getQuote, postConfirm, postOrder, postVerify } from "./transport";
 
@@ -125,6 +127,8 @@ export function useCheckout({
     if (next === prev) return;
     current.current = next;
     setState(next);
+    // Before the side effects: report_issued must go before the redirect.
+    checkoutEvents(prev, event, next).forEach(trackEvent);
     if (prev.status === "submitting" && next.status !== "submitting")
       setTurnstileKey((key) => key + 1);
     if (next.status !== prev.status)
@@ -142,6 +146,10 @@ export function useCheckout({
         if (!current.current.quote) send({ type: "failed", message: BUSY });
       });
   }, [send]);
+
+  useEffect(() => {
+    track("checkout_opened");
+  }, []);
 
   // The founding count moves, so the receipt asks again when it opens.
   useEffect(() => {

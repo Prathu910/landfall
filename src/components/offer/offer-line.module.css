@@ -1,0 +1,13 @@
+/* Two lines reserved on phones and one on wider screens, so the quote
+   arriving never shifts the page (CLS). Callers set colour and spacing. */
+.line {
+  margin: 0;
+  min-height: calc(2 * 1.5em);
+  line-height: 1.5;
+}
+
+@media (min-width: 720px) {
+  .line {
+    min-height: 1.5em;
+  }
+}

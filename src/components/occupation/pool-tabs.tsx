@@ -110,8 +110,8 @@ function Panel({
         ))}
       </ul>
       <p className={styles.note}>
-        Hatched bars show masked counts of under 20 (0–19); their width uses 19.
-        Bars are scaled within this visa, not across visas.
+        Hatched bars are counts published as “&lt;20” (0 to 19), drawn at 19.
+        Each visa’s bars use their own scale.
       </p>
     </>
   );

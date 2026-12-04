@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ctaAttrs } from "@/lib/analytics/cta";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -47,6 +48,7 @@ export function SiteHeader() {
           <Link
             href="/check/"
             className={`${styles.cta} ${styles.desktopCta}`}
+            {...ctaAttrs("header")}
             aria-current={
               isNavigationActive(path, "/check/") ? "page" : undefined
             }
@@ -86,7 +88,7 @@ export function SiteHeader() {
         lockScroll
         closeOnEscape
       >
-        <p className={styles.drawerLabel}>Explore MigrateLens</p>
+        <p className={styles.drawerLabel}>Menu</p>
         <nav className={styles.mobileNavigation} aria-label="Mobile navigation">
           {navLinks}
         </nav>
@@ -95,6 +97,7 @@ export function SiteHeader() {
           href="/check/"
           onClick={close}
           className={styles.cta}
+          {...ctaAttrs("header_menu")}
           aria-current={
             isNavigationActive(path, "/check/") ? "page" : undefined
           }
@@ -102,7 +105,7 @@ export function SiteHeader() {
           Check my points <ArrowUpRight size={18} aria-hidden />
         </Link>
         <p className={styles.drawerNote}>
-          Your points, with published SkillSelect data to put them in context.
+          A free points check for the 189, 190 and 491, with no email needed.
         </p>
       </Drawer>
     </>

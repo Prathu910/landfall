@@ -4,10 +4,10 @@
     "kind": "report",
     "headline": {
       "who": "Rahul's report.",
-      "h1": "Your way in is state nomination, not 189.",
+      "h1": "Your way in is state nomination.",
       "fact": "189 hasn't listed Software Engineer in any of the last 4 rounds, since November 2024. The Northern Territory has invited Software Engineer EOIs at or below your 90 points with nomination in 6 of the last 6 months.",
       "best": "190 or 491 in the Northern Territory (we're still checking the Northern Territory's rules).",
-      "why": "Stamp shows your best visa. 190 Northern Territory is Competitive: under-20 invitations at or below your points in at least 2 of the last 3 months. 189 is Not currently invited: your occupation wasn't listed in any of the last 4 invitation rounds. Confirm your English and skills assessment dates."
+      "why": "The stamp shows your best visa. 190 Northern Territory is Competitive: under-20 invitations at or below your points in at least 2 of the last 3 months. 189 is Not currently invited: your occupation wasn't listed in any of the last 4 invitation rounds. Confirm your English and skills assessment dates."
     },
     "whoDetail": "Software Engineer, 85 points, offshore. Data to October 2026.",
     "stamp": {
@@ -98,7 +98,7 @@
     "queue": {
       "kind": "pool",
       "unit": 50,
-      "title": "A queue that isn't moving",
+      "title": "How many EOIs wait while 189 isn't inviting?",
       "groups": [
         {
           "key": "ahead",
@@ -236,7 +236,7 @@
           "date": "2027-06-05",
           "kind": "eligibility",
           "title": "English test expires, 5 Jun 2027",
-          "detail": "A valid English test is a basic requirement, not a points loss. Without one you can't be invited for any of the three visas until you retake it.",
+          "detail": "Without a valid English test you can't be invited for any of the three visas until you retake it.",
           "from": {
             "points": 85,
             "label": "not-invited"
@@ -393,7 +393,7 @@
         60
       ]
     },
-    "templateRead": "More points won't fix this while 189 isn't inviting your occupation. Your occupation wasn't listed in any of the last 4 invitation rounds. The last round that listed it was in November 2024. Your way in now is 190 in the Northern Territory: with nomination you'd have 90 points. The Northern Territory is Competitive: under-20 invitations at or below your points in at least 2 of the last 3 months. We're still checking the Northern Territory's rules. NAATI CCL test would take you to 90, and 189 would still be Not currently invited. This read uses published SkillSelect figures up to October 2026.",
+    "templateRead": "More points won't fix this while 189 isn't inviting your occupation. Your occupation wasn't listed in any of the last 4 invitation rounds. The last round that listed it was in November 2024. Your way in now is 190 in the Northern Territory: with nomination you'd have 90 points. The Northern Territory is Competitive: under-20 invitations at or below your points in at least 2 of the last 3 months. We're still checking the Northern Territory's rules. NAATI CCL test would take you to 90, and 189 would still be Not currently invited. This summary uses published SkillSelect figures up to October 2026.",
     "points": {
       "base": 85,
       "subclass190": 90,
@@ -1037,14 +1037,14 @@
       "Not eligible yet: under 65 points, or a basic requirement isn't met.",
       "190 and 491: each state is labelled from its invitations at or below your points (with nomination) over the last 3 to 6 months, and its rules. The visa takes its best state.",
       "The stamp shows your best visa. If none is Competitive or better, it covers all three.",
-      "Estimated wait: an estimate from published history, never a percentage. For a submitted 189 EOI it divides the EOIs roughly ahead of you by the latest month's invitations at your score; for a state it counts the recent months with invitations at or below your points.",
+      "Estimated wait: an estimate from published history. For a submitted 189 EOI it divides the EOIs roughly ahead of you by the latest month's invitations at your score; for a state it counts the recent months with invitations at or below your points.",
       "Future points assume today's points test; the announced reforms could change them."
     ],
-    "footer": "This is our best reading of the data, not a guarantee. It comes from published SkillSelect figures up to October 2026. Home Affairs and the states can change round sizes, cut-offs and rules at any time, so your real result may be different. MigrateLens isn't a registered migration agent; for advice on your own case, talk to one.",
+    "footer": "This report reads published data, and it can't guarantee an invitation. It uses SkillSelect figures up to October 2026. Home Affairs and the states can change round sizes, cut-offs and rules at any time, so your real result may be different. Check a state's official page before you rely on its rules. MigrateLens isn't a registered migration agent; for advice on your own case, talk to one.",
     "dataMonth": "October 2026"
   },
   "stateOutlook": {
-    "subtitle": "How each state's 2026–27 nomination rules read against your answers, beside the invitations each state published at or below your points (SkillSelect, as at Oct 2026). The groups describe published evidence, not your chances.",
+    "subtitle": "How each state's 2026–27 nomination rules read against your answers, beside the invitations each state published at or below your points (SkillSelect, as at Oct 2026).",
     "summaryByVisa": {
       "190": "No state shows strong published evidence for your profile yet.",
       "491": "No state shows strong published evidence for your profile yet."

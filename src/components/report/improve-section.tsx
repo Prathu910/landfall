@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Improve, Loss, Move } from "@/lib/outlook/improve";
 import type { OutlookLabel } from "@/lib/outlook/labels";
+import { HEADINGS } from "@/lib/report/headings";
 import { LabelChip } from "./label-chip";
 import section from "./section.module.css";
 import { ShiftStamps } from "./shift-stamps";
@@ -9,18 +10,18 @@ import styles from "./improve-section.module.css";
 type Mode = Improve["mode"];
 
 const TITLES: Record<Mode, string> = {
-  improve: "How to improve",
-  protect: "Protect your points",
-  "points-not-problem": "How to improve",
-  plain: "How to improve",
-  "off-list": "How to improve",
+  improve: HEADINGS.improve,
+  protect: HEADINGS.protect,
+  "points-not-problem": HEADINGS.improve,
+  plain: HEADINGS.improve,
+  "off-list": HEADINGS.improve,
 };
 const SUBS: Record<Mode, string> = {
-  improve: "Each step, and what your outlook becomes after it.",
+  improve: "Each change, and the 189 result it would give you.",
   protect: "You don't need more points. These dates could cost you some.",
-  "points-not-problem": "What extra points would and wouldn't change.",
+  "points-not-problem": "Each change, and what it would do for 189.",
   plain: "Extra points still help, but without data we can't show how much.",
-  "off-list": "What extra points would and wouldn't change.",
+  "off-list": "Each change, and where its points still count.",
 };
 const BANNER_LABEL: Partial<Record<Mode, OutlookLabel>> = {
   protect: "very-strong",
@@ -66,7 +67,7 @@ function DeadlineCard({ loss, labels }: { loss: Loss; labels: boolean }) {
         {labels && (
           <>
             {" "}
-            At {loss.to.points} points, your 189 outlook {verb}{" "}
+            At {loss.to.points} points, your 189 result {verb}{" "}
             <LabelChip label={loss.to.label} />.
           </>
         )}
@@ -76,8 +77,9 @@ function DeadlineCard({ loss, labels }: { loss: Loss; labels: boolean }) {
 }
 
 /**
- * "How to improve" (or "Protect your points"), with its banner and dated
- * losses. The printed copy sets `anchor` false so the page keeps one #improve.
+ * What would change the result (or, when nothing needs to, what could cost
+ * points), with its banner and dated losses. The printed copy sets `anchor`
+ * false so the page keeps one #improve.
  */
 export function ImproveSection({
   improve,

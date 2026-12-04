@@ -7,7 +7,7 @@ describe("method copy", () => {
     const wait = METHOD_LINES.find((line) => line.startsWith("Estimated wait"));
     expect(wait).toBeDefined();
     expect(wait).toMatch(/estimate/);
-    expect(wait).toMatch(/never a percentage/);
+    expect(wait).not.toMatch(/%|per ?cent/);
   });
 
   it("says what the labels and waits are, without the old 'does not advise' line", () => {

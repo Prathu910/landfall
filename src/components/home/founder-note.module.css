@@ -1,0 +1,79 @@
+/* An always-dark band: color-scheme light inside, so its text tokens keep
+   the light design's on-ink values in both themes (globals.css). */
+.band {
+  padding-block: calc(var(--brand-unit) * 22);
+  color-scheme: light;
+  background: var(--brand-deep, var(--brand-ink));
+  color: var(--brand-paper);
+  --focus-ring: var(--focus-ring-on-dark);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-rows: auto 1fr;
+  column-gap: calc(var(--brand-unit) * 16);
+}
+
+.eyebrow {
+  margin: 0 0 calc(var(--brand-unit) * 3);
+  color: var(--brand-on-dark);
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.note {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  max-width: 40rem;
+}
+
+.note p {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.note p + p {
+  margin-top: calc(var(--brand-unit) * 5);
+}
+
+/* The first paragraph is the story; set it a little larger. */
+.note p:first-child {
+  font-size: 1.5rem;
+  font-stretch: 105%;
+  line-height: 1.45;
+}
+
+.note .signature {
+  margin-top: calc(var(--brand-unit) * 8);
+  padding-top: calc(var(--brand-unit) * 5);
+  border-top: 1px solid var(--brand-dark-line);
+  color: var(--brand-on-dark);
+  font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+  .band {
+    padding-block: calc(var(--brand-unit) * 16);
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .note {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: calc(var(--brand-unit) * 8);
+  }
+
+  .note p {
+    font-size: 1.125rem;
+  }
+
+  .note p:first-child {
+    font-size: 1.3125rem;
+  }
+}

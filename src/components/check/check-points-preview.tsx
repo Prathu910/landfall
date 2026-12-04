@@ -4,8 +4,14 @@ import type { PointsResult } from "@/lib/migration";
 import { PassportBackground } from "../report/passport-background";
 import styles from "./check-points-preview.module.css";
 
-/** A live points tally, deliberately separate from the report's outlook verdict. */
+// The four answers every score needs; until one is given there is no score.
+const KEY_ANSWERS = 4;
+const NONE = "–";
+
+/** A live points tally, kept apart from the visa results that follow it. */
 export function CheckPointsPreview({ result }: { result: PointsResult }) {
+  const started = result.base > 0 || result.missing.length < KEY_ANSWERS;
+  const shown = (points: number) => (started ? points : NONE);
   return (
     <aside className={styles.aside} aria-labelledby="points-preview-heading">
       <div className={styles.passport}>
@@ -18,44 +24,58 @@ export function CheckPointsPreview({ result }: { result: PointsResult }) {
         </div>
         <div className={styles.score}>
           <h2 id="points-preview-heading">
-            {result.missing.length
-              ? "Your points so far"
-              : "Your federal points"}
+            {result.missing.length ? "Points so far" : "Your points"}
           </h2>
           <div
             className={styles.total}
             role="status"
-            aria-label={`${result.base} points before nomination`}
+            aria-label={
+              started
+                ? `${result.base} points before nomination`
+                : "No points yet"
+            }
           >
-            <strong>{result.base}</strong>
+            <strong data-empty={started ? undefined : ""}>
+              {shown(result.base)}
+            </strong>
             <span>
               points
               <br />
               before nomination
             </span>
           </div>
-          <p className={styles.caption}>Your answers build the picture.</p>
+          <p className={styles.caption}>
+            {started
+              ? "Updates as you answer."
+              : "Shows here as soon as you answer."}
+          </p>
         </div>
         <div className={styles.visas} aria-label="Estimated points by visa">
           <div>
             <span>189</span>
-            <strong>{result.base}</strong>
+            <strong data-empty={started ? undefined : ""}>
+              {shown(result.base)}
+            </strong>
             <small>Independent</small>
           </div>
           <div>
             <span>190</span>
-            <strong>{result.subclass190}</strong>
+            <strong data-empty={started ? undefined : ""}>
+              {shown(result.subclass190)}
+            </strong>
             <small>With nomination</small>
           </div>
           <div>
             <span>491</span>
-            <strong>{result.subclass491}</strong>
-            <small>If nominated / sponsored</small>
+            <strong data-empty={started ? undefined : ""}>
+              {shown(result.subclass491)}
+            </strong>
+            <small>With nomination or sponsorship</small>
           </div>
         </div>
         <p className={styles.visaNote}>
-          190 adds 5 points; provisional 491 adds 15. Nomination or sponsorship
-          is not automatic.
+          A 190 nomination adds 5 points. A 491 nomination or family sponsorship
+          adds 15. Neither is automatic.
         </p>
         <details className={styles.breakdown}>
           <summary>
@@ -72,16 +92,17 @@ export function CheckPointsPreview({ result }: { result: PointsResult }) {
           </dl>
         </details>
         <p className={styles.note}>
-          Points alone don’t establish eligibility or predict an invitation.
-          Your report adds the published occupation evidence.
+          Points alone don’t decide an invitation. Your result compares them
+          with published SkillSelect data for your occupation.
         </p>
       </div>
       <div className={styles.privacy}>
         <ShieldCheck size={18} aria-hidden />
         <p>
-          Your free result is calculated in this browser and sends us nothing.
-          If you claim or buy the full report, your answers and email go to our
-          server to build it: see our{" "}
+          Your points and result are worked out in this browser, and your
+          answers stay here. We count anonymous page visits and which step of
+          the check is reached, never your answers. Only if you ask for the full
+          report do your answers and email go to our server to build it. See our{" "}
           <Link href="/privacy/">privacy policy</Link>.
         </p>
       </div>

@@ -66,10 +66,26 @@ describe("the legal pages' copy", () => {
 
   it("names every processor on the privacy page", () => {
     const privacy = legalPageText(LEGAL_PAGES.privacy).join("\n");
-    for (const processor of ["Supabase", "Razorpay", "Cloudflare", "Resend"]) {
+    for (const processor of [
+      "Supabase",
+      "Razorpay",
+      "Cloudflare",
+      "Resend",
+      "PostHog",
+    ]) {
       expect(privacy).toContain(processor);
     }
     expect(privacy).toContain("12 months");
+  });
+
+  it("says what the visit counts include, what they never do, and /report/", () => {
+    const privacy = legalPageText(LEGAL_PAGES.privacy).join("\n");
+    expect(privacy).not.toMatch(/sends us nothing/);
+    expect(privacy).toMatch(/no cookies/i);
+    expect(privacy).toMatch(/EU/);
+    expect(privacy).toMatch(/never include your answers/);
+    expect(privacy).toContain("/report/");
+    expect(privacy).toMatch(/Do Not Track/);
   });
 
   it("uses none of the banned report wording", () => {

@@ -28,6 +28,8 @@ export type LegalPage = {
   description: string;
   intro: string;
   sections: LegalSection[];
+  /** A page revised after LEGAL_UPDATED carries its own date. */
+  updated?: string;
 };
 
 export const LEGAL_SLUGS: readonly LegalSlug[] = [
@@ -230,12 +232,22 @@ const privacy: LegalPage = {
     "What MigrateLens collects, why, who processes it and how long we keep it: the free check, the paid report, payments and feedback.",
   intro:
     "What we collect, why, who processes it for us and how long we keep it.",
+  // PostHog visit counts added (founder decision, 3 Dec 2026).
+  updated: "2026-12-03",
   sections: [
     {
       heading: "The free points check",
       paragraphs: [
-        "Your full profile and points calculation stay in your browser. The free result, your points and your three visa stamps, is calculated on your device and sends us nothing.",
+        "Your full profile and points calculation stay in your browser. The free result, your points and your three visa stamps, is calculated on your device, and your answers are not sent to us.",
         "Your full answers are held in memory unless you enable “Save my progress on this device”. That option uses browser local storage and excludes your email. Anyone using the same browser may see locally saved answers. “Clear my answers” removes the browser copy.",
+      ],
+    },
+    {
+      heading: "Counting visits",
+      paragraphs: [
+        "We use PostHog, hosted in the EU, to count anonymous visits: which pages are opened, which step of the points check is reached, whether a result is shown, and whether the full report is opened, claimed or bought. We also count fixed choices such as the currency picked and which link was pressed.",
+        "These counts never include your answers, name, date of birth, email, points, occupation, state choices, result or anything you type, and never your report’s link. Page addresses are sent without anything after a “?” or “#”, except an occupation code that our own occupation pages add to links to the check.",
+        "PostHog sets no cookies and stores nothing in your browser. Each page load gets a new random ID that is forgotten when you leave or reload the page, and PostHog is set to discard your IP address. Nothing is counted on your report page (/report/), and nothing at all if your browser sends Do Not Track or Global Privacy Control.",
       ],
     },
     {
@@ -248,7 +260,7 @@ const privacy: LegalPage = {
     {
       heading: "Who processes it",
       paragraphs: [
-        "Supabase runs our database and server functions. Razorpay processes payments. Cloudflare hosts the site, counts page visits with Web Analytics (no cookies, nothing that identifies you), checks forms for spam with Turnstile, and renders report PDFs. Resend sends our emails.",
+        "Supabase runs our database and server functions. Razorpay processes payments. Cloudflare hosts the site, counts page visits with Web Analytics (no cookies, nothing that identifies you), checks forms for spam with Turnstile, and renders report PDFs. PostHog (EU) counts anonymous visits and check steps, with no cookies. Resend sends our emails.",
         "Access is restricted to the site operator and these services. Hosting and security services may also process connection information and keep ordinary access logs.",
       ],
     },
@@ -289,8 +301,16 @@ export const AI_READ_PARAGRAPH =
   "When the AI-written summary is on, your computed results (not your answers, name, email or date of birth) are sent to Anthropic to write your summary. MigrateLens does not store them.";
 
 /** The lines under every page's head: the date, and the review line until reviewed. */
-export function legalNotices(reviewed: boolean = LEGAL_REVIEWED): string[] {
-  const updated = `Last updated ${formatDate(LEGAL_UPDATED)}`;
+/** The date a page was last revised. */
+export function pageUpdated(page?: LegalPage): string {
+  return page?.updated ?? LEGAL_UPDATED;
+}
+
+export function legalNotices(
+  reviewed: boolean = LEGAL_REVIEWED,
+  page?: LegalPage,
+): string[] {
+  const updated = `Last updated ${formatDate(pageUpdated(page))}`;
   return reviewed ? [updated] : [updated, REVIEW_LINE];
 }
 
@@ -304,7 +324,7 @@ export function legalPageText(page: LegalPage): string[] {
   return [
     page.title,
     page.intro,
-    ...legalNotices(),
+    ...legalNotices(LEGAL_REVIEWED, page),
     ...page.sections.flatMap((section) => [
       section.heading,
       ...section.paragraphs.map(paragraphText),

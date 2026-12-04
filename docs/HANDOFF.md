@@ -1,5 +1,24 @@
 # Resume here
 
+## PostHog analytics (3 December 2026)
+
+Branch `feat/posthog-analytics`, cut from `redesign/plain-and-real` (1d682e0); not pushed. Founder decision in the 3 Dec decision-log row of `docs/STRATEGY.md`; code map in CLAUDE.md "Analytics"; setup, funnel and event list in `docs/OPERATIONS.md`, "PostHog analytics".
+
+- **Off until the founder sets `NEXT_PUBLIC_POSTHOG_KEY`** (and `NEXT_PUBLIC_POSTHOG_HOST`) in Cloudflare Pages production and redeploys. Without the key no PostHog code is built and nothing is requested. In PostHog, turn on "Discard client IP data" first: the privacy policy says it is on.
+- **Privacy copy changed:** `/privacy/` gains "Counting visits" and names PostHog (EU) among processors (its own `updated` date, 3 Dec, so only the privacy page's dateModified and sitemap date move; the other legal pages keep 25 Nov); `/check/` (points preview, explainer), `/methodology/#privacy`, the `/sample/` close and the homepage question "Where do my answers go?" no longer say "sends nothing". `PRIVACY_VERSION` stays `2026-11-20` (deployed Functions check it exactly). `LEGAL_REVIEWED` stays false: the lawyer review should cover the new section.
+- **Verified locally** against a stub ingestion server: the full check flow sends only catalogue events with fixed props, no cookies or storage, nothing from `/report/#…`. `npm run lighthouse` on that build (PostHog loading and sending during the audits): every gated score 100 on all 31 pages, mobile and desktop, and dark accessibility 100. First-load JavaScript grows 0.6–3.8 KB gzipped (most on `/check/`); the 55 KB library is a lazy chunk.
+- **Open.** The checkout events (`checkout_*`, `founding_*`, `payment_*`, `report_issued`) are unit-tested through the reducer but not yet seen end to end (no backend locally): check them in PostHog's Activity during the next checkout rehearsal. Campaign tags (`utm_*`) are dropped on purpose; adding them later needs the privacy text to say so.
+
+## Plain-and-real rebuild (3 December 2026)
+
+Branch `redesign/plain-and-real`, cut from `main` (e78ceed); not pushed. The founder delegated the whole rebuild to Claude ("You are the pilot… keep in mind the SEO works and site is already indexed… keep the identity private"); rulings are in the 3 Dec decision-log entry in `docs/STRATEGY.md`, the research in `~/aveo-projects/migratelens-research/reports/MigrateLens copy and conversion.md`.
+
+- **Voice.** New project skill `.agents/skills/migratelens-voice/SKILL.md` (linked from `.claude/skills/`); `src/app/voice-words.test.ts` keeps AI words and the retired old-site lines out of the source.
+- **One offer.** `src/lib/offer/report-offer.ts` (contents list, `reportContentsFor`, `reportOffer`, `offerSentence`, `REFUND_LINE`) and `src/components/offer/offer-line.tsx` (one shared quote request per page, reserved height, caller fallback). Shown on the homepage, `/sample/`, occupation and state pages and recaps; the free result uses the quote it already fetches; `/check/` itself shows no offer, so `report-quote` calls from `/check/` still count free results shown.
+- **Pages.** New homepage (see CLAUDE.md "Homepage"); `/check/` H1 "Check your points for the 189, 190 and 491", "–" before an answer; free result with one reason per visa and a plain hand-off (the boarding-pass ticket and "7 more sections" are gone); checkout copy (code step announced before the email field); report headings as the reader's questions (`src/lib/report/headings.ts`, see `docs/REPORT-COVERAGE.md`), one disclaimer, "Our read" shown as "In short"; `/sample/` intro and closing offer; occupation check card with the report items (`src/lib/occupation-page/report-items.ts`); compact footer; copy sweep of about, states, state pages, guides, methodology and updates.
+- **SEO.** Titles, descriptions, canonicals, JSON-LD, sitemap, robots and llms.txt are identical to `main` on all 515 pages (compared build to build); two h1s changed on purpose (`/about/`, `/occupations/`).
+- **Open.** `src/data/states.ts` still has a few old phrases; FAQ answers that feed FAQPage JSON-LD were left as they were; unused `--homepage-*` tokens remain in `globals.css`/`palette.ts`.
+
 ## News index and onshore fee article (28 November 2026)
 
 Branch `feat/news-visa-fees` targets `staging` and is built in the isolated `news-visa-fees` worktree. Release follows `staging` → `main`. The original `roadmap/report-redesign` checkout and its uncommitted state-page work are preserved.

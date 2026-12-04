@@ -1,4 +1,5 @@
 import type { PointsPage as Page } from "@/lib/outlook/points-page";
+import { HEADINGS } from "@/lib/report/headings";
 import section from "./section.module.css";
 import styles from "./points-page.module.css";
 
@@ -16,7 +17,7 @@ function Photo() {
   );
 }
 
-/** "Your points, in full": the whole profile, so anyone it's shared with sees the inputs. */
+/** Every point we counted: the whole profile, so anyone it's shared with sees the inputs. */
 export function PointsPage({
   page,
   warnings,
@@ -30,11 +31,8 @@ export function PointsPage({
 }) {
   return (
     <section id={anchor ? "points" : undefined} className={section.band}>
-      <h2 className={section.h2}>Your points, in full</h2>
-      <p className={section.sub}>
-        Your whole profile, so anyone you share this with sees exactly what you
-        told us.
-      </p>
+      <h2 className={section.h2}>{HEADINGS.points}</h2>
+      <p className={section.sub}>{HEADINGS.pointsSub}</p>
       <div className={styles.page}>
         <Photo />
         <div>
